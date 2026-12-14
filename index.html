@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUX EACH° — 35°C Tropical Sensory Technology</title>
+  <meta name="description" content="LUX EACH° is a 35°C tropical sensory technology brand engineering 0° daily essentials—30-Boxers and 30-Socks—for Singapore and Malaysia." />
+  <link rel="icon" type="image/png" href="assets_v4/avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* LUX EACH° V6.0 Brand Flagship System — Bananain-Grade Tech Brand Architecture */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-canvas: #F6FAF9;
+      --bg-studio: #EDF3F4;
+      --deep: #162428;
+      --deep-soft: #1E3036;
+      --slate: #4B5D63;
+      --muted: #7C8F95;
+      --silver: #DCE3E6;
+      --cyan: #26B0B5;
+      --cyan-light: #48D1D6;
+      --coral: #FF5C35;
+      --max-w: 1360px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-white); color: var(--deep); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg-white); color: var(--deep); line-height: 1.6; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* Brand Wordmark — Strictly Frameless Single-Line */
+    .wordmark {
+      display: inline-flex;
+      align-items: flex-start;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      font-size: 14.5px;
+      line-height: 1;
+      color: #FFFFFF;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .wordmark .deg {
+      display: inline-block;
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan-light);
+      margin-left: -2px;
+      margin-top: -1px;
+    }
+
+    /* Style-C Dual-Row Pure Wordmark Tech Badge */
+    .tech-c {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      user-select: none;
+    }
+    .tech-c-num {
+      display: inline-flex;
+      align-items: flex-start;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--deep);
+    }
+    .tech-c-num .ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 2.2px solid var(--cyan);
+      margin-left: 2px;
+      margin-top: 2px;
+    }
+    .tech-c-word {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--deep);
+      text-transform: uppercase;
+    }
+    .tech-c.light .tech-c-num, .tech-c.light .tech-c-word { color: #FFFFFF; }
+    .tech-c.light .tech-c-num .ring { border-color: var(--cyan-light); }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 40px; }
+
+    /* Top Brand Bar — Pure Dark Architectural Header (Bananain-Grade, Zero Shop Clutter) */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: 56px;
+      background: rgba(22, 36, 40, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .nav a { transition: color 0.18s ease; }
+    .nav a:hover { color: #FFFFFF; }
+
+    /* =========================================================================
+       ACT 1: FULL-BLEED NORTH STAR HERO CAROUSEL (Repeats Brand North Star)
+       ========================================================================= */
+    .hero-carousel {
+      position: relative;
+      margin-top: 56px;
+      width: 100%;
+      height: min(86vh, 780px);
+      min-height: 540px;
+      background: var(--deep);
+      overflow: hidden;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+    .hero-slide.active { opacity: 1; pointer-events: auto; }
+    .hero-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(22, 36, 40, 0.78) 0%, rgba(22, 36, 40, 0.42) 46%, rgba(22, 36, 40, 0.10) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      color: #FFFFFF;
+    }
+    .hero-copy-wrap { max-width: 520px; }
+    .hero-chapter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.84);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+    .hero-northstar {
+      font-size: clamp(38px, 4.6vw, 60px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+    .hero-eng-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(14px, 1.5vw, 19px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.86);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: rgba(246, 250, 249, 0.82);
+      max-width: 480px;
+      margin-bottom: 30px;
+    }
+    .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--deep);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      width: fit-content;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .explore-btn:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+    .hero-arrow:hover { background: rgba(255, 255, 255, 0.34); }
+    .hero-prev { left: 24px; }
+    .hero-next { right: 24px; }
+    .hero-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 10px;
+    }
+    .hero-dots button {
+      width: 24px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.38);
+      transition: all 0.2s ease;
+    }
+    .hero-dots button.active { background: #FFFFFF; width: 38px; }
+
+    /* =========================================================================
+       ACT 2: BRAND MANIFESTO STRIP (Who We Are — Repeated North Star)
+       ========================================================================= */
+    .manifesto-sec {
+      background: var(--bg-canvas);
+      padding: 80px 0;
+      border-bottom: 1px solid var(--silver);
+    }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .manifesto-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .manifesto-title {
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--deep);
+    }
+    .manifesto-body p {
+      font-size: 15.5px;
+      color: var(--slate);
+      margin-bottom: 16px;
+    }
+    .manifesto-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--silver);
+    }
+    .pillar-num { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--deep); line-height: 1.1; }
+    .pillar-num span { color: var(--cyan); }
+    .pillar-lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    /* =========================================================================
+       ACT 3: BANANAIN-STYLE ACCORDION SYSTEM (0° TECH / 0° LAB / 30-SERIES)
+       ========================================================================= */
+    .series-sec {
+      background: var(--bg-white);
+      padding: 96px 0 72px;
+    }
+    .series-heading {
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--deep);
+      margin-bottom: 36px;
+    }
+
+    .acc-item {
+      border-top: 1px solid var(--deep);
+    }
+    .acc-item:last-child { border-bottom: 1px solid var(--deep); }
+    .acc-trigger {
+      width: 100%;
+      padding: 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      color: var(--deep);
+    }
+    .acc-left { display: flex; align-items: center; gap: 18px; }
+    .acc-icon {
+      width: 34px;
+      height: 24px;
+      border: 1.5px solid var(--deep);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .acc-icon.round { border-radius: 12px; }
+    .acc-title-en { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; }
+    .acc-title-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .acc-chevron { font-size: 20px; color: var(--slate); transition: transform 0.25s ease; }
+    .acc-item.open .acc-chevron { transform: rotate(180deg); }
+
+    .acc-panel { display: none; padding-bottom: 48px; }
+    .acc-item.open .acc-panel { display: block; }
+
+    /* Horizontal Gallery Cards inside Accordion (Bananain Exact Rhythm) */
+    .tech-rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .tech-tile {
+      position: relative;
+      aspect-ratio: 4 / 3.2;
+      overflow: hidden;
+      background: var(--bg-studio);
+    }
+    .tech-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .tech-tile:hover img { transform: scale(1.03); }
+    .tech-tile-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(22,36,40,0.08) 0%, rgba(22,36,40,0.62) 100%);
+    }
+    .tech-tile-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 12px;
+      backdrop-filter: blur(6px);
+    }
+    .tech-tile-badge .tech-c-num { font-size: 22px; }
+    .tech-tile-badge .tech-c-num .ring { width: 6.5px; height: 6.5px; border-width: 1.8px; }
+    .tech-tile-badge .tech-c-word { font-size: 8.5px; margin-top: 3px; }
+    .tech-tile-foot {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      color: #FFFFFF;
+    }
+    .tech-tile-foot h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .tech-tile-foot p { font-size: 12.5px; color: rgba(255, 255, 255, 0.84); line-height: 1.45; }
+
+    /* 0° LAB Panel — Dedicated Scientific Testing Lab */
+    .lab-video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .lab-video-card {
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+    .lab-video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #162428;
+      overflow: hidden;
+    }
+    .lab-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lab-video-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(22, 36, 40, 0.72);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      backdrop-filter: blur(6px);
+    }
+    .lab-video-meta {
+      padding: 16px 20px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .lab-video-meta h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--deep);
+      margin: 0;
+    }
+    .lab-video-meta span {
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    @media (max-width: 820px) {
+      .lab-video-grid { grid-template-columns: 1fr; }
+      .lab-video-meta { flex-direction: column; gap: 4px; }
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .lab-card {
+      background: var(--bg-canvas);
+      padding: 28px;
+      border-top: 2px solid var(--cyan);
+    }
+    .lab-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .lab-metric {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--deep);
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+    .lab-card h4 { font-size: 16px; font-weight: 600; color: var(--deep); margin-bottom: 8px; }
+    .lab-card p { font-size: 13.5px; color: var(--slate); }
+
+    /* 30-SERIES Panel — Explaining What 30-Boxers & 30-Socks Mean */
+    .series30-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .s30-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: var(--bg-canvas);
+      padding: 24px;
+      align-items: center;
+    }
+    .s30-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .s30-code { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 8px; }
+    .s30-card h4 { font-size: 20px; font-weight: 600; color: var(--deep); margin-bottom: 10px; }
+    .s30-formula {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--deep);
+      padding: 8px 0;
+      border-top: 1px solid var(--silver);
+      border-bottom: 1px solid var(--silver);
+      margin-bottom: 12px;
+    }
+    .s30-card p { font-size: 13.5px; color: var(--slate); margin-bottom: 16px; }
+    .s30-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--deep);
+      border-bottom: 1px solid var(--deep);
+      padding-bottom: 2px;
+    }
+
+    /* =========================================================================
+       ACT 4: 35°C LIVING SCENARIOS EDITORIAL GALLERY (Bananain "体感 TOP" Feel)
+       ========================================================================= */
+    .life-sec {
+      background: var(--bg-canvas);
+      padding: 96px 0;
+    }
+    .life-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .life-head h2 { font-size: clamp(26px, 2.8vw, 34px); font-weight: 600; letter-spacing: -0.02em; }
+    .life-head p { font-size: 14.5px; color: var(--slate); max-width: 440px; }
+
+    .life-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .life-card { display: flex; flex-direction: column; }
+    .life-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: var(--bg-studio);
+      margin-bottom: 16px;
+    }
+    .life-time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .life-card h3 { font-size: 18px; font-weight: 600; color: var(--deep); margin-bottom: 6px; }
+    .life-card p { font-size: 13.5px; color: var(--slate); }
+
+    /* =========================================================================
+       ACT 5: 5-PIECE DAILY SYSTEM EDITORIAL SHOWCASE (Pure Editorial, Zero Prices)
+       ========================================================================= */
+    .kit-sec {
+      background: var(--bg-white);
+      padding: 96px 0;
+    }
+    .kit-banner {
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      object-fit: cover;
+      background: var(--bg-studio);
+      margin-bottom: 28px;
+    }
+    .kit-caption-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .kit-caption-grid h3 { font-size: 24px; font-weight: 600; color: var(--deep); line-height: 1.25; }
+    .kit-caption-grid p { font-size: 14.5px; color: var(--slate); }
+
+    /* =========================================================================
+       ACT 6: BANANAIN-STYLE DEEP TEAL ARCHITECTURE FOOTER & OFFICIAL STORES
+       ========================================================================= */
+    .footer {
+      background: var(--deep);
+      color: #F6FAF9;
+      padding: 88px 0 44px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-def h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+    .footer-def-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      font-size: 13px;
+      color: rgba(246, 250, 249, 0.68);
+      line-height: 1.75;
+    }
+
+    .footer-matrix h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+    }
+    .matrix-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .matrix-col-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--cyan-light);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .matrix-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: rgba(246, 250, 249, 0.78); }
+    .matrix-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      margin-right: 6px;
+      color: #FFFFFF;
+    }
+
+    .footer-stores {
+      padding: 48px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-stores h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 22px;
+    }
+    .store-circles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .store-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .store-chip:hover { background: rgba(255, 255, 255, 0.10); border-color: var(--cyan-light); }
+    .store-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan-light); }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: rgba(246, 250, 249, 0.48);
+    }
+
+    /* Clean Brand Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 36, 40, 0.70);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      max-width: 520px;
+      width: 100%;
+      padding: 32px;
+      color: var(--deep);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-head h3 { font-size: 18px; font-weight: 600; }
+    .modal-close { font-size: 22px; color: var(--muted); padding: 4px 8px; }
+    .code-row {
+      background: var(--bg-canvas);
+      border: 1px solid var(--silver);
+      padding: 14px 16px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+    }
+    .btn-dark-rect {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      background: var(--deep);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav { display: none; }
+      .manifesto-grid, .footer-top, .series30-grid, .kit-caption-grid { grid-template-columns: 1fr; gap: 32px; }
+      .tech-rail { grid-template-columns: repeat(2, 1fr); }
+      .lab-grid, .life-gallery { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .hero-carousel { height: 78vh; min-height: 480px; }
+      .hero-arrow { display: none; }
+      .manifesto-sec, .series-sec, .life-sec, .kit-sec { padding: 60px 0; }
+      .manifesto-pillars, .tech-rail, .s30-card, .footer-def-cols, .matrix-cols { grid-template-columns: 1fr; }
+      .life-head { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dark Architectural Top Bar (Bananain-Grade, Zero Shop Buttons) -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="wordmark" aria-label="LUX EACH°">LUX EACH<span class="deg"></span></a>
+      <nav class="nav">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#system" data-i18n="navTech">0° Tech</a>
+        <a href="#lab-acc" onclick="openAcc('lab-acc')" data-i18n="navLab">0° Lab</a>
+        <a href="#life" data-i18n="navLife">35°C Living</a>
+        <a href="#stores" data-i18n="navFind">Find LUX EACH°</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ACT 1: FULL-BLEED NORTH STAR HERO CAROUSEL -->
+  <section class="hero-carousel" aria-label="Brand North Star">
+    <!-- Slide 1: North Star + 35°C Tropical Sensory Tech -->
+    <div class="hero-slide active">
+      <img src="assets_v4/hero_desktop.jpg" alt="LUX EACH° 35°C Tropical Sensory Technology" />
+      <div class="hero-scrim"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy-wrap">
+          <div class="hero-chapter"><span class="hero-dot"></span><span>THE 0° STANDARD · SINGAPORE & MALAYSIA</span></div>
+          <h1 class="hero-northstar" data-i18n="h1Title">A 35°C Tropical Sensory Tech Brand.</h1>
+          <div class="hero-eng-sub">ENGINEERING 0° PRESENCE ON SKIN</div>
+          <p class="hero-desc" data-i18n="h1Desc">We exist for one North Star: reducing heat, pressure, friction, and odor to zero—so daily essentials disappear in 35°C humidity.</p>
+          <a href="#system" class="explore-btn" data-i18n="btnExplore">Explore 0° Tech</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: 30-Series Core Philosophy -->
+    <div class="hero-slide">
+      <img src="assets_v4/lab_studio.jpg" alt="LUX EACH° 0° Lab & 30-Series" />
+      <div class="hero-scrim"></div>
+      <div class="container hero-inner">
+        <div class="hero-chapter"><span class="hero-dot"></span><span>0° LAB · 30-SERIES</span></div>
+        <h2 class="hero-northstar">30-Boxers & 30-Socks.<br>Three Zeros, Engineered.</h2>
+        <div class="hero-eng-sub">0° HEAT · 0° PRESS · 0° ODOR</div>
+        <p class="hero-desc">80S Lenzing™ Modal and 200-needle precision knit—tested in our 0° Lab for 2-second moisture wicking and all-day invisible comfort.</p>
+        <a href="#s30-acc" onclick="openAcc('s30-acc')" class="explore-btn">Explore 30-Series</a>
+      </div>
+    </div>
+
+    <!-- Slide 3: 5-Piece Daily System -->
+    <div class="hero-slide">
+      <img src="assets_v4/pkg_45deg.jpg" alt="LUX EACH° 5-Piece Daily System" />
+      <div class="hero-scrim"></div>
+      <div class="container hero-inner">
+        <div class="hero-chapter"><span class="hero-dot"></span><span>DESIGNED FOR EVERYDAY LIFE</span></div>
+        <h2 class="hero-northstar">Calm Order for<br>35°C Daily Living.</h2>
+        <div class="hero-eng-sub">FROM MORNING COMMUTE TO EVENING GYM</div>
+        <p class="hero-desc">Every piece arrives inside our reusable 5-piece organization system—water-repellent gym pouch, frosted EVA bags, and CLEAN/DIRTY rotation pills.</p>
+        <a href="#life" class="explore-btn">Explore 35°C Living</a>
+      </div>
+    </div>
+
+    <button class="hero-arrow hero-prev" onclick="moveSlide(-1)" aria-label="Previous">&lsaquo;</button>
+    <button class="hero-arrow hero-next" onclick="moveSlide(1)" aria-label="Next">&rsaquo;</button>
+    <div class="hero-dots">
+      <button class="active" onclick="goSlide(0)" aria-label="Slide 1"></button>
+      <button onclick="goSlide(1)" aria-label="Slide 2"></button>
+      <button onclick="goSlide(2)" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <!-- ACT 2: NORTH STAR BRAND MANIFESTO (What Kind of Company We Are) -->
+  <section class="manifesto-sec" id="about">
+    <div class="container manifesto-grid">
+      <div>
+        <div class="manifesto-kicker">OUR NORTH STAR · 0° SENSORY ENGINEERING</div>
+        <h2 class="manifesto-title">We don’t just make basics.<br>We engineer 0° comfort for 35°C life.</h2>
+      </div>
+      <div class="manifesto-body">
+        <p>Most underwear and socks were designed for temperate climates, then shipped into 35°C equatorial humidity where they trap sweat, dig into the waist, and slip off the heel before noon.</p>
+        <p><strong>LUX EACH°</strong> was founded around a single technical standard—<strong>The 0° Standard</strong>: translating subjective comfort into measurable fiber fineness, moisture-transfer speed, elastic tension, and anti-odor durability.</p>
+        <div class="manifesto-pillars">
+          <div>
+            <div class="pillar-num">35<span>°C</span></div>
+            <div class="pillar-lbl">Built exclusively for tropical heat & humidity</div>
+          </div>
+          <div>
+            <div class="pillar-num">0<span>°</span></div>
+            <div class="pillar-lbl">Zero heat-trap, zero pinch, zero odor presence</div>
+          </div>
+          <div>
+            <div class="pillar-num">365<span>d</span></div>
+            <div class="pillar-lbl">Engineered for daily commute, work & gym</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 3: BANANAIN-GRADE ACCORDION SYSTEM (0° TECH / 0° LAB / 30-SERIES) -->
+  <section class="series-sec" id="system">
+    <div class="container">
+      <h2 class="series-heading">0° Sensory Science System</h2>
+
+      <!-- Accordion 1: 0° TECH (Open by default) -->
+      <div class="acc-item open" id="tech-acc">
+        <button class="acc-trigger" onclick="toggleAcc('tech-acc')">
+          <div class="acc-left">
+            <div class="acc-icon">0°</div>
+            <div>
+              <div class="acc-title-en">0° TECH</div>
+              <div class="acc-title-sub">Core Tropical Sensory Technologies — Heat · Press · Odor · Tag</div>
+            </div>
+          </div>
+          <span class="acc-chevron">&#8964;</span>
+        </button>
+        <div class="acc-panel">
+          <div class="tech-rail">
+            <div class="tech-tile">
+              <img src="assets_v4/tech_heat.jpg" alt="0° HEAT" />
+              <div class="tech-tile-scrim"></div>
+              <div class="tech-tile-badge"><div class="tech-c"><div class="tech-c-num">0<span class="ring"></span></div><div class="tech-c-word">HEAT</div></div></div>
+              <div class="tech-tile-foot">
+                <h4>0° HEAT · Thermal Release</h4>
+                <p>80S Lenzing™ Modal & micro-ventilation channels wick moisture in 2 seconds.</p>
+              </div>
+            </div>
+            <div class="tech-tile">
+              <img src="assets_v4/tech_waist_sheer.jpg" alt="0° PRESS" />
+              <div class="tech-tile-scrim"></div>
+              <div class="tech-tile-badge"><div class="tech-c"><div class="tech-c-num">0<span class="ring"></span></div><div class="tech-c-word">PRESS</div></div></div>
+              <div class="tech-tile-foot">
+                <h4>0° PRESS · Zero-Pinch & Anti-Slip</h4>
+                <p>One-piece seamless back briefs & 3-Wave thin heel silicone mechanics.</p>
+              </div>
+            </div>
+            <div class="tech-tile">
+              <img src="assets_v4/tech_knit_macro.jpg" alt="0° ODOR" />
+              <div class="tech-tile-scrim"></div>
+              <div class="tech-tile-badge"><div class="tech-c"><div class="tech-c-num">0<span class="ring"></span></div><div class="tech-c-word">ODOR</div></div></div>
+              <div class="tech-tile-foot">
+                <h4>0° ODOR · Ag+ Fiber Defense</h4>
+                <p>Silver-ion yarn built into the fiber—wash-tested anti-odor freshness all day.</p>
+              </div>
+            </div>
+            <div class="tech-tile">
+              <img src="assets_v4/boxer_dry.jpg" alt="0° TAG" />
+              <div class="tech-tile-scrim"></div>
+              <div class="tech-tile-badge"><div class="tech-c"><div class="tech-c-num">0<span class="ring"></span></div><div class="tech-c-word">TAG</div></div></div>
+              <div class="tech-tile-foot">
+                <h4>0° TAG · Tagless & Seamless</h4>
+                <p>Zero woven tags, hand-linked flat toe seams, zero skin friction.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion 2: 0° LAB (Dedicated R&D Testing Lab — Open by default!) -->
+      <div class="acc-item open" id="lab-acc">
+        <button class="acc-trigger" onclick="toggleAcc('lab-acc')">
+          <div class="acc-left">
+            <div class="acc-icon round">LAB</div>
+            <div>
+              <div class="acc-title-en">0° LAB · RESEARCH & TESTING</div>
+              <div class="acc-title-sub">How We Measure Comfort — Moisture Transfer, Yarn Fineness & Silicone Mechanics</div>
+            </div>
+          </div>
+          <span class="acc-chevron">&#8964;</span>
+        </button>
+        <div class="acc-panel">
+          <div class="lab-video-grid">
+            <div class="lab-video-card">
+              <div class="lab-video-frame">
+                <video autoplay muted loop playsinline preload="metadata" poster="assets_v4/lab_breath_poster.jpg">
+                  <source src="assets_v4/lab_breath_test.mp4" type="video/mp4" />
+                </video>
+                <div class="lab-video-tag">0° HEAT · BREATHABILITY TEST</div>
+              </div>
+              <div class="lab-video-meta">
+                <h4>200-Needle Mesh Vapor Diffusion</h4>
+                <span>Continuous micro-pore airflow test</span>
+              </div>
+            </div>
+            <div class="lab-video-card">
+              <div class="lab-video-frame">
+                <video autoplay muted loop playsinline preload="metadata" poster="assets_v4/lab_studio.jpg">
+                  <source src="assets_v4/lab_fabric_studio.mp4" type="video/mp4" />
+                </video>
+                <div class="lab-video-tag">0° PRESS · TEXTILE R&amp;D STUDIO</div>
+              </div>
+              <div class="lab-video-meta">
+                <h4>80S Modal Drape &amp; Recovery Inspection</h4>
+                <span>Yarn-gauge &amp; tension verification</span>
+              </div>
+            </div>
+          </div>
+          <div class="lab-grid">
+            <div class="lab-card">
+              <div class="lab-code">LAB PROTOCOL 01 · MOISTURE</div>
+              <div class="lab-metric">2.0 sec</div>
+              <h4>One-Way Honeycomb Wicking</h4>
+              <p>Every batch of 30-Boxers gusset fabric is drop-tested for rapid absorption without hydrophobic softeners, keeping skin dry in 85% tropical humidity.</p>
+            </div>
+            <div class="lab-card">
+              <div class="lab-code">LAB PROTOCOL 02 · STRUCTURE</div>
+              <div class="lab-metric">200N / 3-Wave</div>
+              <h4>High-Gauge Knit & Heel Grip</h4>
+              <p>200-needle combed cotton paired with three ≤0.4mm flat liquid-silicone waves distributes heel friction evenly—locking socks in place without blistering.</p>
+            </div>
+            <div class="lab-card">
+              <div class="lab-code">LAB PROTOCOL 03 · HYGIENE</div>
+              <div class="lab-metric">Ag+ Yarn</div>
+              <h4>Wash-Tested Odor Resistance</h4>
+              <p>Instead of surface sprays that wash away, anti-odor protection is integrated at the yarn level and verified by independent laboratory testing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion 3: 30-SERIES DEFINITION (Explaining What 30-Boxers & 30-Socks Mean!) -->
+      <div class="acc-item open" id="s30-acc">
+        <button class="acc-trigger" onclick="toggleAcc('s30-acc')">
+          <div class="acc-left">
+            <div class="acc-icon">30</div>
+            <div>
+              <div class="acc-title-en">30-SERIES · CORE ESSENTIALS</div>
+              <div class="acc-title-sub">What "30" Means: Three Zeros (0° Heat · 0° Press · 0° Odor) in Everyday Form</div>
+            </div>
+          </div>
+          <span class="acc-chevron">&#8964;</span>
+        </button>
+        <div class="acc-panel">
+          <div class="series30-grid">
+            <div class="s30-card">
+              <img src="assets_v4/boxer_colors.jpg" alt="30-Boxers PRO" />
+              <div>
+                <div class="s30-code">0° CORE · 3-PACK DAILY SET</div>
+                <h4>30-Boxers PRO</h4>
+                <div class="s30-formula">0° HEAT + 0° PRESS + 0° ODOR</div>
+                <p>80S Lenzing™ Modal in three light-cool tones (Glacier White, Ice Mist, Space Silver). One-piece seamless back, M–2XL international fit.</p>
+                <button class="s30-link" onclick="openStoreModal('30-Boxers PRO')">Available at Official Stores →</button>
+              </div>
+            </div>
+            <div class="s30-card">
+              <img src="assets_v4/socks_main.jpg" alt="30-Socks 200N" />
+              <div>
+                <div class="s30-code">0° CORE · 5-PACK DAILY SET</div>
+                <h4>30-Socks 200N No-Show</h4>
+                <div class="s30-formula">0° HEAT + 0° SLIP + 0° ODOR</div>
+                <p>200-needle breathable mesh no-show socks in two 5-pair sets: Classic Black/White/Grey and Glacier Light-Cool. Hand-linked seamless toe, EU 40–45.</p>
+                <button class="s30-link" onclick="openStoreModal('30-Socks 200N')">Available at Official Stores →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4: 35°C REAL LIVING SCENARIOS GALLERY (Comfortable Everyday World) -->
+  <section class="life-sec" id="life">
+    <div class="container">
+      <div class="life-head">
+        <div>
+          <div class="manifesto-kicker">35°C LIVING · EVERYDAY SCENARIOS</div>
+          <h2>From 08:30 sunlight to 19:00 recovery.</h2>
+        </div>
+        <p>Designed around how people actually move, walk, work, and train in Singapore and Malaysia—effortless, breathable, and unhurried.</p>
+      </div>
+
+      <div class="life-gallery">
+        <article class="life-card">
+          <img src="assets_v4/life_puresky_coral.jpg" alt="08:30 Morning Sunlight" />
+          <div class="life-time">08:30 · MORNING SUNLIGHT</div>
+          <h3>Light as Air Under 35°C Skies</h3>
+          <p>Featherlight cooling layers and breathable everyday essentials built to move cleanly between equatorial sunlight and cold indoor air-con.</p>
+        </article>
+        <article class="life-card">
+          <img src="assets_v4/life_puresky_yellow.jpg" alt="14:00 Tropical Breeze" />
+          <div class="life-time">14:00 · TROPICAL BREEZE</div>
+          <h3>0° Presence Through Peak Heat</h3>
+          <p>Engineered airflow from skinwear down to 80S Modal briefs and 200-needle no-show socks—zero clammy buildup across 10,000 daily steps.</p>
+        </article>
+        <article class="life-card">
+          <img src="assets_v4/life_gym_pouch.jpg" alt="19:00 After-Work Movement" />
+          <div class="life-time">19:00 · AFTER-WORK MOVEMENT</div>
+          <h3>Calm Order From Desk to Gym</h3>
+          <p>Our water-repellent Space Silver drawstring pouch and frosted Deep Teal EVA zip bags keep fresh and worn gear cleanly separated after training.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 5: 5-PIECE DAILY ORGANIZATION SYSTEM (Pure Editorial Showcase) -->
+  <section class="kit-sec">
+    <div class="container">
+      <img class="kit-banner" src="assets_v4/pkg_flatlay.jpg" alt="LUX EACH° 5-Piece Reusable Packaging System" />
+      <div class="kit-caption-grid">
+        <div>
+          <div class="manifesto-kicker">THE 5-PIECE DAILY SYSTEM</div>
+          <h3>Good design doesn’t end in the bin.</h3>
+        </div>
+        <p>Every LUX EACH° set is housed in a calm, reusable 5-piece organization system: a weatherproof Glacier Cyan micro-bubble mailer, a matte Space Silver water-repellent gym drawstring bag, individual frosted Deep Teal EVA zip pouches, a soft matte ID tag, and residue-free CLEAN / DIRTY rotation pills—built to keep your gym bag and wardrobe effortlessly tidy long after unboxing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 6: BANANAIN-STYLE DEEP TEAL ARCHITECTURE FOOTER & OFFICIAL STORES -->
+  <footer class="footer" id="stores">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-def">
+          <h3>THE 0° STANDARD · DEFINITION</h3>
+          <div class="footer-def-cols">
+            <p>0° Sensory Engineering is an applied discipline focused on everyday tropical comfort—bridging textile science, ergonomics, moisture physics, and minimalist industrial design.</p>
+            <p>Our methodology converts subjective comfort into five measurable parameters—Heat, Press, Odor, Tag, and UV—creating quiet, repeatable daily essentials for 35°C living.</p>
+          </div>
+        </div>
+        <div class="footer-matrix">
+          <h3>0° SENSORY ARCHITECTURE</h3>
+          <div class="matrix-cols">
+            <div>
+              <div class="matrix-col-title">0° TECH</div>
+              <ul class="matrix-list">
+                <li><span class="matrix-pill">0°</span> HEAT · Quick-Dry</li>
+                <li><span class="matrix-pill">0°</span> PRESS · Anti-Slip</li>
+                <li><span class="matrix-pill">0°</span> ODOR · Ag+ Yarn</li>
+                <li><span class="matrix-pill">0°</span> TAG · Seamless</li>
+                <li><span class="matrix-pill">0°</span> UV · Coming Soon</li>
+              </ul>
+            </div>
+            <div>
+              <div class="matrix-col-title">0° LAB</div>
+              <ul class="matrix-list">
+                <li>2s Wicking Protocol</li>
+                <li>80S Lenzing™ Modal</li>
+                <li>200N Precision Knit</li>
+                <li>3-Wave Heel Mechanics</li>
+              </ul>
+            </div>
+            <div>
+              <div class="matrix-col-title">COLLECTIONS</div>
+              <ul class="matrix-list">
+                <li>30-Boxers PRO</li>
+                <li>30-Socks 200N</li>
+                <li>5-Piece Daily Kit</li>
+                <li>Phase 2 · Women’s 0°</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Online Flagship Stores (Clean Bananain-Style Store Entry) -->
+      <div class="footer-stores">
+        <h3>Official Stores & Partnerships</h3>
+        <div class="store-circles">
+          <button class="store-chip" onclick="openStoreModal('TikTok Shop')"><span class="store-dot"></span>TikTok Shop Official (SG & MY)</button>
+          <button class="store-chip" onclick="openStoreModal('Lazada Official')"><span class="store-dot"></span>Lazada Official (SG & MY)</button>
+          <button class="store-chip" onclick="openCreatorModal()"><span class="store-dot" style="background:#FFFFFF"></span>SG & MY Creator Lab</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="wordmark">LUX EACH<span class="deg"></span></div>
+        <span>© 2026 LUX EACH°. All rights reserved. Registered Trademark LUXEACH · <span id="regionText">Singapore · English</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Official Store Modal -->
+  <div class="modal-backdrop" id="storeModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="storeModalTitle">Official Flagship Store</h3>
+        <button class="modal-close" onclick="document.getElementById('storeModal').classList.remove('open')">&times;</button>
+      </div>
+      <p style="font-size:14px;color:var(--slate);">LUX EACH° 30-Boxers PRO and 30-Socks 200N are available exclusively through our official Singapore & Malaysia flagship stores:</p>
+      <div class="code-row">
+        <span>In-App Search: <strong>LUXEACH</strong></span>
+        <button class="btn-dark-rect" onclick="copyName(this)">Copy</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);">Official Handles: @luxeach.sg (Singapore) · @luxeach.my (Malaysia) · @luxeach.official</p>
+    </div>
+  </div>
+
+  <!-- Creator Lab Modal -->
+  <div class="modal-backdrop" id="creatorModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>LUX EACH° Creator Lab (SG & MY)</h3>
+        <button class="modal-close" onclick="document.getElementById('creatorModal').classList.remove('open')">&times;</button>
+      </div>
+      <p style="font-size:14px;color:var(--slate);margin-bottom:14px;">We partner with lifestyle, fitness, and menswear creators across Singapore and Malaysia to test and document 35°C daily wear.</p>
+      <p style="font-size:13.5px;color:var(--deep);margin-bottom:18px;">Complimentary 5-Piece PR Kit · 25% Affiliate Commission · Official Spark Ads Boost for top-performing content.</p>
+      <a href="mailto:pr@luxeach.com?subject=LUX%20EACH%20Creator%20Lab%20Inquiry" class="btn-dark-rect" style="width:100%;">Connect with Creator Team (pr@luxeach.com)</a>
+    </div>
+  </div>
+
+  <script>
+    // Hero Carousel
+    let slideIdx = 0;
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".hero-dots button");
+    function goSlide(n) {
+      slideIdx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === slideIdx));
+      dots.forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+    function moveSlide(delta) { goSlide(slideIdx + delta); }
+    setInterval(() => moveSlide(1), 6500);
+
+    // Accordion Toggle
+    function toggleAcc(id) {
+      document.getElementById(id).classList.toggle("open");
+    }
+    function openAcc(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    // Modals
+    function openStoreModal(label) {
+      document.getElementById("storeModalTitle").textContent = `LUX EACH° · ${label}`;
+      document.getElementById("storeModal").classList.add("open");
+    }
+    function openCreatorModal() {
+      document.getElementById("creatorModal").classList.add("open");
+    }
+    function copyName(btn) {
+      navigator.clipboard?.writeText("LUXEACH");
+      btn.textContent = "Copied";
+      setTimeout(() => btn.textContent = "Copy", 1500);
+    }
+
+    // Silent Automatic Region Detection (Zero Top Clutter)
+    (function detectRegion() {
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      const urlStr = (location.pathname + location.search + location.hash).toLowerCase();
+      const el = document.getElementById("regionText");
+      if (!el) return;
+      if (urlStr.includes("/my") || urlStr.includes("region=my") || tz.includes("kuala_lumpur")) {
+        el.textContent = "Malaysia · English / BM";
+      } else {
+        el.textContent = "Singapore · English";
+      }
+    })();
+  </script>
+</body>
+</html>
