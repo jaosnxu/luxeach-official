@@ -169,41 +169,62 @@
       align-items: flex-start;
       color: #FFFFFF;
     }
-    .hero-copy-wrap { max-width: 520px; }
-    .hero-chapter {
+    .hero-copy-wrap { max-width: 580px; }
+    .hero-scene-tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(22, 36, 40, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.84);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
-    .hero-northstar {
-      font-size: clamp(38px, 4.6vw, 60px);
-      font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
       color: #FFFFFF;
-      margin-bottom: 12px;
-    }
-    .hero-eng-sub {
-      font-family: var(--font-mono);
-      font-size: clamp(14px, 1.5vw, 19px);
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.86);
       text-transform: uppercase;
       margin-bottom: 20px;
     }
+    .hero-scene-sep { opacity: 0.45; }
+    .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+    .hero-northstar {
+      font-size: clamp(36px, 4.1vw, 54px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+    .hero-eng-sub {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
     .hero-desc {
       font-size: 15px;
-      color: rgba(246, 250, 249, 0.82);
-      max-width: 480px;
-      margin-bottom: 30px;
+      line-height: 1.65;
+      color: rgba(246, 250, 249, 0.88);
+      max-width: 470px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.72);
+      text-transform: uppercase;
     }
     .explore-btn {
       display: inline-flex;
@@ -543,17 +564,49 @@
       gap: 20px;
     }
     .life-card { display: flex; flex-direction: column; }
+    .life-img-wrap {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: var(--bg-studio);
+    }
     .life-card img {
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
-      background: var(--bg-studio);
-      margin-bottom: 16px;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .life-card:hover img { transform: scale(1.025); }
+    .life-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(22, 36, 40, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+    .life-badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
     }
     .life-time {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.12em;
+      font-size: 11px;
+      letter-spacing: 0.14em;
       color: var(--cyan);
       margin-bottom: 6px;
     }
@@ -764,46 +817,41 @@
     </div>
   </header>
 
-  <!-- ACT 1: FULL-BLEED NORTH STAR HERO CAROUSEL -->
+  <!-- ACT 1: FULL-BLEED NORTH STAR LIFESTYLE HERO CAROUSEL (Pure Scenes Only) -->
   <section class="hero-carousel" aria-label="Brand North Star">
-    <!-- Slide 1: North Star + 35°C Tropical Sensory Tech -->
+    <!-- Slide 1: 08:30 AM · 35°C Tropical Sunlight Scene -->
     <div class="hero-slide active">
       <img src="assets_v4/hero_desktop.jpg" alt="LUX EACH° 35°C Tropical Sensory Technology" />
       <div class="hero-scrim"></div>
       <div class="container hero-inner">
         <div class="hero-copy-wrap">
-          <div class="hero-chapter"><span class="hero-dot"></span><span>THE 0° STANDARD · SINGAPORE & MALAYSIA</span></div>
-          <h1 class="hero-northstar" data-i18n="h1Title">A 35°C Tropical Sensory Tech Brand.</h1>
-          <div class="hero-eng-sub">ENGINEERING 0° PRESENCE ON SKIN</div>
-          <p class="hero-desc" data-i18n="h1Desc">We exist for one North Star: reducing heat, pressure, friction, and odor to zero—so daily essentials disappear in 35°C humidity.</p>
-          <a href="#system" class="explore-btn" data-i18n="btnExplore">Explore 0° Tech</a>
+          <div class="hero-scene-tag"><span class="hero-dot"></span><span>08:30 AM</span><span class="hero-scene-sep">·</span><span>35°C SUNLIGHT</span><span class="hero-scene-sep">·</span><span>0° SENSORY TECH</span></div>
+          <h1 class="hero-northstar" data-i18n="h1Title">Engineered for 35°C.<br>Zero Presence on Skin.</h1>
+          <div class="hero-eng-sub">THE 0° STANDARD · SINGAPORE &amp; MALAYSIA</div>
+          <p class="hero-desc" data-i18n="h1Desc">A tropical sensory technology brand built around one North Star—reducing heat, pressure, friction, and odor to zero.</p>
+          <div class="hero-actions">
+            <a href="#system" class="explore-btn" data-i18n="btnExplore">Explore 0° Tech</a>
+            <span class="hero-meta-note">01 / 02 · OUTDOOR BREEZE</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Slide 2: 30-Series Core Philosophy -->
+    <!-- Slide 2: 14:00 PM · 85% RH Tropical Breeze Scene -->
     <div class="hero-slide">
-      <img src="assets_v4/lab_studio.jpg" alt="LUX EACH° 0° Lab & 30-Series" />
+      <img src="assets_v4/hero_scene_2.jpg" alt="LUX EACH° 0° Tropical Breeze Scene" />
       <div class="hero-scrim"></div>
       <div class="container hero-inner">
-        <div class="hero-chapter"><span class="hero-dot"></span><span>0° LAB · 30-SERIES</span></div>
-        <h2 class="hero-northstar">30-Boxers & 30-Socks.<br>Three Zeros, Engineered.</h2>
-        <div class="hero-eng-sub">0° HEAT · 0° PRESS · 0° ODOR</div>
-        <p class="hero-desc">80S Lenzing™ Modal and 200-needle precision knit—tested in our 0° Lab for 2-second moisture wicking and all-day invisible comfort.</p>
-        <a href="#s30-acc" onclick="openAcc('s30-acc')" class="explore-btn">Explore 30-Series</a>
-      </div>
-    </div>
-
-    <!-- Slide 3: 5-Piece Daily System -->
-    <div class="hero-slide">
-      <img src="assets_v4/pkg_45deg.jpg" alt="LUX EACH° 5-Piece Daily System" />
-      <div class="hero-scrim"></div>
-      <div class="container hero-inner">
-        <div class="hero-chapter"><span class="hero-dot"></span><span>DESIGNED FOR EVERYDAY LIFE</span></div>
-        <h2 class="hero-northstar">Calm Order for<br>35°C Daily Living.</h2>
-        <div class="hero-eng-sub">FROM MORNING COMMUTE TO EVENING GYM</div>
-        <p class="hero-desc">Every piece arrives inside our reusable 5-piece organization system—water-repellent gym pouch, frosted EVA bags, and CLEAN/DIRTY rotation pills.</p>
-        <a href="#life" class="explore-btn">Explore 35°C Living</a>
+        <div class="hero-copy-wrap">
+          <div class="hero-scene-tag"><span class="hero-dot"></span><span>14:00 PM</span><span class="hero-scene-sep">·</span><span>85% HUMIDITY</span><span class="hero-scene-sep">·</span><span>30-SERIES</span></div>
+          <h2 class="hero-northstar">Light as Tropical Wind.<br>0° Heat, Press &amp; Odor.</h2>
+          <div class="hero-eng-sub">80S MODAL · 200-NEEDLE KNIT · 0° UV LAYERS</div>
+          <p class="hero-desc">From next-to-skin 30-Boxers &amp; 30-Socks to featherlight cooling layers—tested in our 0° Lab for effortless equatorial living.</p>
+          <div class="hero-actions">
+            <a href="#lab-acc" onclick="openAcc('lab-acc')" class="explore-btn">Enter 0° Lab</a>
+            <span class="hero-meta-note">02 / 02 · PEAK DAYLIGHT</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -812,7 +860,6 @@
     <div class="hero-dots">
       <button class="active" onclick="goSlide(0)" aria-label="Slide 1"></button>
       <button onclick="goSlide(1)" aria-label="Slide 2"></button>
-      <button onclick="goSlide(2)" aria-label="Slide 3"></button>
     </div>
   </section>
 
@@ -1018,20 +1065,29 @@
 
       <div class="life-gallery">
         <article class="life-card">
-          <img src="assets_v4/life_puresky_coral.jpg" alt="08:30 Morning Sunlight" />
-          <div class="life-time">08:30 · MORNING SUNLIGHT</div>
+          <div class="life-img-wrap">
+            <img src="assets_v4/life_puresky_coral.jpg" alt="08:30 Morning Sunlight" />
+            <div class="life-badge"><span class="life-badge-dot"></span><span>08:30 · 35°C SUNLIGHT</span></div>
+          </div>
+          <div class="life-time">SCENE 01 · MORNING COMMUTE</div>
           <h3>Light as Air Under 35°C Skies</h3>
           <p>Featherlight cooling layers and breathable everyday essentials built to move cleanly between equatorial sunlight and cold indoor air-con.</p>
         </article>
         <article class="life-card">
-          <img src="assets_v4/life_puresky_yellow.jpg" alt="14:00 Tropical Breeze" />
-          <div class="life-time">14:00 · TROPICAL BREEZE</div>
+          <div class="life-img-wrap">
+            <img src="assets_v4/life_puresky_yellow.jpg" alt="14:00 Tropical Breeze" />
+            <div class="life-badge"><span class="life-badge-dot"></span><span>14:00 · 85% RH BREEZE</span></div>
+          </div>
+          <div class="life-time">SCENE 02 · PEAK DAYLIGHT</div>
           <h3>0° Presence Through Peak Heat</h3>
           <p>Engineered airflow from skinwear down to 80S Modal briefs and 200-needle no-show socks—zero clammy buildup across 10,000 daily steps.</p>
         </article>
         <article class="life-card">
-          <img src="assets_v4/life_gym_pouch.jpg" alt="19:00 After-Work Movement" />
-          <div class="life-time">19:00 · AFTER-WORK MOVEMENT</div>
+          <div class="life-img-wrap">
+            <img src="assets_v4/life_gym_pouch.jpg" alt="19:00 After-Work Movement" />
+            <div class="life-badge"><span class="life-badge-dot"></span><span>19:00 · GYM RECOVERY</span></div>
+          </div>
+          <div class="life-time">SCENE 03 · AFTER-WORK MOVEMENT</div>
           <h3>Calm Order From Desk to Gym</h3>
           <p>Our water-repellent Space Silver drawstring pouch and frosted Deep Teal EVA zip bags keep fresh and worn gear cleanly separated after training.</p>
         </article>
@@ -1140,7 +1196,7 @@
         <button class="modal-close" onclick="document.getElementById('creatorModal').classList.remove('open')">&times;</button>
       </div>
       <p style="font-size:14px;color:var(--slate);margin-bottom:14px;">We partner with lifestyle, fitness, and menswear creators across Singapore and Malaysia to test and document 35°C daily wear.</p>
-      <p style="font-size:13.5px;color:var(--deep);margin-bottom:18px;">Complimentary 5-Piece PR Kit · 25% Affiliate Commission · Official Spark Ads Boost for top-performing content.</p>
+      <p style="font-size:13.5px;color:var(--deep);margin-bottom:18px;">Complimentary 5-Piece PR Kit · Official Affiliate Partnership · Spark Ads Support for top-performing content.</p>
       <a href="mailto:pr@luxeach.com?subject=LUX%20EACH%20Creator%20Lab%20Inquiry" class="btn-dark-rect" style="width:100%;">Connect with Creator Team (pr@luxeach.com)</a>
     </div>
   </div>
