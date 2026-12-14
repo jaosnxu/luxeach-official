@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUX EACH° 社媒、企业邮箱与供应链生产级工具总册</title>
+  <style>
+    :root {
+      --bg-canvas: #F6FAF9;
+      --bg-surface: #FFFFFF;
+      --bg-dark: #162428;
+      --bg-subtle: #EDF3F4;
+      --ink-primary: #162428;
+      --ink-secondary: #4A5D63;
+      --ink-muted: #768A90;
+      --line-silver: #DCE3E6;
+      --teal-accent: #26B0B5;
+      --teal-soft: #E8F6F7;
+      --coral-dot: #FF5C35;
+      --radius: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", "Noto Sans SC", sans-serif;
+      --font-mono: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .shell {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--line-silver);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+    .brand-mark .deg { color: var(--teal-accent); }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-silver);
+      margin-bottom: 20px;
+    }
+    .nav-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .nav-link {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+      border-left: 2px solid transparent;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border-left-color: var(--teal-accent);
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--teal-accent);
+      font-weight: 600;
+    }
+
+    .sidebar-foot {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-silver);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .sidebar-foot .meta-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+    }
+    .btn-print {
+      margin-top: 12px;
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-print:hover { opacity: 0.88; }
+
+    /* Main Content */
+    .main {
+      padding: 36px 48px 80px;
+      max-width: 1160px;
+      width: 100%;
+    }
+
+    .doc-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-silver);
+      margin-bottom: 36px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+    .coral-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coral-dot);
+      display: inline-block;
+    }
+    .doc-title {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .doc-lead {
+      color: var(--ink-secondary);
+      max-width: 780px;
+      font-size: 14px;
+    }
+    .doc-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .doc-meta-strip strong { color: var(--ink-primary); font-weight: 600; }
+
+    /* Section */
+    .module {
+      margin-bottom: 56px;
+      scroll-margin-top: 24px;
+    }
+    .module-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink-primary);
+      margin-bottom: 20px;
+    }
+    .module-title {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .module-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--teal-accent);
+      font-weight: 600;
+    }
+    .module-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h3.sub-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3.sub-title::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      background: var(--teal-accent);
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-silver);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-weight: 600;
+      font-size: 12px;
+      border-bottom: 1px solid var(--line-silver);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line-silver);
+      vertical-align: top;
+      color: var(--ink-primary);
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-primary);
+    }
+    .muted { color: var(--ink-secondary); font-size: 12.5px; }
+    .strong-punch { font-weight: 600; color: var(--ink-primary); }
+
+    /* Copy Button */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--line-silver);
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-subtle);
+    }
+    .copy-btn.copied {
+      background: var(--teal-accent);
+      border-color: var(--teal-accent);
+      color: #FFFFFF;
+    }
+
+    /* Copyable Code / Template Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .block {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-silver);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+    .block-label {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+    .block-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--teal-accent);
+    }
+    pre.tpl {
+      font-family: var(--font-sans);
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      background: var(--bg-canvas);
+      padding: 12px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--line-silver);
+      margin: 0;
+    }
+
+    /* Slogan Hero Band */
+    .northstar-band {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .ns-en {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .ns-en .deg { color: #48D1D6; }
+    .ns-zh {
+      font-size: 15px;
+      color: #DCE3E6;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .ns-my {
+      font-size: 12.5px;
+      color: #9CB2B8;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+    }
+
+    /* IG 9-Grid Visual */
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .ig-cell {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-silver);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ig-cell.dark {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+    .ig-cell.dark .muted { color: #B4C4C9; }
+    .ig-cell.dark .ig-slot { color: #48D1D6; }
+    .ig-slot {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal-accent);
+      display: flex;
+      justify-content: space-between;
+    }
+    .ig-title { font-weight: 600; font-size: 13.5px; }
+    .ig-copy {
+      font-size: 12.5px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line-silver);
+    }
+    .ig-cell.dark .ig-copy { border-top-color: #2D4046; }
+
+    /* Checklist interactive */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--bg-subtle);
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--teal-accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+    .audit-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    /* Callout */
+    .rule-box {
+      background: var(--bg-surface);
+      border-left: 3px solid var(--ink-primary);
+      border-top: 1px solid var(--line-silver);
+      border-right: 1px solid var(--line-silver);
+      border-bottom: 1px solid var(--line-silver);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .rule-box strong { color: var(--ink-primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-size: 12.5px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line-silver);
+        padding: 18px 20px;
+      }
+      .nav-list { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+      .nav-link { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
+      .nav-link.active { border-bottom-color: var(--teal-accent); }
+      .main { padding: 24px 18px 60px; }
+      .grid-2, .grid-3, .ig-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .sidebar, .copy-btn, .btn-print, .toast { display: none !important; }
+      .shell { display: block; }
+      .main { padding: 0; max-width: 100%; }
+      .module { page-break-inside: avoid; }
+      body { background: #FFFFFF; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand-mark">LUX EACH<span class="deg">°</span></div>
+      <div class="brand-sub">品牌社媒、企业邮箱与供应链生产级工具总册</div>
+      <div class="nav-label">Production Modules</div>
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#m1"><span class="nav-num">01</span>强反差口号与科技词库</a></li>
+        <li><a class="nav-link" href="#m2"><span class="nav-num">02</span>企业邮箱与 DNS 配置单</a></li>
+        <li><a class="nav-link" href="#m3"><span class="nav-num">03</span>三端社媒冷启动生产包</a></li>
+        <li><a class="nav-link" href="#m4"><span class="nav-num">04</span>新马 100 达人 BD 建联包</a></li>
+        <li><a class="nav-link" href="#m5"><span class="nav-num">05</span>1688 供应链与审厂铁尺</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-foot">
+      <div class="meta-row"><span>DOMAIN</span><span>luxeach.com</span></div>
+      <div class="meta-row"><span>MARKET</span><span>SG / MY</span></div>
+      <div class="meta-row"><span>VERSION</span><span>PROD 2026.12</span></div>
+      <button class="btn-print" onclick="window.print()">打印本手册 / 导出审厂纸质单</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="doc-header">
+      <div class="kicker"><span class="coral-dot"></span> LUX EACH° OPERATIONS HANDBOOK · PRODUCTION READY</div>
+      <h1 class="doc-title">社媒矩阵、官方企业邮箱与 1688 供应链生产级工具总册</h1>
+      <p class="doc-lead">以「35°C 赤道气候下的 0° 存在感」为唯一北极星，串联产品与供应链根基、品牌强反差口号、官方企业邮箱零成本配置、新马三端社媒冷启动与 100 达人 BD 放量。全册所有文案、DNS 记录、脚本与验厂清单均支持一键复制直接上线使用。</p>
+      <div class="doc-meta-strip">
+        <span>首发双品：<strong>30-Boxers PRO（3条装）+ 30-Socks 200N 船袜（5双装）</strong></span>
+        <span>官方邮箱：<strong>pr@ / hello@ / lab@luxeach.com</strong></span>
+        <span>增长路径：<strong>100 达人 25% 佣金铺量 -> 爆款 Spark Ads 放大</strong></span>
+      </div>
+    </header>
+
+    <!-- MODULE 1 -->
+    <section class="module" id="m1">
+      <div class="module-head">
+        <h2 class="module-title"><span class="module-code">MODULE 01</span>品牌超级口号与科技系统强反差词库（中 / 英 / 马来语）</h2>
+        <span class="module-tag">High-Contrast Copywriting Matrix</span>
+      </div>
+
+      <div class="northstar-band">
+        <div>
+          <div class="ns-en">35°C OUTSIDE. <span class="deg">0°</span> ON SKIN.</div>
+          <div class="ns-zh">外面 35°C 暴汗，身上像没穿。</div>
+          <div class="ns-my">Luar 35°C bahang. Pada kulit, rasa 0°.</div>
+        </div>
+        <button class="copy-btn" data-copy="35°C OUTSIDE. 0° ON SKIN.&#10;外面 35°C 暴汗，身上像没穿。&#10;Luar 35°C bahang. Pada kulit, rasa 0°." style="background:#26B0B5;border-color:#26B0B5;color:#fff;">复制北极星三语</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:15%;">模块 / 载体</th>
+              <th style="width:24%;">中文强反差金句</th>
+              <th style="width:27%;">English (SG / Global)</th>
+              <th style="width:24%;">Bahasa Melayu (MY)</th>
+              <th style="width:10%;">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="strong-punch">北极星主张</span><br><span class="muted">品牌总纲</span></td>
+              <td class="strong-punch">热带的衣服，不该让你感觉到它的存在。</td>
+              <td>Engineered for 35°C. Built to disappear on skin.</td>
+              <td>Direka untuk 35°C. Ringan sampai lupa sedang pakai.</td>
+              <td><button class="copy-btn" data-copy="热带的衣服，不该让你感觉到它的存在。 | Engineered for 35°C. Built to disappear on skin. | Direka untuk 35°C. Ringan sampai lupa sedang pakai.">复制</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">0° HEAT</span><br><span class="muted">2秒单向导湿</span></td>
+              <td class="strong-punch">汗还没来得及黏腿，就已经散了。</td>
+              <td>Sweat vanishes in 2 seconds. Zero cling.</td>
+              <td>Peluh hilang dalam 2 saat. Tak melekat langsung.</td>
+              <td><button class="copy-btn" data-copy="汗还没来得及黏腿，就已经散了。 | Sweat vanishes in 2 seconds. Zero cling. | Peluh hilang dalam 2 saat. Tak melekat langsung.">复制</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">0° PRESS</span><br><span class="muted">无感弹力/防掉跟</span></td>
+              <td class="strong-punch">脱下来没勒痕，跑起来不掉跟。</td>
+              <td>Zero waist marks. Zero heel slip. All day.</td>
+              <td>Tiada kesan getah. Tak melorot walau jalan seharian.</td>
+              <td><button class="copy-btn" data-copy="脱下来没勒痕，跑起来不掉跟。 | Zero waist marks. Zero heel slip. All day. | Tiada kesan getah. Tak melorot walau jalan seharian.">复制</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">0° ODOR</span><br><span class="muted">Ag+ 银离子抑味</span></td>
+              <td class="strong-punch">穿满 12 小时脱鞋，空气里没有尴尬。</td>
+              <td>12 hours in sneakers. Shoes off, zero odor.</td>
+              <td>12 jam dalam kasut. Buka kasut, tiada bau langsung.</td>
+              <td><button class="copy-btn" data-copy="穿满 12 小时脱鞋，空气里没有尴尬。 | 12 hours in sneakers. Shoes off, zero odor. | 12 jam dalam kasut. Buka kasut, tiada bau langsung.">复制</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">0° TAG</span><br><span class="muted">无标签热转印</span></td>
+              <td class="strong-punch">剪掉的不是水洗标，是一整天的刺痒。</td>
+              <td>No itchy tags. Nothing between you and comfort.</td>
+              <td>Tiada label gatal. Selesa terus pada kulit.</td>
+              <td><button class="copy-btn" data-copy="剪掉的不是水洗标，是一整天的刺痒。 | No itchy tags. Nothing between you and comfort. | Tiada label gatal. Selesa terus pada kulit.">复制</button></td>
+            </tr>
+            <tr>
+              <td><span class="strong-punch">30-Boxers PRO</span><br><span class="muted">80S 兰精莫代尔 3条装</span></td>
+              <td class="strong-punch">穿的是内裤，感觉像开了空调。</td>
+              <td>80S Lenzing Modal. Feels like AC under your trousers.</td>
+              <td>80S Lenzing Modal. Rasa macam aircond dalam seluar.</td>
+              <td><button class="copy-btn" data-copy="穿的是内裤，感觉像开了空调。 | 80S Lenzing Modal. Feels like AC under your trousers. | 80S Lenzing Modal. Rasa macam aircond dalam seluar.">复制</button></td>
+            </tr>
+            <tr>
+              <td><span class="strong-punch">30-Socks 200N</span><br><span class="muted">200针防掉跟船袜 5双装</span></td>
+              <td class="strong-punch">隐形的是袜口，死咬不放的是后跟。</td>
+              <td>Invisible in loafers. Locked on your heel for 10,000 steps.</td>
+              <td>Tersembunyi dalam kasut. Melekat kemas 10,000 langkah.</td>
+              <td><button class="copy-btn" data-copy="隐形的是袜口，死咬不放的是后跟。 | Invisible in loafers. Locked on your heel for 10,000 steps. | Tersembunyi dalam kasut. Melekat kemas 10,000 langkah.">复制</button></td>
+            </tr>
+            <tr>
+              <td><span class="strong-punch">5 件循环包装</span><br><span class="muted">零废弃收纳系统</span></td>
+              <td class="strong-punch">包装不进垃圾桶，直接进健身包。</td>
+              <td>Skip the bin. Straight into your gym &amp; travel bag.</td>
+              <td>Jangan buang. Terus guna untuk beg gim &amp; travel.</td>
+              <td><button class="copy-btn" data-copy="包装不进垃圾桶，直接进健身包。 | Skip the bin. Straight into your gym & travel bag. | Jangan buang. Terus guna untuk beg gim & travel.">复制</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section class="module" id="m2">
+      <div class="module-head">
+        <h2 class="module-title"><span class="module-code">MODULE 02</span>官方企业邮箱零成本配置单（luxeach.com × Zoho Mail + Gmail）</h2>
+        <span class="module-tag">Zero-Cost Corporate Email &amp; DNS</span>
+      </div>
+
+      <div class="rule-box">
+        <strong>硬原则：绝不做「纯域名转发」。</strong>单纯转发只能收信、无法以官方域名原生认证发信，新马达人冷开发信极易进 Gmail 垃圾箱。采用 <strong>Zoho Mail 永久免费版（支持 5 个独立账号，国际节点送达率高）+ 腾讯云 DNSPod 配齐 MX/SPF/DKIM/DMARC + 全员自动转发副本至主 Gmail</strong>，15 分钟零成本落地。
+      </div>
+
+      <h3 class="sub-title">2.1 官方邮箱矩阵分工与响应标准</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>邮箱地址</th>
+              <th>核心职责</th>
+              <th>对外展示位置</th>
+              <th>转发与归档规则</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>pr@luxeach.com</strong></td>
+              <td>100 位新马达人冷开发信、寄样邀约、25% 佣金确认、Spark Ads 投流码收集</td>
+              <td>IG / TikTok Bio、官网 Creators 弹窗、达人合作单</td>
+              <td>自动转发副本至主 Gmail 并打标签 <span class="mono">LUXEACH-PR</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>hello@luxeach.com</strong></td>
+              <td>官网商务咨询、新马买家尺码咨询、售后追踪、DMARC 汇总接收</td>
+              <td>官网页脚、5 件套售后卡、Lazada/TikTok 品牌说明</td>
+              <td>自动转发副本至主 Gmail 并打标签 <span class="mono">LUXEACH-CS</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>lab@luxeach.com</strong></td>
+              <td>0° Lab 材质检测背书、媒体素材包发送、研发与供应链正式对外沟通</td>
+              <td>官网 0° Lab 章节、媒体资料包（Press Kit）</td>
+              <td>自动转发副本至主 Gmail 并打标签 <span class="mono">LUXEACH-LAB</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">2.2 腾讯云 DNSPod 逐行 DNS 解析记录表（直接复制粘贴）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>记录类型</th>
+              <th>主机记录</th>
+              <th>记录值（点击右侧一键复制）</th>
+              <th>MX 优先级</th>
+              <th>用途</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">MX</td>
+              <td class="mono">@</td>
+              <td class="mono">mx.zoho.com</td>
+              <td class="mono">10</td>
+              <td>Zoho 主收信服务器</td>
+              <td><button class="copy-btn" data-copy="mx.zoho.com">复制</button></td>
+            </tr>
+            <tr>
+              <td class="mono">MX</td>
+              <td class="mono">@</td>
+              <td class="mono">mx2.zoho.com</td>
+              <td class="mono">20</td>
+              <td>Zoho 备用收信 1</td>
+              <td><button class="copy-btn" data-copy="mx2.zoho.com">复制</button></td>
+            </tr>
+            <tr>
+              <td class="mono">MX</td>
+              <td class="mono">@</td>
+              <td class="mono">mx3.zoho.com</td>
+              <td class="mono">50</td>
+              <td>Zoho 备用收信 2</td>
+              <td><button class="copy-btn" data-copy="mx3.zoho.com">复制</button></td>
+            </tr>
+            <tr>
+              <td class="mono">TXT</td>
+              <td class="mono">@</td>
+              <td class="mono">v=spf1 include:zoho.com ~all</td>
+              <td class="mono">-</td>
+              <td>SPF 发信身份授权（防拒信）</td>
+              <td><button class="copy-btn" data-copy="v=spf1 include:zoho.com ~all">复制</button></td>
+            </tr>
+            <tr>
+              <td class="mono">TXT</td>
+              <td class="mono">zoho._domainkey</td>
+              <td class="mono">v=DKIM1; k=rsa; p=[粘贴 Zoho 后台生成的公钥]</td>
+              <td class="mono">-</td>
+              <td>DKIM 加密签名（进收件箱核心）</td>
+              <td><button class="copy-btn" data-copy="zoho._domainkey">复制主机名</button></td>
+            </tr>
+            <tr>
+              <td class="mono">TXT</td>
+              <td class="mono">_dmarc</td>
+              <td class="mono">v=DMARC1; p=quarantine; rua=mailto:hello@luxeach.com; pct=100</td>
+              <td class="mono">-</td>
+              <td>DMARC 防伪造策略</td>
+              <td><button class="copy-btn" data-copy="v=DMARC1; p=quarantine; rua=mailto:hello@luxeach.com; pct=100">复制</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">2.3 15 分钟落地与防进垃圾箱实操步骤</h3>
+      <div class="grid-2">
+        <div class="block">
+          <div class="block-head"><span class="block-label">配置步骤（按顺序执行）</span><span class="block-sub">STEP 01-05</span></div>
+          <ol style="padding-left:18px;font-size:13px;color:var(--ink-secondary);display:flex;flex-direction:column;gap:6px;">
+            <li>打开 <span class="mono">zoho.com/mail</span> 选择「Forever Free Plan（5 Users）」，填入域名 <span class="mono">luxeach.com</span>，主账号先建 <span class="mono">hello@luxeach.com</span>。</li>
+            <li>在腾讯云 DNSPod 添加 Zoho 提供的域名验证 TXT 记录，点击验证通过后，逐行粘贴上表 3 条 MX + SPF + DMARC。</li>
+            <li>进入 Zoho Mail Admin -> Domains -> Email Configuration -> DKIM，新增 Selector 名为 <span class="mono">zoho</span>，将生成的公钥填入 DNSPod 主机记录 <span class="mono">zoho._domainkey</span> 并点 Verify。</li>
+            <li>在 Zoho Admin -> Users 新增 <span class="mono">pr@luxeach.com</span> 与 <span class="mono">lab@luxeach.com</span>（剩余 2 席留给后续全职运营）。</li>
+            <li>分别登录 3 个邮箱 -> Settings -> Email Forwarding，填入老板主 Gmail 并验证转发；在 Gmail 建过滤器按收件人自动归入 <span class="mono">LUXEACH-PR / LUXEACH-CS / LUXEACH-LAB</span>。</li>
+          </ol>
+        </div>
+        <div class="block">
+          <div class="block-head"><span class="block-label">pr@ 冷开发信预热与防拦截红线</span><span class="block-sub">DELIVERABILITY</span></div>
+          <ul style="padding-left:18px;font-size:13px;color:var(--ink-secondary);display:flex;flex-direction:column;gap:6px;">
+            <li><strong>发信前自测</strong>：用 <span class="mono">pr@luxeach.com</span> 给 <span class="mono">mail-tester.com</span> 发 1 封正文，得分必须 ≥ 9/10 再开群发。</li>
+            <li><strong>第 1 周爬坡</strong>：每天仅发 10–15 封人工定制信，严禁首日群发 50 封触发风控；第 2 周起提至 25–30 封/天。</li>
+            <li><strong>纯文本原则</strong>：开发信不插大图、不塞 3 个以上链接、不写「FREE!!! / 100% / $$$」等垃圾词，只留 1 条 WhatsApp 短链。</li>
+            <li><strong>Gmail 统一回复</strong>：在手机端装 Zoho Mail App 发信，或在 Gmail 设置「Send mail as」走 <span class="mono">smtp.zoho.com:465 (SSL)</span>，确保收件人永远看到 <span class="mono">@luxeach.com</span>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section class="module" id="m3">
+      <div class="module-head">
+        <h2 class="module-title"><span class="module-code">MODULE 03</span>三端社媒冷启动生产包（IG / TikTok / 小红书海外华人）</h2>
+        <span class="module-tag">Bio · 9-Grid · 3 Pinned Scripts · 30-Day Plan</span>
+      </div>
+
+      <h3 class="sub-title">3.1 四端账号 Bio 简介（一键复制直接填表）</h3>
+      <div class="grid-2">
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">@luxeach.official</span> <span class="block-sub">IG / TikTok 全球品牌母号</span></div>
+            <button class="copy-btn" data-copy="35°C Outside. 0° On Skin.&#10;Tropical everyday tech essentials engineered for heat &amp; humidity.&#10;0° Heat · 0° Press · 0° Odor · 0° Tag&#10;PR &amp; Creators: pr@luxeach.com&#10;luxeach.com">复制 Bio</button>
+          </div>
+          <pre class="tpl">35°C Outside. 0° On Skin.
+Tropical everyday tech essentials engineered for heat &amp; humidity.
+0° Heat · 0° Press · 0° Odor · 0° Tag
+PR &amp; Creators: pr@luxeach.com
+luxeach.com</pre>
+        </div>
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">@luxeach.sg</span> <span class="block-sub">新加坡本地号（TikTok 主阵地）</span></div>
+            <button class="copy-btn" data-copy="Built for SG 35°C commute &amp; runs.&#10;80S Modal Boxers · 200N No-Slip Socks · Reusable 5-Piece Pack&#10;Shop via TikTok Shop &amp; Lazada SG&#10;SG Creators (25% Comm): pr@luxeach.com">复制 Bio</button>
+          </div>
+          <pre class="tpl">Built for SG 35°C commute &amp; runs.
+80S Modal Boxers · 200N No-Slip Socks · Reusable 5-Piece Pack
+Shop via TikTok Shop &amp; Lazada SG
+SG Creators (25% Comm): pr@luxeach.com</pre>
+        </div>
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">@luxeach.my</span> <span class="block-sub">马来西亚本地号（TikTok 主阵地）</span></div>
+            <button class="copy-btn" data-copy="Luar 35°C bahang. Pada kulit, rasa 0°.&#10;Seluar dalam 80S Modal &amp; Stokin 200N anti-melorot.&#10;TikTok Shop &amp; Lazada MY Official&#10;Kolaborasi Kreator: pr@luxeach.com">复制 Bio</button>
+          </div>
+          <pre class="tpl">Luar 35°C bahang. Pada kulit, rasa 0°.
+Seluar dalam 80S Modal &amp; Stokin 200N anti-melorot.
+TikTok Shop &amp; Lazada MY Official
+Kolaborasi Kreator: pr@luxeach.com</pre>
+        </div>
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">LUX EACH 35°C 实验室</span> <span class="block-sub">小红书新马海外华人号</span></div>
+            <button class="copy-btn" data-copy="外面 35°C 暴汗，身上像没穿。&#10;专为新加坡/马来西亚湿热气候研发的日常体感基本款&#10;80支莫代尔平角裤 · 200针防掉跟船袜 · 5件循环收纳包装&#10;新马合作与申样：pr@luxeach.com">复制 Bio</button>
+          </div>
+          <pre class="tpl">外面 35°C 暴汗，身上像没穿。
+专为新加坡/马来西亚湿热气候研发的日常体感基本款
+80支莫代尔平角裤 · 200针防掉跟船袜 · 5件循环收纳包装
+新马合作与申样：pr@luxeach.com</pre>
+        </div>
+      </div>
+
+      <h3 class="sub-title">3.2 Instagram 首发 9 宫格视觉排布与强反差文案（按发布倒序，9 最先发 -> 1 最后发占左上）</h3>
+      <div class="ig-grid">
+        <div class="ig-cell">
+          <div>
+            <div class="ig-slot"><span>GRID 01 · 左上首眼</span><span>35°C 蓝天美学</span></div>
+            <div class="ig-title">晴空多巴胺风动主视觉</div>
+            <div class="muted">画面：LE-01/02 纯净晴蓝天仰拍，彩色透光轻薄皮肤衣自然大笑。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>35°C outside. 0° on skin. Made for equatorial mornings that never slow down.</div>
+        </div>
+        <div class="ig-cell dark">
+          <div>
+            <div class="ig-slot"><span>GRID 02 · 中上定调</span><span>0° 品牌宣言</span></div>
+            <div class="ig-title">深青灰极简大字宣言卡</div>
+            <div class="muted">画面：`#162428` 纯底 + 居中白字 `FEEL 0° IN 35°C` + `#48D1D6` 极简圆环。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>Why wear clothes engineered for 20°C Europe in 35°C Singapore?</div>
+        </div>
+        <div class="ig-cell">
+          <div>
+            <div class="ig-slot"><span>GRID 03 · 右上记忆</span><span>5 件循环包装</span></div>
+            <div class="ig-title">冰川青 5 件套 90° 俯拍</div>
+            <div class="muted">画面：发厂终版底板实拍，冰川青快递袋、磨砂分装袋与束口袋秩序排布。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>Skip the bin. Every pack becomes your gym &amp; travel organizer.</div>
+        </div>
+        <div class="ig-cell dark">
+          <div>
+            <div class="ig-slot"><span>GRID 04 · 中左实验</span><span>0° LAB 实测</span></div>
+            <div class="ig-title">白手套 2 秒滴水瞬吸慢镜</div>
+            <div class="muted">画面：自然窗光白手套实拍，水滴落在 80S 莫代尔面 2 秒瞬间扩散。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>PROTOCOL 01: Sweat vanishes in 2 seconds. Zero cling on your commute.</div>
+        </div>
+        <div class="ig-cell">
+          <div>
+            <div class="ig-slot"><span>GRID 05 · 正中产品</span><span>30-Boxers PRO</span></div>
+            <div class="ig-title">80S 兰精莫代尔 3 条装静物</div>
+            <div class="muted">画面：冷白水泥/柔光棚底，展示无侧缝垂坠感与热转印无感腰标。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>80S Lenzing Modal. Feels like AC under your trousers.</div>
+        </div>
+        <div class="ig-cell">
+          <div>
+            <div class="ig-slot"><span>GRID 06 · 中右微距</span><span>30-Socks 200N</span></div>
+            <div class="ig-title">后跟三道波浪硅胶微距实拍</div>
+            <div class="muted">画面：清晨水泥地自然光，反转展示后跟 ≤0.4mm 薄硅胶防滑纹。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>Invisible in loafers. Locked on your heel for 10,000 steps.</div>
+        </div>
+        <div class="ig-cell">
+          <div>
+            <div class="ig-slot"><span>GRID 07 · 下左场景</span><span>CBD 通勤</span></div>
+            <div class="ig-title">08:30 都市快走低机位抓拍</div>
+            <div class="muted">画面：LE-01 西裤配小白鞋大步流星，露出清爽无痕脚踝。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>Walk from MRT to office at 35°C. Arrive dry, zero heel slip.</div>
+        </div>
+        <div class="ig-cell">
+          <div>
+            <div class="ig-slot"><span>GRID 08 · 下中场景</span><span>健身房分装</span></div>
+            <div class="ig-title">健身长凳干湿分离实景</div>
+            <div class="muted">画面：LE-03 健身完把湿衣塞进冰川青束口袋，干净内搭留磨砂袋。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>Wet gear in the pouch. Clean essentials sealed. Zero mess.</div>
+        </div>
+        <div class="ig-cell dark">
+          <div>
+            <div class="ig-slot"><span>GRID 09 · 下右动感</span><span>晨跑体感</span></div>
+            <div class="ig-title">清晨林荫跑道奔跑抓拍</div>
+            <div class="muted">画面：LE-03 + LE-02 晨跑抓拍，阳光斑驳，展现昂跑级轻盈生命力。</div>
+          </div>
+          <div class="ig-copy"><strong>文案：</strong>12 hours in sneakers. Shoes off, zero odor. Welcome to 0° Living.</div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">3.3 TikTok 置顶 3 条爆款短视频逐秒分镜脚本（9:16 竖屏 · 22–25 秒）</h3>
+      <div class="grid-3">
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">置顶 01 · 0° Lab 透气降温实测</span><br><span class="block-sub">核心：2 秒导湿反差</span></div>
+            <button class="copy-btn" data-copy="【置顶 01 · 0° Lab 透气实测 (23s)】&#10;0-3s [强冲突钩子] 画面：把普通闷热棉裤与 30-Boxers 并排，同时滴入蓝色水滴。口播：Still wearing thick cotton in 35°C weather? Watch this.&#10;3-10s [实测验证] 画面：左侧水珠挂在表面不动，右侧 2 秒内瞬间吸干并扩散。字幕：PROTOCOL 01 · 2s One-Way Wicking.&#10;10-18s [体感反差] 画面：自然窗光白手套轻拉 80S 莫代尔展现轻薄回弹+无感热转印标。口播：80S Lenzing Modal. No itchy tag. Sweat gone before it clings.&#10;18-23s [收口引导] 画面：3条装入磨砂袋。字幕：35°C Outside. 0° On Skin. Link in cart.">复制脚本</button>
+          </div>
+          <div class="muted"><strong>0–3s 钩子：</strong>普通棉裤 vs 30-Boxers 同时滴水对比。「Still wearing thick cotton in 35°C? Watch this.」</div>
+          <div class="muted"><strong>3–10s 实测：</strong>左侧挂水珠，右侧 2 秒瞬吸扩散。字标：`PROTOCOL 01 · 2s Wicking`。</div>
+          <div class="muted"><strong>10–18s 反差：</strong>白手套拉伸 80S 莫代尔 + 特写无感热转印腰标，讲清不黏腿不勒腰。</div>
+          <div class="muted"><strong>18–23s 收口：</strong>3 条装滑入磨砂袋，定格 `35°C Outside. 0° On Skin.` 引导小黄车。</div>
+        </div>
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">置顶 02 · 5 件循环包装沉浸开箱</span><br><span class="block-sub">核心：包装进健身包</span></div>
+            <button class="copy-btn" data-copy="【置顶 02 · 5 件循环包装开箱 (24s)】&#10;0-3s [强冲突钩子] 画面：手拿撕烂的普通快递袋扔进垃圾桶，切换干净利落的冰川青包装。口播：Stop throwing away your packaging. Ours goes straight into your gym bag.&#10;3-12s [ASMR 拆解] 画面：快剪 5 件套——冰川青防水外袋、磨砂拉链分装袋、抽绳束口袋、极简吊牌、无字礼盒。&#10;12-19s [真实场景] 画面：健身房长凳，湿毛巾塞束口袋，干净内裤和船袜留磨砂袋，一秒塞进背包。&#10;19-24s [收口引导] 画面：整体陈列。字幕：Zero waste. Built to stay in your daily rotation.">复制脚本</button>
+          </div>
+          <div class="muted"><strong>0–3s 钩子：</strong>烂快递袋扔垃圾桶，切冰川青包装。「Stop throwing packaging away. Ours goes into your gym bag.」</div>
+          <div class="muted"><strong>3–12s 拆解：</strong>ASMR 干脆音效逐一展示 5 件套质感与冰川青高辨识度。</div>
+          <div class="muted"><strong>12–19s 场景：</strong>健身房干湿分离实装演示（湿衣进束口袋、干净替换进磨砂袋）。</div>
+          <div class="muted"><strong>19–24s 收口：</strong>定格「包装不进垃圾桶，直接进健身包」英文金句。</div>
+        </div>
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">置顶 03 · 10,000 步不掉跟实测</span><br><span class="block-sub">核心：200N 三波浪硅胶</span></div>
+            <button class="copy-btn" data-copy="【置顶 03 · 船袜不掉跟挑战 (22s)】&#10;0-3s [强冲突钩子] 画面：穿普通船袜走两步后跟滑进鞋底的尴尬特写。口播：Hate no-show socks that vanish into your shoe after 5 minutes?&#10;3-10s [结构揭秘] 画面：翻开 30-Socks 后跟特写 3 道 ≤0.4mm 波浪薄硅胶 + 无骨平顺袜头。字幕：200N Knit · 3-Wave Silicone Lock.&#10;10-17s [动态实测] 画面：清晨跑道快走、上楼梯、深蹲，脱鞋瞬间袜口纹丝不动。&#10;17-22s [收口引导] 画面：5双冰川冷白/黑白灰套装展示。字幕：5 pairs. Zero slip. Zero odor. Tap yellow cart.">复制脚本</button>
+          </div>
+          <div class="muted"><strong>0–3s 钩子：</strong>普通船袜走 5 步滑进鞋底痛点。「Hate no-show socks that vanish in 5 minutes?」</div>
+          <div class="muted"><strong>3–10s 揭秘：</strong>微距翻拍后跟 3 道薄硅胶 + 手指划过无骨袜头零凸起。</div>
+          <div class="muted"><strong>10–17s 实测：</strong>快走、爬楼、深蹲连续切换，脱鞋一秒袜跟纹丝不动。</div>
+          <div class="muted"><strong>17–22s 收口：</strong>5 双礼袋装出镜，标出黑白灰 / 冰川浅冷两套色系。</div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">3.4 30 天冷启动执行排期与团队分工（1 名全能运营 BD + AI 工具流）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>周期</th>
+              <th>社媒发帖节奏</th>
+              <th>达人 BD 与投流动作</th>
+              <th>硬验收门槛</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>Week 1</strong><br>基建与定调</td>
+              <td>IG 一次性铺完 9 宫格；TikTok 三号上传置顶 3 条；小红书发 3 篇开箱实测。</td>
+              <td>配好 3 个官方邮箱并预热；<span class="mono">pr@</span> 日发 15 封开发信，首批锁定 25 位新马精准达人寄样。</td>
+              <td>邮箱送达评分 ≥ 9/10；首批 25 份实样发出。</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>Week 2</strong><br>达人铺量</td>
+              <td>TikTok 5 条/周（2 实测 + 2 场景 + 1 开箱）；IG 3 贴/周 + 日更 Story；小红书 3 篇/周。</td>
+              <td>累计触达 100 位运动/商务/精致达人；回收首批 15 条达人实穿视频，催单并收集评价。</td>
+              <td>累计寄样 60–80 份；自然出单跑通日均 5–10 单。</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>Week 3</strong><br>测出爆款</td>
+              <td>将高互动达人视频二次混剪同步至官方号与小红书；Story 集中晒真实好评。</td>
+              <td>筛出完播率/点击率前 20% 视频，向达人要 30 天 Spark Ads 授权码，小预算测试投流。</td>
+              <td>跑出 ≥ 3 条可放大视频；MY 单笔 CPA ≤ RM 14.75、SG ≤ S$5.73。</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>Week 4</strong><br>放量复盘</td>
+              <td>固定周频不断更；预告二期 0° UV 皮肤衣拉高品牌期待。</td>
+              <td>砍掉低效素材，预算集中灌入 TOP 3 爆款视频；复盘 30 天退换率与复购反馈回传工厂。</td>
+              <td>稳态冲刺日均 20–30 单（MY 主力），锁定第二批返单数。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section class="module" id="m4">
+      <div class="module-head">
+        <h2 class="module-title"><span class="module-code">MODULE 04</span>新马 100 达人（运动 / 商务 / 精致）BD 建联生产包</h2>
+        <span class="module-tag">Outreach Email · WhatsApp · Commission Sheet</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">pr@luxeach.com 英文首发开发信</span><br><span class="block-sub">COLD OUTREACH · HIGH REPLY</span></div>
+            <button class="copy-btn" data-copy="Subject: Free 5-piece tropical tech set + 25% commission — LUX EACH°&#10;&#10;Hi [Name],&#10;&#10;Loved your recent [running / everyday style / gym] video — super clean vibe.&#10;&#10;We’re LUX EACH°, an everyday tech essentials brand engineered specifically for 35°C SG/MY heat (35°C Outside. 0° On Skin.).&#10;&#10;We’d love to send you our full launch kit for free (no strings attached to try first):&#10;- 30-Boxers PRO (3-pack, 80S Lenzing Modal, 2s sweat-wicking)&#10;- 30-Socks 200N (5-pack no-show socks, 3-wave heel silicone, zero slip)&#10;- Packed in our reusable Glacier Teal 5-piece gym/travel pouch system&#10;&#10;Creator terms for our SG/MY launch:&#10;- 25% flat commission on TikTok Shop&#10;- Official Spark Ads paid boost on top-performing videos (more reach + extra commission for you)&#10;&#10;Want us to ship a set in your size? Just reply with your size (M/L/XL/2XL) or ping us on WhatsApp here: [WhatsApp Link]&#10;&#10;Best,&#10;PR &amp; Creator Team&#10;LUX EACH° | pr@luxeach.com | luxeach.com">复制开发信</button>
+          </div>
+          <pre class="tpl">Subject: Free 5-piece tropical tech set + 25% commission — LUX EACH°
+
+Hi [Name],
+
+Loved your recent [running / everyday style / gym] video — super clean vibe.
+
+We’re LUX EACH°, an everyday tech essentials brand engineered specifically for 35°C SG/MY heat (35°C Outside. 0° On Skin.).
+
+We’d love to send you our full launch kit for free (no strings attached to try first):
+- 30-Boxers PRO (3-pack, 80S Lenzing Modal, 2s sweat-wicking)
+- 30-Socks 200N (5-pack no-show socks, 3-wave heel silicone, zero slip)
+- Packed in our reusable Glacier Teal 5-piece gym/travel pouch system
+
+Creator terms for our SG/MY launch:
+- 25% flat commission on TikTok Shop
+- Official Spark Ads paid boost on top-performing videos (more reach + extra commission for you)
+
+Want us to ship a set in your size? Just reply with your size (M/L/XL/2XL) or ping us on WhatsApp here: [WhatsApp Link]
+
+Best,
+PR &amp; Creator Team
+LUX EACH° | pr@luxeach.com | luxeach.com</pre>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <div><span class="block-label">WhatsApp 30 秒极简 4 阶段跟进话术</span><br><span class="block-sub">FAST CLOSING SCRIPTS</span></div>
+            <button class="copy-btn" data-copy="【1. 首次触达】Hi [Name]! LUX EACH° here (35°C tropical everyday tech). Sending out our free 5-piece Boxers + 200N No-Slip Socks kit for SG/MY creators + 25% TikTok Shop commission &amp; paid Spark Ads boost. Drop your size + address if keen!&#10;&#10;【2. 48小时轻跟进】Hey [Name], quick bump — still holding a kit for you in this week’s batch. Let me know your size if you’d like to test them!&#10;&#10;【3. 寄出同步】Your LUX EACH° kit is on the way! Tracking: [Tracking No.]. When it lands, test the heel grip &amp; the reusable gym pouch — would love your honest take!&#10;&#10;【4. 要投流码】Awesome video [Name]! Engagement is super strong. Could you share the 30-day TikTok Spark Ads code so we can put ad spend behind it and push your commission?">复制全部 4 条</button>
+          </div>
+          <pre class="tpl"><strong>[1. 首次极简触达]</strong>
+Hi [Name]! LUX EACH° here (35°C tropical everyday tech). Sending out our free 5-piece Boxers + 200N No-Slip Socks kit for SG/MY creators + 25% TikTok Shop commission &amp; paid Spark Ads boost. Drop your size + address if keen!
+
+<strong>[2. 48 小时无压跟进]</strong>
+Hey [Name], quick bump — still holding a kit for you in this week’s batch. Let me know your size if you’d like to test them!
+
+<strong>[3. 寄样单号同步]</strong>
+Your LUX EACH° kit is on the way! Tracking: [Tracking No.]. When it lands, test the heel grip &amp; the reusable gym pouch — would love your honest take!
+
+<strong>[4. 爆款申请 Spark Ads 授权码]</strong>
+Awesome video [Name]! Engagement is super strong. Could you share the 30-day TikTok Spark Ads code so we can put ad spend behind it and push your commission?</pre>
+        </div>
+      </div>
+
+      <h3 class="sub-title">4.1 达人寄样与 25% 佣金 + 投流放大合作确认单（发给达人确认用）</h3>
+      <div class="block">
+        <div class="block-head">
+          <div><span class="block-label">LUX EACH° Creator Collaboration Confirmation Sheet</span><span class="block-sub">SG / MY STANDARD</span></div>
+          <button class="copy-btn" data-copy="LUX EACH° CREATOR COLLAB CONFIRMATION&#10;1. Free Sample Kit: 30-Boxers PRO (3-Pack, Size: ___) + 30-Socks 200N (5-Pack, EU 40-45, Color: Black-White-Grey / Glacier Cool) + 5-Piece Reusable Packaging.&#10;2. Commission &amp; Pricing: 25% TikTok Shop Affiliate Commission (SG S$22.90 / Early Bird S$19.99 | MY RM 59 / Early Bird RM 55).&#10;3. Deliverable: 1 authentic TikTok video (15-30s) within 7 days of receiving parcel, tagging official product link. Key real tests to show: (a) 2s breathable feel or zero heel slip, (b) reusable 5-piece gym/travel pouch.&#10;4. Paid Amplification: If organic performance hits benchmark, LUX EACH° may request a 30-day Spark Ads authorization code to invest official ad spend directly on your post — you keep 100% of affiliate commissions generated from ad traffic.&#10;5. Contact: pr@luxeach.com">复制确认单</button>
+        </div>
+        <pre class="tpl">LUX EACH° CREATOR COLLAB CONFIRMATION
+1. Free Sample Kit: 30-Boxers PRO (3-Pack, Size: ___) + 30-Socks 200N (5-Pack, EU 40-45, Color: Black-White-Grey / Glacier Cool) + 5-Piece Reusable Packaging.
+2. Commission &amp; Pricing: 25% TikTok Shop Affiliate Commission (SG S$22.90 / Early Bird S$19.99 | MY RM 59 / Early Bird RM 55).
+3. Deliverable: 1 authentic TikTok video (15-30s) within 7 days of receiving parcel, tagging official product link. Key real tests to show: (a) 2s breathable feel or zero heel slip, (b) reusable 5-piece gym/travel pouch.
+4. Paid Amplification: If organic performance hits benchmark, LUX EACH° may request a 30-day Spark Ads authorization code to invest official ad spend directly on your post — you keep 100% of affiliate commissions generated from ad traffic.
+5. Contact: pr@luxeach.com</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 5 -->
+    <section class="module" id="m5">
+      <div class="module-head">
+        <h2 class="module-title"><span class="module-code">MODULE 05</span>【产品是根】1688 供应链长期协同与现场审厂技术验收标准单</h2>
+        <span class="module-tag">Factory QA · Zhongshan &amp; Zhuji Standards</span>
+      </div>
+
+      <div class="rule-box">
+        <strong>供应链长期协同铁律：</strong>所有营销与社媒流量都建立在「到手体感超过预期」之上。与 1688 源头厂建立长期合作必须执行 <strong>封样留底（双封样，厂我各留 1 套）+ 批批抽检 + 检测报告原件归档 + 严守「零外露字标/统一足底或内腰烫印」</strong>，任何一批次私自降克重或换纱线直接拒收。
+      </div>
+
+      <h3 class="sub-title">5.1 首发双核心产线技术验收红线对照表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">产线与主力厂</th>
+              <th style="width:24%;">锁定面料与核心结构</th>
+              <th style="width:30%;">现场实测与大货抽检红线</th>
+              <th style="width:30%;">印标、包装与合规硬要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="strong-punch">中山内裤线</span><br><span class="mono">30-Boxers PRO</span><br><span class="muted">首选：广州资优名品 5071（中山产）<br>对标：中山金丰盈 H008</span></td>
+              <td>80S 细旦兰精莫代尔（91%–93.5%）+ 氨纶（6.5%–9%）；一体无侧缝剪裁；单向导湿抑味裆部；单条实重对标封样不偷减。</td>
+              <td>
+                1. <strong>2 秒导湿实测</strong>：常温清水滴裆部，2 秒内完全渗扩散开，表面不挂珠。<br>
+                2. <strong>腰筋回弹</strong>：拉伸 10 次无松垮卷边，无硬骨压痕。<br>
+                3. <strong>色牢度与缩水</strong>：深色泡温水 10 分钟不严重浮色，水洗不变形。
+              </td>
+              <td>
+                1. <strong>0° TAG</strong>：彻底剪除传统布标，改用腰内无感热转印标（<span class="mono">M / L / XL / 2XL</span>）。<br>
+                2. <strong>文件原件</strong>：索取带 CMA/CNAS 公章的成分与抑味抗菌实测报告原件扫描件。<br>
+                3. <strong>包装匹配</strong>：3 条装平整入我方自带磨砂拉链袋，零褶皱线头。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="strong-punch">诸暨船袜线</span><br><span class="mono">30-Socks 200N</span><br><span class="muted">首选：诸暨市阅物袜业（卢艳敏 17758161322）<br>款号 M2502 / A8009-1<br>对标：北夏 24009 / 浙井 6104</span></td>
+              <td>200 针高密精梳棉 + 脚背蜂窝透气网眼 + 后跟 3 道波浪防滑薄硅胶 + 真手工无骨对目缝头；EU 40–45 均码。</td>
+              <td>
+                1. <strong>硅胶防掉跟红线</strong>：后跟 3 道扁平薄硅胶（厚度 ≤0.4mm），手摸不硌脚、现场实穿上脚走跳 3 分钟不滑落，并现场用手机拍清晰内侧硅胶实拍图。<br>
+                2. <strong>无骨缝头</strong>：反面翻开用指腹划过脚趾缝，零凸起硬梗。<br>
+                3. <strong>脚趾/后跟加固</strong>：扯动不露底洞，久穿不易破。
+              </td>
+              <td>
+                1. <strong>外侧零印字</strong>：袜身外露区严禁任何文字/Logo，仅在袜底足弓悬空区烫印 <span class="mono">LUX EACH°</span>。<br>
+                2. <strong>双套色卡现货</strong>：核实「黑白灰 5 双」与「冰川浅冷 5 双」实时库存与补货交期。<br>
+                3. <strong>代包与报告</strong>：确认自带 5 件套礼袋代包工费与起订量；索取 CMA/CNAS 成分抑味报告原件。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">5.2 现场验厂可勾选随身核验单（支持浏览器自动保存进度 / 一键打印带去工厂）</h3>
+      <div class="block">
+        <div class="audit-bar">
+          <span>现场核验完成度：<strong id="audit-progress">0 / 10</strong></span>
+          <div style="display:flex;gap:8px;">
+            <button class="copy-btn" onclick="resetAudit()">重置勾选</button>
+            <button class="copy-btn" onclick="window.print()" style="background:var(--bg-dark);color:#fff;border-color:var(--bg-dark);">打印验厂单</button>
+          </div>
+        </div>
+        <div id="audit-list">
+          <label class="check-item"><input type="checkbox" data-id="a1" /><span><strong>[产线核实]</strong> 确认工厂为自有织机/车缝源头车间（非二道贩子），拍车间机台与仓库实时库存留底。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a2" /><span><strong>[物理实测·船袜硅胶]</strong> 现场检查 3 道扁平波浪硅胶厚度（≤0.4mm 不硌脚），手机微距实拍内侧硅胶供 04–09 商品卡使用。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a3" /><span><strong>[物理实测·无骨与导湿]</strong> 手摸船袜无骨缝头零棱线；内裤裆部现场滴水测试 2 秒导湿扩散。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a4" /><span><strong>[色准与现货核对]</strong> 对照色卡核对黑白灰与冰川浅冷两套 5 双装现货数量，问清黑/白缺货补单交期（精确到天）。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a5" /><span><strong>[印标铁律确认]</strong> 确认袜身外侧零印字、仅足底足弓区烫印 <span class="mono">LUX EACH°</span>；内裤腰内热转印 4 码无布标，敲定起订量与单价。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a6" /><span><strong>[自带 5 件套代包核算]</strong> 核清我方寄送 5 件套包装入厂后的代包费/套、质检剪线头标准及单箱装箱数。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a7" /><span><strong>[CMA/CNAS 检测原件]</strong> 当场索取加盖公章的面料成分与抑味抗菌检测报告清晰扫描件（留作 0° Lab 官网与平台合规底档）。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a8" /><span><strong>[成本红线锁定]</strong> 复核船袜裸袜 ¥3.72–4.10/双 + 包装 ¥9/套（落地 ≤ ¥29.5/套），内裤对标阶梯价，确认小批量首单门槛。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a9" /><span><strong>[双封样签字]</strong> 双方在最终确认样上签字日期封存（厂留 1 套、我方带走 1 套），大货偏离封样即无条件返工或退货。</span></label>
+          <label class="check-item"><input type="checkbox" data-id="a10" /><span><strong>[长期深度协同建群]</strong> 拉通老板、厂方大客户经理与跟单拉微信群，明确后续爆单 7–10 天快返产能预留机制。</span></label>
+        </div>
+      </div>
+
+      <h3 class="sub-title">5.3 1688 长期深度沟通标准开场白（发厂谈合作/拿样用）</h3>
+      <div class="block">
+        <div class="block-head">
+          <span class="block-label">品牌方长期合作建联话术（去散客感、立品牌势能）</span>
+          <button class="copy-btn" data-copy="你好，我们是做新加坡和马来西亚市场的自有日常科技品牌 LUX EACH°，首批主推 80S 兰精莫代尔平角裤和 200N 防掉跟无骨船袜，走中高端礼袋装+达人放量路线，不打低价战，重品质与稳定复购。想和贵厂建立长期稳定的主力供应合作，先沟通 4 个硬标准：1）现有主力款大货现货色卡与小批量首单门槛；2）严格按我们封样克重、无骨缝头与薄硅胶标准走货，不降配；3）外侧零印字、仅做足底/腰内无感烫印及自带包装代包的单价；4）提供带 CMA/CNAS 公章的成分与抑味检测报告原件。方便的话发一份报价明细，合适我们直接约现场看厂封样。">复制话术</button>
+        </div>
+        <pre class="tpl">你好，我们是做新加坡和马来西亚市场的自有日常科技品牌 LUX EACH°，首批主推 80S 兰精莫代尔平角裤和 200N 防掉跟无骨船袜，走中高端礼袋装+达人放量路线，不打低价战，重品质与稳定复购。想和贵厂建立长期稳定的主力供应合作，先沟通 4 个硬标准：
+1）现有主力款大货现货色卡与小批量首单门槛；
+2）严格按我们封样克重、无骨缝头与薄硅胶标准走货，不降配；
+3）外侧零印字、仅做足底/腰内无感烫印及自带包装代包的单价；
+4）提供带 CMA/CNAS 公章的成分与抑味检测报告原件。
+方便的话发一份报价明细，合适我们直接约现场看厂封样。</pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+  // Copy to clipboard
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = '已复制';
+      btn.classList.add('copied');
+      showToast('已复制到剪贴板');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1400);
+    });
+  });
+
+  // Sidebar active highlight
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('.module');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector('.nav-link[href="#' + entry.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px' });
+  sections.forEach(s => obs.observe(s));
+
+  // Factory audit checklist persistence
+  const STORAGE_KEY = 'luxeach_factory_audit_v1';
+  const checkboxes = document.querySelectorAll('#audit-list input[type="checkbox"]');
+  const progressEl = document.getElementById('audit-progress');
+
+  function updateAuditUI() {
+    let checked = 0;
+    const state = {};
+    checkboxes.forEach(cb => {
+      const id = cb.getAttribute('data-id');
+      state[id] = cb.checked;
+      if (cb.checked) {
+        checked++;
+        cb.closest('.check-item').classList.add('done');
+      } else {
+        cb.closest('.check-item').classList.remove('done');
+      }
+    });
+    progressEl.textContent = checked + ' / ' + checkboxes.length;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function loadAudit() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      checkboxes.forEach(cb => {
+        const id = cb.getAttribute('data-id');
+        if (saved[id]) cb.checked = true;
+      });
+    } catch (e) {}
+    updateAuditUI();
+  }
+
+  function resetAudit() {
+    checkboxes.forEach(cb => { cb.checked = false; });
+    updateAuditUI();
+    showToast('已重置现场验厂勾选');
+  }
+
+  checkboxes.forEach(cb => cb.addEventListener('change', updateAuditUI));
+  loadAudit();
+</script>
+</body>
+</html>

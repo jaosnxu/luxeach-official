@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUX EACH° 全链路总控工作台 · THE 0° STANDARD</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-warm: #F4F1EA;
+      --ink: #112226;
+      --ink-soft: #4A5B60;
+      --ink-muted: #7B8C91;
+      --line: rgba(17, 34, 38, 0.10);
+      --line-strong: rgba(17, 34, 38, 0.22);
+
+      /* Young Tropical Palette — Alive, Bright, Confident */
+      --sky: #0082C8;
+      --sky-soft: #E6F4FC;
+      --sun: #F4B400;
+      --sun-soft: #FEF7DC;
+      --mint: #0F9D7A;
+      --mint-soft: #E4F7F2;
+      --coral: #EB5E41;
+      --coral-soft: #FDECE8;
+      --deep-teal: #0F2B30;
+
+      --status-locked: #0F9D7A;
+      --status-locked-bg: #E4F7F2;
+      --status-decide: #EB5E41;
+      --status-decide-bg: #FDECE8;
+      --status-next: #0082C8;
+      --status-next-bg: #E6F4FC;
+
+      --radius: 6px;
+      --radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Top Architectural Control Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .wordmark {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+    }
+    .wordmark .deg {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border: 2px solid var(--sky);
+      border-radius: 50%;
+      margin-left: 3px;
+      margin-bottom: 10px;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 6px 11px;
+      border-radius: 4px;
+      transition: all 0.2s var(--ease);
+    }
+    .nav-links a:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-soft);
+      transition: all 0.2s var(--ease);
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 36px 28px 96px;
+    }
+
+    /* Hero Control Banner */
+    .hero-panel {
+      background: var(--deep-teal);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 36px;
+      align-items: end;
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 420px;
+      height: 6px;
+      background: linear-gradient(90deg, var(--sky) 0%, var(--mint) 35%, var(--sun) 70%, var(--coral) 100%);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 12px;
+    }
+    .hero-h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero-h1 span {
+      color: #7AD7F0;
+    }
+    .hero-lead {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 680px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+    }
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .kpi-num.c-mint { color: #5CE1B8; }
+    .kpi-num.c-coral { color: #FF8E72; }
+    .kpi-num.c-sky { color: #7AD7F0; }
+    .kpi-lbl {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Section Header */
+    .sec {
+      padding-top: 28px;
+      margin-bottom: 52px;
+      border-top: 2px solid var(--ink);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--sky);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+    .sec-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+      max-width: 560px;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .badge.locked { background: var(--status-locked-bg); color: var(--status-locked); }
+    .badge.locked::before { background: var(--status-locked); }
+    .badge.decide { background: var(--status-decide-bg); color: var(--status-decide); }
+    .badge.decide::before { background: var(--status-decide); }
+    .badge.next { background: var(--status-next-bg); color: var(--status-next); }
+    .badge.next::before { background: var(--status-next); }
+
+    /* Grid Layouts */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    /* Board Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .card:hover {
+      border-color: var(--line-strong);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    .spec-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .spec-list li {
+      font-size: 13px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .spec-list li span:first-child {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .spec-list li strong {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Jinqiang Sharp Contrast Copy Matrix */
+    .copy-matrix {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .copy-matrix-head {
+      background: var(--surface-warm);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .copy-matrix-head h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .copy-row {
+      display: grid;
+      grid-template-columns: 165px 1.2fr 1.2fr 92px;
+      gap: 16px;
+      padding: 15px 24px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .copy-row:last-child { border-bottom: none; }
+    .copy-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .copy-zh {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .copy-en {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .btn-copy {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      transition: all 0.18s var(--ease);
+    }
+    .btn-copy:hover,
+    .btn-copy.copied {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Section 4: V7.0 A/B/C Interactive Switcher */
+    .abc-switcher {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .abc-tab {
+      flex: 1;
+      min-width: 240px;
+      text-align: left;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      transition: all 0.22s var(--ease);
+    }
+    .abc-tab:hover { border-color: var(--ink-soft); }
+    .abc-tab.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .abc-tab .tab-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .abc-tab .tab-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .abc-tab .tab-sub {
+      font-size: 12.5px;
+      opacity: 0.78;
+    }
+    .swatch-strip {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    /* Live Interactive Stage */
+    .stage-panel {
+      display: none;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      margin-bottom: 24px;
+      background: var(--surface);
+    }
+    .stage-panel.active { display: block; }
+
+    .mock-browser-bar {
+      background: #1A2428;
+      color: rgba(255,255,255,0.75);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .mock-dots { display: flex; gap: 6px; }
+    .mock-dots span {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(255,255,255,0.28);
+    }
+
+    /* Mock Hero inside each A/B/C plan */
+    .mock-hero {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      overflow: hidden;
+    }
+    .mock-hero-visual {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+    }
+    .mock-hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mock-hero-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+    .mock-headline {
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .mock-subline {
+      font-size: 14.5px;
+      font-weight: 600;
+      max-width: 460px;
+      margin-bottom: 18px;
+    }
+    .mock-progress {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .mock-progress-bar {
+      width: 72px;
+      height: 2px;
+      background: rgba(255,255,255,0.35);
+      position: relative;
+    }
+    .mock-progress-bar::after {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 62%;
+      background: currentColor;
+    }
+
+    .mock-side {
+      padding: 30px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .mock-side-thumbs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .mock-thumb {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+    .mock-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mock-thumb span {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 3px;
+      background: rgba(17, 34, 38, 0.82);
+      color: #FFFFFF;
+    }
+
+    /* Plan A Theme: Dopamine Sky */
+    .theme-a .mock-hero-overlay {
+      background: linear-gradient(180deg, rgba(0, 72, 124, 0.25) 0%, rgba(0, 48, 86, 0.68) 100%);
+      color: #FFFFFF;
+    }
+    .theme-a .mock-side {
+      background: #F3FAFE;
+      border-left: 1px solid rgba(0, 130, 200, 0.15);
+    }
+
+    /* Plan B Theme: On Running Swiss Motion */
+    .theme-b .mock-hero-overlay {
+      background: linear-gradient(180deg, rgba(17, 34, 38, 0.22) 0%, rgba(17, 34, 38, 0.78) 100%);
+      color: #FFFFFF;
+    }
+    .theme-b .mock-side {
+      background: #FFFFFF;
+      border-left: 1px solid var(--line);
+    }
+
+    /* Plan C Theme: Warm Tropical Living */
+    .theme-c .mock-hero-overlay {
+      background: linear-gradient(180deg, rgba(35, 30, 24, 0.14) 0%, rgba(35, 30, 24, 0.68) 100%);
+      color: #FFFFFF;
+    }
+    .theme-c .mock-side {
+      background: #F8F5EE;
+      border-left: 1px solid rgba(120, 95, 60, 0.15);
+    }
+
+    .pick-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: var(--surface-warm);
+      border-top: 1px solid var(--line);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-pick {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 4px;
+      transition: all 0.2s var(--ease);
+    }
+    .btn-pick:hover { background: var(--sky); }
+    .btn-pick.picked { background: var(--mint); }
+
+    /* Comparison Table */
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+    .cmp-table th,
+    .cmp-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .cmp-table th {
+      background: var(--surface-warm);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table td:first-child {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      width: 140px;
+    }
+
+    /* Persona & Asset Gallery */
+    .asset-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .asset-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .asset-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .asset-meta {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .asset-meta strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+    .asset-meta span { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+
+    /* Decision Dock */
+    .decision-dock {
+      background: var(--deep-teal);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .decision-dock h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .decision-dock p { font-size: 13px; color: rgba(255,255,255,0.75); }
+    .decision-output {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(255,255,255,0.1);
+      padding: 10px 14px;
+      border-radius: 4px;
+      color: #7AD7F0;
+    }
+
+    /* Verified Local Links Footer */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .dir-link {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.2s var(--ease);
+    }
+    .dir-link:hover { border-color: var(--sky); }
+    .dir-link strong { font-size: 13.5px; }
+    .dir-link span { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+    .hidden-by-filter { display: none !important; }
+
+    @media (max-width: 1040px) {
+      .hero-panel, .mock-hero { grid-template-columns: 1fr; }
+      .grid-3, .grid-4, .asset-strip, .dir-grid { grid-template-columns: repeat(2, 1fr); }
+      .copy-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { padding: 20px 16px 64px; }
+      .hero-panel { padding: 24px 20px; }
+      .grid-2, .grid-3, .grid-4, .kpi-grid, .asset-strip, .dir-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Control Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="#" class="wordmark">LUX EACH<span class="deg"></span></a>
+        <span class="brand-sub">FULL-CHAIN CONTROL TOWER · SG &amp; MY</span>
+      </div>
+
+      <nav class="nav-links" aria-label="六大板块导航">
+        <a href="#sec-1">01 北极星与研发</a>
+        <a href="#sec-2">02 1688 供应链</a>
+        <a href="#sec-3">03 商标邮箱基建</a>
+        <a href="#sec-4">04 官网 V7.0 比选</a>
+        <a href="#sec-5">05 数字人视觉库</a>
+        <a href="#sec-6">06 社媒与 100 达人</a>
+      </nav>
+
+      <div class="filter-bar" role="group" aria-label="状态筛选">
+        <button class="filter-btn active" onclick="filterStatus('all', this)">全部</button>
+        <button class="filter-btn" onclick="filterStatus('decide', this)">待老板确认</button>
+        <button class="filter-btn" onclick="filterStatus('locked', this)">已锁死</button>
+        <button class="filter-btn" onclick="filterStatus('next', this)">下阶段</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Executive Control Banner -->
+    <section class="hero-panel">
+      <div>
+        <div class="kicker">NORTH STAR · 35°C TROPICAL SENSORY ENGINEERING</div>
+        <h1 class="hero-h1">35°C 暴汗，<span>身上像没穿。</span></h1>
+        <p class="hero-lead">
+          从男士船袜与平角裤低 SKU 切入跑通闭环，终局对标「蕉内居家体感 × 瑞士昂跑国际运动理念」，吃下东南亚的优衣库全日常场景。产品与供应链是根，六大板块统一在 THE 0° STANDARD 下逐段拍板、绝不走样。
+        </p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num c-mint">6</div>
+          <div class="kpi-lbl">已拍板锁死基石项</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num c-coral">4</div>
+          <div class="kpi-lbl">待老板多选一确认</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num c-sky">3</div>
+          <div class="kpi-lbl">下阶段排期放量项</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: NORTH STAR & R&D -->
+    <section class="sec" id="sec-1">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">MODULE 01 · NORTH STAR &amp; PRODUCT R&amp;D</div>
+          <h2 class="sec-title">北极星目标与产品研发根基</h2>
+        </div>
+        <p class="sec-desc">先用 30-Boxers PRO 与 30-Socks 200N 控 SKU 跑通体验与复购，再由 0° 科技体系向上延展防晒皮肤衣、女士无感线与全天候日常基本款。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" data-status="locked">
+          <div class="card-top">
+            <div>
+              <div class="card-code">STRATEGY 01</div>
+              <h3>品牌终局与品类跃迁路径</h3>
+            </div>
+            <span class="badge locked">已拍板锁死</span>
+          </div>
+          <p>不做冷淡奢侈品，不做低价跨境卖货站。做东南亚 24–38 岁年轻群体每天都在穿的「35°C 体感科技基本款」。</p>
+          <ul class="spec-list">
+            <li><span>Phase 1 切入</span><strong>30-Boxers 3条装 + 30-Socks 5双装</strong></li>
+            <li><span>Phase 2 破圈</span><strong>0° UV 轻薄防晒皮肤衣 + 女士 0°</strong></li>
+            <li><span>Phase 3 终局</span><strong>东南亚优衣库级全日常场景</strong></li>
+          </ul>
+        </article>
+
+        <article class="card" data-status="locked">
+          <div class="card-top">
+            <div>
+              <div class="card-code">THE 0° STANDARD</div>
+              <h3>五大可测量体感工程指标</h3>
+            </div>
+            <span class="badge locked">已拍板锁死</span>
+          </div>
+          <p>把主观的“穿着舒服”翻译成工厂与实验室能死磕的物理数据，对外零虚假噱头、零违规级数表述。</p>
+          <ul class="spec-list">
+            <li><span>0° HEAT</span><strong>80S 兰精莫代尔 · 2 秒单向导湿</strong></li>
+            <li><span>0° PRESS</span><strong>一体无侧缝 · ≤0.4mm 三波浪防滑</strong></li>
+            <li><span>0° ODOR / TAG</span><strong>Ag+ 纱线级抑味 · 零织标无骨缝头</strong></li>
+          </ul>
+        </article>
+
+        <article class="card" data-status="decide">
+          <div class="card-top">
+            <div>
+              <div class="card-code">VERBAL IDENTITY</div>
+              <h3>品牌超级口号定稿（金枪反差法）</h3>
+            </div>
+            <span class="badge decide">待老板确认</span>
+          </div>
+          <p>彻底砍掉平庸散文，所有官网大字、包装烫印、短视频前 3 秒统一用「一句话强冲突反差」打穿记忆。</p>
+          <ul class="spec-list">
+            <li><span>主推英文</span><strong>35°C Outside. 0° On Skin.</strong></li>
+            <li><span>主推中文</span><strong>35°C 暴汗，身上像没穿。</strong></li>
+            <li><span>包装金句</span><strong>包装不进垃圾桶，进健身包。</strong></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Jinqiang Sharp Contrast Copy Library -->
+      <div class="copy-matrix" data-status="decide">
+        <div class="copy-matrix-head">
+          <h3>品牌超级反差词库（官网 / 包装 / 短视频通用 · 点击一键复制）</h3>
+          <span class="badge decide">待老板拍板定稿</span>
+        </div>
+        <div class="copy-row">
+          <div class="copy-tag">NORTH STAR</div>
+          <div class="copy-zh">35°C 暴汗，身上像没穿。</div>
+          <div class="copy-en">35°C Outside. 0° On Skin.</div>
+          <button class="btn-copy" onclick="copyText('35°C 暴汗，身上像没穿。 / 35°C Outside. 0° On Skin.', this)">复制</button>
+        </div>
+        <div class="copy-row">
+          <div class="copy-tag">0° HEAT · 导湿</div>
+          <div class="copy-zh">进地铁不粘腿，出太阳不闷汗。</div>
+          <div class="copy-en">Zero Cling in Transit. Zero Swamp in Sunlight.</div>
+          <button class="btn-copy" onclick="copyText('进地铁不粘腿，出太阳不闷汗。 / Zero Cling in Transit. Zero Swamp in Sunlight.', this)">复制</button>
+        </div>
+        <div class="copy-row">
+          <div class="copy-tag">0° PRESS · 力学</div>
+          <div class="copy-zh">穿一整天，腰上没印子，脚后跟不掉袜。</div>
+          <div class="copy-en">All-Day Wear. Zero Waist Marks. Zero Heel Slip.</div>
+          <button class="btn-copy" onclick="copyText('穿一整天，腰上没印子，脚后跟不掉袜。 / All-Day Wear. Zero Waist Marks. Zero Heel Slip.', this)">复制</button>
+        </div>
+        <div class="copy-row">
+          <div class="copy-tag">0° ODOR · 抑味</div>
+          <div class="copy-zh">跑完 5 公里，脱鞋不尴尬。</div>
+          <div class="copy-en">Run 5K. Take Your Shoes Off Anywhere.</div>
+          <button class="btn-copy" onclick="copyText('跑完 5 公里，脱鞋不尴尬。 / Run 5K. Take Your Shoes Off Anywhere.', this)">复制</button>
+        </div>
+        <div class="copy-row">
+          <div class="copy-tag">0° TAG · 无感</div>
+          <div class="copy-zh">没有标签，才叫贴身。</div>
+          <div class="copy-en">No Tag. Just Skin.</div>
+          <button class="btn-copy" onclick="copyText('没有标签，才叫贴身。 / No Tag. Just Skin.', this)">复制</button>
+        </div>
+        <div class="copy-row">
+          <div class="copy-tag">30-BOXERS PRO</div>
+          <div class="copy-zh">80 支像空气，湿了 2 秒干。</div>
+          <div class="copy-en">80S Like Air. Wicks Dry in 2 Seconds.</div>
+          <button class="btn-copy" onclick="copyText('80 支像空气，湿了 2 秒干。 / 80S Like Air. Wicks Dry in 2 Seconds.', this)">复制</button>
+        </div>
+        <div class="copy-row">
+          <div class="copy-tag">30-SOCKS 200N</div>
+          <div class="copy-zh">200 针隐形，走一万步不掉跟。</div>
+          <div class="copy-en">200-Needle Invisible. Locked for 10,000 Steps.</div>
+          <button class="btn-copy" onclick="copyText('200 针隐形，走一万步不掉跟。 / 200-Needle Invisible. Locked for 10,000 Steps.', this)">复制</button>
+        </div>
+        <div class="copy-row">
+          <div class="copy-tag">5-PIECE KIT</div>
+          <div class="copy-zh">包装不进垃圾桶，进健身包。</div>
+          <div class="copy-en">Never Hits the Bin. Goes Straight to Your Gym Bag.</div>
+          <button class="btn-copy" onclick="copyText('包装不进垃圾桶，进健身包。 / Never Hits the Bin. Goes Straight to Your Gym Bag.', this)">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: 1688 SUPPLY CHAIN -->
+    <section class="sec" id="sec-2">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">MODULE 02 · 1688 SUPPLY CHAIN &amp; FACTORY AUDIT</div>
+          <h2 class="sec-title">1688 供应链长期协同与现场验厂（产品是根）</h2>
+        </div>
+        <p class="sec-desc">营销只能卖第一单，只有把 1688 源头工厂变成长期研发伙伴，用现场实测锁死大货稳定性，复购才会自然滚起来。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" data-status="locked">
+          <div class="card-top">
+            <div>
+              <div class="card-code">FACTORY 01 · ZHONGSHAN</div>
+              <h3>中山内裤主供（30-Boxers PRO）</h3>
+            </div>
+            <span class="badge locked">已拍板锁死</span>
+          </div>
+          <p>按热带体感标准建立长期打样与批次留样机制，绝不拿通货贴牌凑数。</p>
+          <ul class="spec-list">
+            <li><span>核心面料</span><strong>80S 兰精莫代尔（冰川白/冰雾灰/太空银）</strong></li>
+            <li><span>底裆铁律</span><strong>2 秒单向导湿 · 严禁加疏水柔顺剂</strong></li>
+            <li><span>结构工艺</span><strong>一片式无侧缝 · 热转印无感洗标</strong></li>
+            <li><span>尺码体系</span><strong>国际码 M–2XL · 3 条装定盒</strong></li>
+          </ul>
+        </article>
+
+        <article class="card" data-status="locked">
+          <div class="card-top">
+            <div>
+              <div class="card-code">FACTORY 02 · ZHUJI</div>
+              <h3>诸暨袜业主供（阅物袜业 30-Socks）</h3>
+            </div>
+            <span class="badge locked">已拍板锁死</span>
+          </div>
+          <p>针对新马高温走路易掉跟、闷臭两大痛点，逐项锁死针数、硅胶厚度与代包落盒规范。</p>
+          <ul class="spec-list">
+            <li><span>核心款号</span><strong>M2502 / A8009-1 · 200N 精梳棉网眼</strong></li>
+            <li><span>防滑力学</span><strong>后跟 ≤0.4mm 三波浪薄液态硅胶</strong></li>
+            <li><span>细节标准</span><strong>手工对目无骨缝头 · 足底品牌烫印</strong></li>
+            <li><span>包装协同</span><strong>5 双装双色系 + 5 件循环包装代包</strong></li>
+          </ul>
+        </article>
+
+        <article class="card" data-status="next">
+          <div class="card-top">
+            <div>
+              <div class="card-code">AUDIT PROTOCOL</div>
+              <h3>现场审厂与大货放行 5 条红线</h3>
+            </div>
+            <span class="badge next">下阶段排期</span>
+          </div>
+          <p>后续大货出厂前与 Phase 2 拓品（0° UV 防晒皮肤衣）必须逐项签字放行。</p>
+          <ul class="spec-list">
+            <li><span>红线 01</span><strong>每批抽测 2 秒滴水渗透视频留底</strong></li>
+            <li><span>红线 02</span><strong>硅胶厚度卡尺核验 + 水洗 20 次不翘边</strong></li>
+            <li><span>红线 03</span><strong>缝头翻面手摸零凸点、零断线</strong></li>
+            <li><span>红线 04</span><strong>5 件套发厂终版底板对色零色差</strong></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: TRADEMARK, DOMAIN & EMAIL -->
+    <section class="sec" id="sec-3">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">MODULE 03 · BRAND INFRASTRUCTURE</div>
+          <h2 class="sec-title">商标、域名与官方企业邮箱基建</h2>
+        </div>
+        <p class="sec-desc">用独立主域名 + 专业企业邮箱矩阵建立新加坡/马来西亚达人与买家的第一道信任门槛，零成本一步到位。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" data-status="locked">
+          <div class="card-top">
+            <div>
+              <div class="card-code">IP &amp; DOMAIN</div>
+              <h3>商标资质与唯一主域名</h3>
+            </div>
+            <span class="badge locked">已拍板锁死</span>
+          </div>
+          <p>全渠道统一使用 `LUX EACH°` / `LUXEACH` 识别体系与 `luxeach.com` 品牌入口，杜绝杂乱二级跳转。</p>
+          <ul class="spec-list">
+            <li><span>品牌主域名</span><strong>luxeach.com（腾讯云已购）</strong></li>
+            <li><span>资质归档</span><strong>00_商标与资质档案/ 独立封存</strong></li>
+            <li><span>渠道入口</span><strong>TikTok Shop / Lazada 官方检索 LUXEACH</strong></li>
+          </ul>
+        </article>
+
+        <article class="card" data-status="decide">
+          <div class="card-top">
+            <div>
+              <div class="card-code">EMAIL MATRIX</div>
+              <h3>官方企业邮箱三席分工</h3>
+            </div>
+            <span class="badge decide">待老板确认</span>
+          </div>
+          <p>腾讯云 DNS 直连 Zoho Mail 免费版（配齐 SPF/DKIM/DMARC 防进垃圾箱），同步汇总转发至主 Gmail。</p>
+          <ul class="spec-list">
+            <li><span>pr@luxeach.com</span><strong>100 达人建联 / 寄样 / 投流授权</strong></li>
+            <li><span>hello@luxeach.com</span><strong>商务联络 / 品牌官方对外窗口</strong></li>
+            <li><span>lab@luxeach.com</span><strong>0° 实验室质检背书 / 媒体垂询</strong></li>
+          </ul>
+        </article>
+
+        <article class="card" data-status="locked">
+          <div class="card-top">
+            <div>
+              <div class="card-code">PACKAGING SYSTEM</div>
+              <h3>5 件循环收纳包装（发厂终版）</h3>
+            </div>
+            <span class="badge locked">已拍板锁死</span>
+          </div>
+          <p>包装本身就是品牌环保价值观与日常秩序载体，严格沿用发厂终版 V3.0 底板，严禁擅自改版。</p>
+          <ul class="spec-list">
+            <li><span>外层物流</span><strong>冰川青防雨微泡快递袋</strong></li>
+            <li><span>核心循环</span><strong>太空银防泼水健身束口袋 + 雾面深青分装袋</strong></li>
+            <li><span>秩序细节</span><strong>哑光身份吊牌 + CLEAN/DIRTY 洁净待洗贴</strong></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: V7.0 WEBSITE A/B/C COMPARISON -->
+    <section class="sec" id="sec-4">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">MODULE 04 · OFFICIAL WEBSITE V7.0 MULTI-PLAN REVIEW</div>
+          <h2 class="sec-title">官网 V7.0 三套差异化方案交互比选（纯品牌 · 非商城）</h2>
+        </div>
+        <p class="sec-desc">现有 V6.6 官网暂保持不动。请直接点选下方 A / B / C 切换真实视觉预览，并结合对比表钦定 1 套方向，获批后立即全量刷新正式官网。</p>
+      </div>
+
+      <!-- Interactive Tabs -->
+      <div class="abc-switcher" role="tablist">
+        <button class="abc-tab active" onclick="switchPlan('a', this)" role="tab">
+          <div class="tab-code">
+            <span>PLAN A · 年轻多巴胺主推</span>
+            <span class="swatch-strip">
+              <i class="swatch" style="background:#0082C8"></i>
+              <i class="swatch" style="background:#F4B400"></i>
+              <i class="swatch" style="background:#EB5E41"></i>
+              <i class="swatch" style="background:#0F9D7A"></i>
+            </span>
+          </div>
+          <div class="tab-title">方案 A：多巴胺晴空风动活力版</div>
+          <div class="tab-sub">纯净晴蓝天仰拍 + 阳光明黄/薄荷青/珊瑚粉撞色 + 强社交传播力</div>
+        </button>
+
+        <button class="abc-tab" onclick="switchPlan('b', this)" role="tab">
+          <div class="tab-code">
+            <span>PLAN B · 昂跑国际工程主推</span>
+            <span class="swatch-strip">
+              <i class="swatch" style="background:#112226"></i>
+              <i class="swatch" style="background:#FAF9F6"></i>
+              <i class="swatch" style="background:#0082C8"></i>
+              <i class="swatch" style="background:#0F9D7A"></i>
+            </span>
+          </div>
+          <div class="tab-title">方案 B：昂跑阳光都市运动呼吸版</div>
+          <div class="tab-sub">瑞士非对称网格 + 0° Lab 双实拍视频核心剧场 + 国际大牌溢价感</div>
+        </button>
+
+        <button class="abc-tab" onclick="switchPlan('c', this)" role="tab">
+          <div class="tab-code">
+            <span>PLAN C · 暖阳轻居松弛风</span>
+            <span class="swatch-strip">
+              <i class="swatch" style="background:#F6F1E7"></i>
+              <i class="swatch" style="background:#D8A46F"></i>
+              <i class="swatch" style="background:#2A5C66"></i>
+              <i class="swatch" style="background:#FFFFFF"></i>
+            </span>
+          </div>
+          <div class="tab-title">方案 C：热带暖阳轻居松弛版</div>
+          <div class="tab-sub">蕉内×东南亚暖阳居家通透光影 + 极近面料肤感 + 亲切日常复购感</div>
+        </button>
+      </div>
+
+      <!-- PLAN A STAGE -->
+      <div class="stage-panel theme-a active" id="stage-a" data-status="decide">
+        <div class="mock-browser-bar">
+          <div class="mock-dots"><span></span><span></span><span></span></div>
+          <span>luxeach.com — V7.0 PREVIEW · PLAN A (SKY DOPAMINE &amp; BREEZE)</span>
+          <span>PURE BRAND · ZERO CART</span>
+        </div>
+        <div class="mock-hero">
+          <div class="mock-hero-visual">
+            <img src="assets_v4/hero_desktop.jpg" alt="方案A 晴空风动主视觉" />
+            <div class="mock-hero-overlay">
+              <div class="mock-nav">
+                <strong>LUX EACH°</strong>
+                <span>ABOUT · 0° LAB · 30-SERIES · LIVING · CIRCULAR</span>
+              </div>
+              <div>
+                <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;margin-bottom:8px;color:#FFE47A;">08:30 AM · 35°C EQUATORIAL SUNLIGHT</div>
+                <div class="mock-headline">35°C Outside.<br>0° On Skin.</div>
+                <div class="mock-subline">35°C 暴汗，身上像没穿。为热带年轻日常重造的零存在感体感科技。</div>
+                <div class="mock-progress">
+                  <span>01 / 03</span>
+                  <div class="mock-progress-bar"></div>
+                  <span>EXPLORE 0° LAB →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-side">
+            <div>
+              <div class="card-code" style="color:var(--sky);">PLAN A 视觉与节奏基因</div>
+              <h3 style="font-size:20px;margin-bottom:8px;">把 35°C 的太阳穿成生命力</h3>
+              <p style="font-size:13.5px;color:var(--ink-soft);">首屏满幅晴蓝天仰拍+多彩透光轻薄层次，一秒打破传统内衣袜子网站的沉闷感。往下滚动瞬间切入纯白高反差 0° Lab 实验室与 5 件循环系统，形成「户外热烈多彩 × 实验室冷静精准」的极强视觉张力。</p>
+            </div>
+            <div class="mock-side-thumbs">
+              <div class="mock-thumb">
+                <img src="assets_v4/life_puresky_yellow.jpg" alt="明黄晴空风动" />
+                <span>0° HEAT · 明黄风动</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/life_puresky_coral.jpg" alt="珊瑚粉晴空" />
+                <span>0° UV · 珊瑚晴空</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/lab_breath_poster.jpg" alt="0° Lab 透气实测" />
+                <span>0° LAB · 2s 导湿</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/pkg_flatlay.jpg" alt="5件循环收纳" />
+                <span>不进垃圾桶，进健身包</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pick-bar">
+          <span style="font-size:13.5px;font-weight:600;">核心优势：年轻、热爱、多彩记忆点最强，最容易在 TikTok/IG 达人点击跳转时形成一眼心动。</span>
+          <button class="btn-pick" onclick="pickPlan('方案 A：多巴胺晴空风动活力版', this)">标记「方案 A」为拟定方向</button>
+        </div>
+      </div>
+
+      <!-- PLAN B STAGE -->
+      <div class="stage-panel theme-b" id="stage-b" data-status="decide">
+        <div class="mock-browser-bar">
+          <div class="mock-dots"><span></span><span></span><span></span></div>
+          <span>luxeach.com — V7.0 PREVIEW · PLAN B (ON-STYLE URBAN MOTION)</span>
+          <span>PURE BRAND · ZERO CART</span>
+        </div>
+        <div class="mock-hero">
+          <div class="mock-hero-visual">
+            <img src="assets_v4/hero_scene_2.jpg" alt="方案B 昂跑式阳光运动主视觉" />
+            <div class="mock-hero-overlay">
+              <div class="mock-nav">
+                <strong>LUX EACH°</strong>
+                <span>NORTH STAR · 0° LAB · 30-SERIES · MOTION · CYCLAR KIT</span>
+              </div>
+              <div>
+                <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;margin-bottom:8px;color:#5CE1B8;">EQUATORIAL ENGINEERING · PROTOCOL 01–03</div>
+                <div class="mock-headline">Run 5K.<br>Feel Nothing.</div>
+                <div class="mock-subline">200 针隐形，走一万步不掉跟。把瑞士工程级体感实验穿在每日通勤与运动里。</div>
+                <div class="mock-progress">
+                  <span>PROTOCOL 01</span>
+                  <div class="mock-progress-bar"></div>
+                  <span>ENTER 0° LAB →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-side">
+            <div>
+              <div class="card-code" style="color:var(--mint);">PLAN B 视觉与节奏基因</div>
+              <h3 style="font-size:20px;margin-bottom:8px;">最接近昂跑的国际体感科技大牌</h3>
+              <p style="font-size:13.5px;color:var(--ink-soft);">彻底拆掉旧版折叠手风琴，用大留白瑞士非对称网格排布。将 2 条实拍实验室视频（透气扩散 + 面料检布）升格为全站核心剧场，搭配清晨运动、健身房干湿分离动线，直接拉升新马中产对品牌定价与专业度的信任。</p>
+            </div>
+            <div class="mock-side-thumbs">
+              <div class="mock-thumb">
+                <img src="assets_v4/lab_studio.jpg" alt="实验室检布实拍" />
+                <span>LAB · 80S 检布实拍</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/life_gym_pouch.jpg" alt="健身房干湿分离" />
+                <span>19:00 · 健身收纳</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/tech_knit_macro.jpg" alt="200N 微距针织" />
+                <span>200N · 微距力学</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/soon_uv.jpg" alt="0° UV 防晒线预告" />
+                <span>PHASE 2 · 0° UV 预告</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pick-bar">
+          <span style="font-size:13.5px;font-weight:600;">核心优势：工程权威感与国际运动格调最高，最利于 100 达人建联、媒体背书与长期高客单溢价。</span>
+          <button class="btn-pick" onclick="pickPlan('方案 B：昂跑阳光都市运动呼吸版', this)">标记「方案 B」为拟定方向</button>
+        </div>
+      </div>
+
+      <!-- PLAN C STAGE -->
+      <div class="stage-panel theme-c" id="stage-c" data-status="decide">
+        <div class="mock-browser-bar">
+          <div class="mock-dots"><span></span><span></span><span></span></div>
+          <span>luxeach.com — V7.0 PREVIEW · PLAN C (WARM TROPICAL LIVING)</span>
+          <span>PURE BRAND · ZERO CART</span>
+        </div>
+        <div class="mock-hero">
+          <div class="mock-hero-visual">
+            <img src="assets_v4/pkg_flatlay.jpg" alt="方案C 热带暖阳轻居主视觉" />
+            <div class="mock-hero-overlay">
+              <div class="mock-nav">
+                <strong>LUX EACH°</strong>
+                <span>ESSENCE · 0° TOUCH · 30-SERIES · DAILY KIT · STORES</span>
+              </div>
+              <div>
+                <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;margin-bottom:8px;color:#FFE4B5;">DAILY RITUAL · 365 DAYS IN 35°C</div>
+                <div class="mock-headline">No Tag.<br>Just Skin.</div>
+                <div class="mock-subline">80 支像空气，湿了 2 秒干。没有标签的打扰，只有每天出门前的清爽秩序。</div>
+                <div class="mock-progress">
+                  <span>DAILY ORDER</span>
+                  <div class="mock-progress-bar"></div>
+                  <span>SEE 30-SERIES →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-side">
+            <div>
+              <div class="card-code" style="color:#A6723B;">PLAN C 视觉与节奏基因</div>
+              <h3 style="font-size:20px;margin-bottom:8px;">蕉内松弛感 × 东南亚暖阳日常</h3>
+              <p style="font-size:13.5px;color:var(--ink-soft);">主打“像阳光晒过一样舒服”的贴身轻居体验。以暖米白画廊留白承托 80S 莫代尔冰感色系、200N 船袜细节与 5 件循环收纳开箱，弱化距离感，放大日常穿戴与送礼体面感。</p>
+            </div>
+            <div class="mock-side-thumbs">
+              <div class="mock-thumb">
+                <img src="assets_v4/boxer_colors.jpg" alt="30-Boxers 三色" />
+                <span>30-BOXERS · 冰感三色</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/socks_main.jpg" alt="30-Socks 200N" />
+                <span>30-SOCKS · 5 双日换</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/tech_waist_sheer.jpg" alt="无感腰头微距" />
+                <span>0° PRESS · 零勒痕</span>
+              </div>
+              <div class="mock-thumb">
+                <img src="assets_v4/soon_women.jpg" alt="女士 0° 线预告" />
+                <span>PHASE 2 · 女士 0° 线</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pick-bar">
+          <span style="font-size:13.5px;font-weight:600;">核心优势：亲和力与居家触觉体验最强，最贴合小红书华人送礼与家庭复购心智。</span>
+          <button class="btn-pick" onclick="pickPlan('方案 C：热带暖阳轻居松弛版', this)">标记「方案 C」为拟定方向</button>
+        </div>
+      </div>
+
+      <!-- 3-Plan Structured Matrix -->
+      <table class="cmp-table" data-status="decide">
+        <thead>
+          <tr>
+            <th>比选维度</th>
+            <th>方案 A：多巴胺晴空风动活力版</th>
+            <th>方案 B：昂跑阳光都市运动呼吸版</th>
+            <th>方案 C：热带暖阳轻居松弛版</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第一眼情绪</td>
+            <td>年轻、热烈、阳光多彩、生命力爆棚</td>
+            <td>专业、利落、国际运动科技大牌气场</td>
+            <td>温柔、干净、松弛体面、触手可及</td>
+          </tr>
+          <tr>
+            <td>色彩体系</td>
+            <td>晴空蓝 + 明黄/薄荷青/珊瑚橙高明度点缀</td>
+            <td>建筑深青 + 暖白大留白 + 精准等宽数据标</td>
+            <td>暖米白 + 冰川青 + 柔和日照木质感</td>
+          </tr>
+          <tr>
+            <td>0° Lab 权重</td>
+            <td>与户外多彩形成冷暖反差，做第二视觉爆点</td>
+            <td>全站绝对主角，双实拍视频 + 协议编号撑场</td>
+            <td>融入面料微距与触觉说明，偏温和纪实</td>
+          </tr>
+          <tr>
+            <td>最适配阶段</td>
+            <td>TikTok / IG 冷启动抓眼球与防晒衣破圈</td>
+            <td>建立长期高客单溢价、达人/媒体背书</td>
+            <td>居家日常基本款沉淀、礼盒送礼与复购</td>
+          </tr>
+          <tr>
+            <td>融合建议</td>
+            <td colspan="3"><strong>架构师推荐组合：</strong>以<strong>方案 B 的瑞士网格骨架与 0° Lab 剧场</strong>为底座，首屏与生活动线直接注入<strong>方案 A 的晴空多巴胺色彩生命力</strong>（既不冷淡，又有国际大牌秩序）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 05: 4 DIGITAL PERSONAS & VISUAL ASSET GATE -->
+    <section class="sec" id="sec-5">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">MODULE 05 · 4 FIXED PERSONAS &amp; ASSET FIREWALL</div>
+          <h2 class="sec-title">4 位固定数字人视觉库与素材防污闸</h2>
+        </div>
+        <p class="sec-desc">固定品牌面孔建立长期辨识度；所有新图先入待选池，只有老板亲口说「收录」才准进入正式确认库。</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card" data-status="decide">
+          <div class="card-top">
+            <div>
+              <div class="card-code">LE-01 · AKAI 阿凯</div>
+              <h3>新马都市商务/轻量运动男</h3>
+            </div>
+            <span class="badge decide">待母图收录</span>
+          </div>
+          <p>28–32 岁华裔面孔，干净阳光不油腻。主担 30-Boxers PRO、CBD 通勤到健身房切换。</p>
+        </article>
+
+        <article class="card" data-status="decide">
+          <div class="card-top">
+            <div>
+              <div class="card-code">LE-02 · LIN XIA 林夏</div>
+              <h3>阳光热带运动活力女</h3>
+            </div>
+            <span class="badge decide">待母图收录</span>
+          </div>
+          <p>25–29 岁自然大笑气质，穿明黄/珊瑚/薄荷透光皮肤衣。承接首屏晴空大片、0° UV 与女士 0° 线。</p>
+        </article>
+
+        <article class="card" data-status="decide">
+          <div class="card-top">
+            <div>
+              <div class="card-code">LE-03 · ADAN 阿丹</div>
+              <h3>街头晨跑动感青年男</h3>
+            </div>
+            <span class="badge decide">待母图收录</span>
+          </div>
+          <p>24–27 岁马来/混血健康肤色，动感步态抓拍。主担 30-Socks 200N 防掉跟与热带林荫晨跑场景。</p>
+        </article>
+
+        <article class="card" data-status="locked">
+          <div class="card-top">
+            <div>
+              <div class="card-code">LE-04 · 0° LAB</div>
+              <h3>瑞士工程级实验室纪实</h3>
+            </div>
+            <span class="badge locked">风格已锁死</span>
+          </div>
+          <p>自然窗光、白手套检布、2 秒滴水实测、显微镜针距。严禁蓝紫科幻风与假 AI 渲染。</p>
+        </article>
+      </div>
+
+      <!-- Verified Core Visuals Preview -->
+      <div class="asset-strip" data-status="locked">
+        <div class="asset-card">
+          <img src="assets_v4/hero_desktop.jpg" alt="晴空仰拍母版" />
+          <div class="asset-meta">
+            <strong>晴空仰拍基因母版</strong>
+            <span>assets_v4/hero_desktop.jpg</span>
+          </div>
+        </div>
+        <div class="asset-card">
+          <img src="assets_v4/pkg_flatlay.jpg" alt="发厂5件包装图生图" />
+          <div class="asset-meta">
+            <strong>5 件循环包装实拍</strong>
+            <span>assets_v4/pkg_flatlay.jpg</span>
+          </div>
+        </div>
+        <div class="asset-card">
+          <img src="assets_v4/boxer_colors.jpg" alt="30-Boxers 三色" />
+          <div class="asset-meta">
+            <strong>30-Boxers PRO 三色</strong>
+            <span>assets_v4/boxer_colors.jpg</span>
+          </div>
+        </div>
+        <div class="asset-card">
+          <img src="assets_v4/socks_main.jpg" alt="30-Socks 主图" />
+          <div class="asset-meta">
+            <strong>30-Socks 200N 船袜</strong>
+            <span>assets_v4/socks_main.jpg</span>
+          </div>
+        </div>
+        <div class="asset-card">
+          <img src="assets_v4/lab_studio.jpg" alt="0° Lab 检布实拍" />
+          <div class="asset-meta">
+            <strong>0° Lab 窗光检布</strong>
+            <span>assets_v4/lab_studio.jpg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: SOCIAL MATRIX & 100 CREATORS -->
+    <section class="sec" id="sec-6">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">MODULE 06 · SOCIAL MATRIX &amp; 100 CREATORS</div>
+          <h2 class="sec-title">社媒矩阵与 100 达人冷启动</h2>
+        </div>
+        <p class="sec-desc">用昂跑式「70% 工程实测与阳光氛围 / 20% 真实体感故事 / 10% 露品零价签」立品牌，靠 100 位精准达人 25% 佣金测爆款再投流放大。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" data-status="locked">
+          <div class="card-top">
+            <div>
+              <div class="card-code">ACCOUNT MATRIX</div>
+              <h3>三端账号矩阵分工</h3>
+            </div>
+            <span class="badge locked">已拍板锁死</span>
+          </div>
+          <ul class="spec-list">
+            <li><span>@luxeach.official</span><strong>全球英文品牌母号（零价签）</strong></li>
+            <li><span>@luxeach.sg</span><strong>新加坡主阵地（CBD 通勤/晨跑）</strong></li>
+            <li><span>@luxeach.my</span><strong>马来西亚主阵地（湿热日常/健身）</strong></li>
+            <li><span>小红书海外华人</span><strong>35°C 不粘腿 / 送男友体面包装</strong></li>
+          </ul>
+        </article>
+
+        <article class="card" data-status="next">
+          <div class="card-top">
+            <div>
+              <div class="card-code">TOP 3 PINNED VIDEOS</div>
+              <h3>置顶 3 条金枪反差钩子脚本</h3>
+            </div>
+            <span class="badge next">下阶段排期</span>
+          </div>
+          <ul class="spec-list">
+            <li><span>置顶 01</span><strong>「35°C 暴汗滴水 2 秒干」实验室对比</strong></li>
+            <li><span>置顶 02</span><strong>「包装不进垃圾桶，进健身包」5 件开箱</strong></li>
+            <li><span>置顶 03</span><strong>「走一万步不掉跟」通勤+健身实穿挑战</strong></li>
+          </ul>
+        </article>
+
+        <article class="card" data-status="next">
+          <div class="card-top">
+            <div>
+              <div class="card-code">CREATOR ENGINE</div>
+              <h3>100 达人冷启动与投流放量</h3>
+            </div>
+            <span class="badge next">下阶段排期</span>
+          </div>
+          <ul class="spec-list">
+            <li><span>精准画像</span><strong>新马运动 / 商务 / 精致生活三类</strong></li>
+            <li><span>合作条件</span><strong>免费寄 5 件套实样 + 25% 佣金</strong></li>
+            <li><span>放大机制</span><strong>跑出自然爆款即加 Spark Ads 投流</strong></li>
+            <li><span>建联入口</span><strong>pr@luxeach.com + WhatsApp 30s 申样</strong></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOSS DECISION DOCK -->
+    <section class="decision-dock">
+      <div>
+        <h3>老板一键拍板口令区</h3>
+        <p>在板块 04 点选拟定方案后，点击右侧复制口令发回工作窗，立即锁定方向并启动官网 V7.0 施工。</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div class="decision-output" id="decisionText">尚未选择官网 V7.0 方案（请在模块 04 点击标记）</div>
+        <button class="btn-pick" style="background:#0082C8;" onclick="copyDecision(this)">复制拍板口令</button>
+      </div>
+    </section>
+
+    <!-- VERIFIED LOCAL ARCHIVE LINKS (ZERO DEAD LINKS) -->
+    <section style="margin-top:44px;">
+      <div class="sec-num">VERIFIED LOCAL INDEX · 零死链直达本地现存资产</div>
+      <div class="dir-grid">
+        <a class="dir-link" href="index.html" target="_blank">
+          <strong>当前线上官网 V6.6（对照原版）</strong>
+          <span>index.html</span>
+        </a>
+        <a class="dir-link" href="LUXEACH_对标昂跑全案品牌官网与社媒数字人总规划_V7.0.md" target="_blank">
+          <strong>V7.0 全案品牌与官网总规划</strong>
+          <span>LUXEACH_对标昂跑全案品牌官网与社媒数字人总规划_V7.0.md</span>
+        </a>
+        <a class="dir-link" href="LUXEACH_品牌VI视觉识别系统唯一标准总手册_V4.0终版.md" target="_blank">
+          <strong>品牌 VI 视觉标准总手册 V4.0</strong>
+          <span>LUXEACH_品牌VI视觉识别系统唯一标准总手册_V4.0终版.md</span>
+        </a>
+        <a class="dir-link" href="男袜新马上量方案_达人佣金先行再投广告.md" target="_blank">
+          <strong>新马达人佣金先行与投流方案</strong>
+          <span>男袜新马上量方案_达人佣金先行再投广告.md</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function filterStatus(status, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-status]').forEach(el => {
+        if (status === 'all' || el.getAttribute('data-status') === status) {
+          el.classList.remove('hidden-by-filter');
+        } else {
+          el.classList.add('hidden-by-filter');
+        }
+      });
+    }
+
+    function switchPlan(planKey, btn) {
+      document.querySelectorAll('.abc-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('stage-' + planKey);
+      if (target) target.classList.add('active');
+    }
+
+    let selectedPlan = '';
+    function pickPlan(planName, btn) {
+      selectedPlan = planName;
+      document.querySelectorAll('.stage-panel .btn-pick').forEach(b => {
+        b.classList.remove('picked');
+        if (b.textContent.includes('已标记')) {
+          b.textContent = b.textContent.replace('已标记：', '标记「').replace(' ✓', '」为拟定方向');
+        }
+      });
+      btn.classList.add('picked');
+      btn.textContent = '已标记：' + planName.split('：')[0] + ' ✓';
+      document.getElementById('decisionText').textContent =
+        '收录拍板：官网 V7.0 敲定【' + planName + '】+ 金枪反差词库定稿，开始刷正式官网。';
+    }
+
+    function copyText(text, btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      }
+      const old = btn.textContent;
+      btn.textContent = '已复制';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = old;
+        btn.classList.remove('copied');
+      }, 1400);
+    }
+
+    function copyDecision(btn) {
+      const txt = document.getElementById('decisionText').textContent;
+      if (!selectedPlan) {
+        btn.textContent = '请先在模块 04 标记方案';
+        setTimeout(() => { btn.textContent = '复制拍板口令'; }, 1600);
+        return;
+      }
+      copyText(txt, btn);
+    }
+  </script>
+</body>
+</html>
