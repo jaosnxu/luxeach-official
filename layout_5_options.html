@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUX EACH° — 同一张母图 · 5 种年轻时尚排版设计比选</title>
+  <style>
+    :root {
+      --ink: #11181C;
+      --slate: #4B5B63;
+      --muted: #7C8D96;
+      --cyan: #26B0B5;
+      --coral: #FF5C35;
+      --bg: #F6F8F9;
+      --white: #FFFFFF;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 96px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #E4EAED;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .brand { font-weight: 700; letter-spacing: 0.22em; font-size: 14px; }
+    .brand span { color: var(--cyan); }
+    .subtitle { font-size: 13px; color: var(--slate); }
+    .quick-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #EDF2F4;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+    .quick-nav a:hover { background: var(--ink); color: #FFF; }
+
+    .wrap { max-width: 1360px; margin: 36px auto 0; padding: 0 28px; display: flex; flex-direction: column; gap: 56px; }
+
+    .option-block { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 36px rgba(17,24,28,0.06); border: 1px solid #E7ECEF; }
+    .option-head {
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #EEF2F4;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .option-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .option-head h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .option-head p { font-size: 13px; color: var(--slate); }
+
+    .canvas-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: #FFF;
+    }
+
+    /* Common tiny nav inside previews */
+    .p-nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      padding: 24px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .p-logo { letter-spacing: 0.24em; font-weight: 700; font-size: 14px; }
+    .p-links { display: flex; gap: 26px; }
+
+    /* ============================================================
+       LAYOUT 01: 明亮通透 · 瑞士昂跑巨字呼吸风（无灰暗黑罩）
+       ============================================================ */
+    .l1 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .l1 .l1-glow {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(16,65,120,0.08) 0%, rgba(16,65,120,0.0) 52%, rgba(12,48,86,0.42) 100%);
+    }
+    .l1 .p-nav { color: #FFF; }
+    .l1 .l1-body {
+      position: absolute; left: 48px; right: 48px; bottom: 44px; z-index: 5;
+      display: flex; justify-content: space-between; align-items: flex-end; color: #FFF;
+    }
+    .l1 .l1-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+      background: rgba(255,255,255,0.22); backdrop-filter: blur(10px);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .l1 .l1-kicker i { width: 6px; height: 6px; border-radius: 50%; background: #FFE14D; display: inline-block; }
+    .l1 h3 { font-size: clamp(32px, 4.2vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 14px; text-shadow: 0 4px 24px rgba(10,38,72,0.22); }
+    .l1 .l1-sub { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.94; font-family: var(--font-mono); }
+    .l1 .l1-right { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
+    .l1 .l1-btn { background: #FFF; color: var(--ink); padding: 12px 26px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .l1 .l1-prog { display: flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 11px; opacity: 0.9; }
+    .l1 .l1-bar { width: 54px; height: 2px; background: rgba(255,255,255,0.38); position: relative; }
+    .l1 .l1-bar.on::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 65%; background: #FFF; }
+
+    /* ============================================================
+       LAYOUT 02: 年轻时尚 · 极地白留白分割（左 38% 排版 × 右 62% 纯图无压字）
+       ============================================================ */
+    .l2 { display: grid; grid-template-columns: 38% 62%; background: #FFFFFF; }
+    .l2-left {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #FFFFFF;
+      position: relative;
+    }
+    .l2-top { display: flex; justify-content: space-between; align-items: center; }
+    .l2-mid { margin: auto 0; }
+    .l2-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #E8F8F8; color: #0F7E82;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; letter-spacing: 0.1em; margin-bottom: 18px;
+    }
+    .l2 h3 { font-size: clamp(28px, 3.3vw, 44px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 16px; }
+    .l2 h3 span { color: var(--cyan); }
+    .l2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .l2-chips span {
+      font-size: 12px; font-weight: 600; color: var(--slate);
+      background: #F3F6F8; padding: 6px 12px; border-radius: 8px;
+    }
+    .l2-actions { display: flex; align-items: center; gap: 14px; }
+    .l2-btn { background: var(--ink); color: #FFF; padding: 12px 24px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .l2-btn2 { color: var(--ink); font-size: 13px; font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+    .l2-foot { font-family: var(--font-mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+    .l2-right { position: relative; overflow: hidden; }
+    .l2-right img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 20%; }
+    .l2-right .p-links { position: absolute; top: 26px; right: 36px; color: #FFF; font-size: 12px; font-weight: 600; gap: 22px; text-shadow: 0 1px 10px rgba(0,0,0,0.2); }
+
+    /* ============================================================
+       LAYOUT 03: 蕉内画报感 · 亮白艺术画框 + 右上角 0° 科技标角章
+       ============================================================ */
+    .l3 { background: #FFFFFF; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .l3-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--ink); }
+    .l3-frame { position: relative; flex: 1; border-radius: 14px; overflow: hidden; }
+    .l3-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .l3-badge {
+      position: absolute; top: 24px; right: 24px; z-index: 4;
+      display: flex; border: 1.5px solid #FFF; background: rgba(255,255,255,0.16); backdrop-filter: blur(8px);
+      color: #FFF; font-family: var(--font-mono); font-weight: 700;
+    }
+    .l3-badge span { padding: 8px 14px; font-size: 14px; letter-spacing: 0.08em; }
+    .l3-badge span:first-child { border-right: 1.5px solid #FFF; background: rgba(38,176,181,0.88); }
+    .l3-bottom {
+      position: absolute; left: 28px; bottom: 26px; z-index: 4;
+      background: #FFFFFF; color: var(--ink);
+      padding: 20px 26px; border-radius: 12px;
+      display: flex; align-items: center; gap: 28px;
+      box-shadow: 0 12px 32px rgba(15,35,55,0.14);
+    }
+    .l3-bottom h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .l3-bottom p { font-size: 12px; color: var(--slate); margin-top: 4px; font-family: var(--font-mono); }
+    .l3-cta { background: var(--coral); color: #FFF; padding: 10px 20px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+    /* ============================================================
+       LAYOUT 04: 苹果明亮毛玻璃 · 全图零压暗 + 左下高透亮白悬浮卡
+       ============================================================ */
+    .l4 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .l4 .p-nav { color: #FFF; }
+    .l4-nav-pill {
+      background: rgba(255,255,255,0.82); backdrop-filter: blur(14px);
+      color: var(--ink); padding: 8px 20px; border-radius: 999px;
+      display: flex; gap: 22px; font-size: 12px; font-weight: 600;
+    }
+    .l4-card {
+      position: absolute; left: 42px; bottom: 40px; z-index: 5;
+      width: 410px; max-width: 46%;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 44px rgba(14, 52, 92, 0.16);
+    }
+    .l4-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-family: var(--font-mono); font-size: 11px; color: #0F7E82; font-weight: 700; }
+    .l4-card h3 { font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; }
+    .l4-tags { display: flex; gap: 10px; font-size: 12px; color: var(--slate); font-weight: 600; margin-bottom: 20px; }
+    .l4-btn-row { display: flex; gap: 10px; }
+    .l4-btn1 { background: var(--ink); color: #FFF; padding: 10px 20px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+    .l4-btn2 { background: rgba(17,24,28,0.08); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+
+    /* ============================================================
+       LAYOUT 05: 国际时尚海报 · 顶部留白巨标 + 底部居中活力排版
+       ============================================================ */
+    .l5 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .l5-soft {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(16,80,145,0.22) 0%, rgba(16,80,145,0.0) 35%, rgba(16,65,120,0.44) 100%);
+    }
+    .l5 .p-nav { color: #FFF; border-bottom: 1px solid rgba(255,255,255,0.25); padding: 18px 44px; }
+    .l5-center {
+      position: absolute; left: 0; right: 0; bottom: 38px; z-index: 5;
+      text-align: center; color: #FFF; padding: 0 32px;
+    }
+    .l5-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.28em;
+      text-transform: uppercase; margin-bottom: 10px; opacity: 0.95;
+    }
+    .l5-center h3 {
+      font-size: clamp(34px, 4.6vw, 62px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      margin-bottom: 18px;
+      text-shadow: 0 6px 24px rgba(10,40,78,0.28);
+    }
+    .l5-center h3 strong { font-weight: 800; }
+    .l5-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #FFF; color: var(--ink);
+      padding: 12px 30px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(10,40,78,0.2);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">LUX EACH<span>°</span></div>
+      <div class="subtitle">同一张年轻母图（方案 A）· 5 种明亮时尚首屏排版设计比选（零灰暗、零换图）</div>
+    </div>
+    <nav class="quick-nav">
+      <a href="#opt1">01 瑞士通透巨字</a>
+      <a href="#opt2">02 极地白左文右图</a>
+      <a href="#opt3">03 蕉内画框角标</a>
+      <a href="#opt4">04 苹果亮白毛玻璃</a>
+      <a href="#opt5">05 国际居中海报</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- OPTION 1 -->
+    <section class="option-block" id="opt1">
+      <div class="option-head">
+        <div class="option-tag"><span class="num">01</span><h2>瑞士通透巨字呼吸风（无灰暗罩 · 全屏年轻晴空）</h2></div>
+        <p>手法：全幅原色不压暗，左下巨字 + 右下极细进度条与白色胶囊按钮，最接近国际运动大牌</p>
+      </div>
+      <div class="canvas-stage l1">
+        <img src="assets_v4/hero_scheme_a.jpg" alt="Layout 01" />
+        <div class="l1-glow"></div>
+        <div class="p-nav">
+          <div class="p-logo">LUX EACH°</div>
+          <div class="p-links"><span>0° Lab</span><span>0° Boxers</span><span>0° Socks</span><span>35°C Living</span><span>Stores</span></div>
+        </div>
+        <div class="l1-body">
+          <div>
+            <div class="l1-kicker"><i></i><span>35°C TROPICAL SENSORY TECH</span></div>
+            <h3>35°C Outside.<br>0° Burden on Skin.</h3>
+            <div class="l1-sub">NO HEAT TRAP · NO CLING · NO PINCH · NO HEEL SLIP</div>
+          </div>
+          <div class="l1-right">
+            <div class="l1-btn">Explore 0° Tech →</div>
+            <div class="l1-prog"><span>01</span><div class="l1-bar on"></div><div class="l1-bar"></div><div class="l1-bar"></div><span>07</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION 2 -->
+    <section class="option-block" id="opt2">
+      <div class="option-head">
+        <div class="option-tag"><span class="num">02</span><h2>极地白年轻潮流分割风（左 38% 亮白排版 × 右 62% 纯净大图）</h2></div>
+        <p>手法：文字绝不压在人物身上，极地白底配冰川青/珊瑚橙跳色胶囊，极其清爽年轻时尚</p>
+      </div>
+      <div class="canvas-stage l2">
+        <div class="l2-left">
+          <div class="l2-top">
+            <div class="p-logo">LUX EACH<span style="color:#26B0B5">°</span></div>
+            <span style="font-family:var(--font-mono);font-size:11px;color:#7C8D96;">SG · MY</span>
+          </div>
+          <div class="l2-mid">
+            <div class="l2-pill">0° SENSORY TECH</div>
+            <h3>35°C Outside.<br><span>0° Burden</span> on Skin.</h3>
+            <div class="l2-chips">
+              <span>不闷 No Heat</span><span>不黏 No Cling</span><span>不勒 No Pinch</span><span>不掉跟 No Slip</span>
+            </div>
+            <div class="l2-actions">
+              <span class="l2-btn">Explore 0° Lab</span>
+              <span class="l2-btn2">0° Boxers &amp; Socks →</span>
+            </div>
+          </div>
+          <div class="l2-foot"><span>THE 0° STANDARD</span><span>01 / 07</span></div>
+        </div>
+        <div class="l2-right">
+          <img src="assets_v4/hero_scheme_a.jpg" alt="Layout 02" />
+          <div class="p-links" style="display:flex;"><span>0° Lab</span><span>0° Boxers</span><span>0° Socks</span><span>Stores</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION 3 -->
+    <section class="option-block" id="opt3">
+      <div class="option-head">
+        <div class="option-tag"><span class="num">03</span><h2>蕉内画报框格风（亮白艺术外框 + 右上 0° 科技双格标 + 左下白底标牌）</h2></div>
+        <p>手法：外围纯白留白框 + 画面右上角极简双格科技角标 + 左下精致白底标牌，品牌科技感最直观</p>
+      </div>
+      <div class="canvas-stage l3">
+        <div class="l3-bar">
+          <div class="p-logo">LUX EACH<span style="color:#26B0B5">°</span></div>
+          <div class="p-links"><span>About</span><span>0° Lab</span><span>0° Boxers</span><span>0° Socks</span><span>Find LUX EACH°</span></div>
+        </div>
+        <div class="l3-frame">
+          <img src="assets_v4/hero_scheme_a.jpg" alt="Layout 03" />
+          <div class="l3-badge"><span>0°</span><span>SENSORY TECH</span></div>
+          <div class="l3-bottom">
+            <div>
+              <h3>35°C Outside. 0° Burden on Skin.</h3>
+              <p>NO HEAT TRAP · NO CLING · NO PINCH · NO HEEL SLIP</p>
+            </div>
+            <div class="l3-cta">Explore 0° →</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION 4 -->
+    <section class="option-block" id="opt4">
+      <div class="option-head">
+        <div class="option-tag"><span class="num">04</span><h2>苹果明亮毛玻璃风（全图零压暗 + 左下高透亮白磨砂悬浮卡）</h2></div>
+        <p>手法：彻底告别黑灰罩，导航与主标全用高透亮白毛玻璃悬浮在明朗晴空上，轻盈科技时尚</p>
+      </div>
+      <div class="canvas-stage l4">
+        <img src="assets_v4/hero_scheme_a.jpg" alt="Layout 04" />
+        <div class="p-nav">
+          <div class="p-logo" style="text-shadow:0 2px 10px rgba(0,0,0,0.18);">LUX EACH°</div>
+          <div class="l4-nav-pill"><span>0° Lab</span><span>0° Boxers</span><span>0° Socks</span><span>Living</span><span>Stores</span></div>
+        </div>
+        <div class="l4-card">
+          <div class="l4-top-row"><span>● 35°C TROPICAL TECH</span><span>01 / 07</span></div>
+          <h3>35°C Outside.<br>0° Burden on Skin.</h3>
+          <div class="l4-tags"><span>No Heat</span>·<span>No Cling</span>·<span>No Pinch</span>·<span>No Slip</span></div>
+          <div class="l4-btn-row">
+            <span class="l4-btn1">Enter 0° Lab</span>
+            <span class="l4-btn2">0° Series →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION 5 -->
+    <section class="option-block" id="opt5">
+      <div class="option-head">
+        <div class="option-tag"><span class="num">05</span><h2>国际时尚大片居中海报风（极细顶栏 + 底部居中粗细混排大标）</h2></div>
+        <p>手法：国际时尚品牌首屏最经典居中构图，细体 × 超粗体对比排版，冲击力与年轻气场最强</p>
+      </div>
+      <div class="canvas-stage l5">
+        <img src="assets_v4/hero_scheme_a.jpg" alt="Layout 05" />
+        <div class="l5-soft"></div>
+        <div class="p-nav">
+          <div class="p-logo">LUX EACH°</div>
+          <div class="p-links"><span>0° Lab</span><span>0° Boxers</span><span>0° Socks</span><span>Living</span><span>Find Us</span></div>
+        </div>
+        <div class="l5-center">
+          <div class="l5-eyebrow">THE 0° STANDARD · SINGAPORE &amp; MALAYSIA</div>
+          <h3>35°C Outside. <strong>0° Burden on Skin.</strong></h3>
+          <div class="l5-btn">Explore 0° Technology →</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
