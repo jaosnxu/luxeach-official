@@ -1262,9 +1262,128 @@
       .ed-spec { text-align: left; }
       .swatches { gap: 8px 12px; }
       .slide-tab span { display: none; }
-      .ns-pillars { grid-template-columns: 1fr; }
-      /* Mobile 1-Card-at-a-Time Full-Width Snap Carousel (Zero Half-Cut Card!) */
-      .tech-showcase, .eco-grid {
+      .ns-pillars {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .ns-pillar {
+        padding-top: 12px;
+      }
+      .ns-pillar h3 { font-size: 16px; margin-bottom: 0; }
+      .ns-pillar p { display: none; }
+      .ns-statement { font-size: 28px; line-height: 1.12; }
+      .band { padding: 56px 0; }
+      .sec-head { margin-bottom: 24px; padding-bottom: 16px; }
+      .sec-note, .eco-head p, .split-sub { display: none; }
+      /* Mobile Bananain-Style Accordion for 0° TECH (Replaces cramped cards on mobile) */
+      .tech-showcase, .mob-dots[data-track=".tech-showcase"] { display: none; }
+      .mob-tech-acc {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--hairline);
+      }
+      .mob-acc-item {
+        border-bottom: 1px solid var(--hairline);
+      }
+      .mob-acc-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 2px;
+        text-align: left;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .mob-acc-left {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .mob-acc-tag {
+        font-family: 'DM Mono', monospace;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--cyan);
+        letter-spacing: 0.08em;
+      }
+      .mob-acc-title {
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .mob-acc-plus {
+        font-family: 'DM Mono', monospace;
+        font-size: 18px;
+        color: var(--ink-muted);
+        transition: transform 0.25s ease, color 0.25s ease;
+      }
+      .mob-acc-item.open .mob-acc-plus {
+        transform: rotate(45deg);
+        color: var(--cyan);
+      }
+      .mob-acc-panel {
+        display: none;
+        padding-bottom: 20px;
+      }
+      .mob-acc-item.open .mob-acc-panel {
+        display: block;
+      }
+      .mob-acc-card {
+        position: relative;
+        overflow: hidden;
+        height: 360px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px 22px;
+        color: #FFFFFF;
+        background: #5C7B8E;
+      }
+      .mob-acc-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .mob-acc-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(20, 38, 48, 0.36) 0%, rgba(20, 38, 48, 0.0) 42%, rgba(16, 30, 40, 0.78) 100%);
+        z-index: 1;
+      }
+      .mob-acc-card > * { position: relative; z-index: 2; }
+      .mob-acc-card .deg-mark { margin-bottom: 0; }
+      .mob-acc-card h4 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+      .mob-acc-card p { font-size: 13px; opacity: 0.9; line-height: 1.45; }
+
+      /* Mobile Product Cards: Replace cramped 3-row tables with clean Bananain spec chips */
+      .spec-rows { display: none; }
+      .pack-row p { display: none; }
+      .pack-row { padding: 12px 0; }
+      .split-stack { gap: 44px; }
+      .split-copy h3 { font-size: 28px; margin-bottom: 8px; }
+      .mob-spec-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .mob-spec-chips span {
+        font-family: 'DM Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+        background: #FFFFFF;
+        border: 1px solid var(--hairline);
+        padding: 6px 11px;
+        border-radius: 999px;
+      }
+
+      /* Mobile 1-Card-at-a-Time Full-Width Snap Carousel for 0° Ecosystem */
+      .eco-grid {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -1273,15 +1392,7 @@
         padding-bottom: 4px;
         scrollbar-width: none;
       }
-      .tech-showcase::-webkit-scrollbar, .eco-grid::-webkit-scrollbar { display: none; }
-      .tech-showcase .tech-poster {
-        flex: 0 0 100%;
-        width: 100%;
-        max-width: 100%;
-        min-height: 460px;
-        scroll-snap-align: center;
-        scroll-snap-stop: always;
-      }
+      .eco-grid::-webkit-scrollbar { display: none; }
       .eco-grid .eco-card {
         flex: 0 0 100%;
         width: 100%;
@@ -1310,7 +1421,7 @@
       }
     }
     @media (min-width: 821px) {
-      .mob-dots { display: none; }
+      .mob-dots, .mob-tech-acc, .mob-spec-chips { display: none; }
     }
   </style>
 </head>
@@ -1613,6 +1724,58 @@
         <button type="button" aria-label="Card 2"></button>
         <button type="button" aria-label="Card 3"></button>
       </div>
+
+      <!-- Mobile-Only Bananain-Style Interactive Accordion for 0° TECH -->
+      <div class="mob-tech-acc" id="mobTechAcc">
+        <div class="mob-acc-item open">
+          <button type="button" class="mob-acc-trigger" aria-expanded="true">
+            <span class="mob-acc-left"><span class="mob-acc-tag">0° BARE</span><span class="mob-acc-title">No.80 Modal</span></span>
+            <span class="mob-acc-plus">+</span>
+          </button>
+          <div class="mob-acc-panel">
+            <div class="mob-acc-card">
+              <img loading="lazy" decoding="async" src="assets_v4/v12_lab_01_bare.webp" alt="0° Bare No.80 — 80S Lenzing™ Modal" />
+              <span class="deg-mark">0°</span>
+              <div>
+                <h4>Silky Cool Touch. Zero Sticky Sweat.</h4>
+                <p>80S Lenzing™ Modal — 2× finer than cotton for 35°C humidity.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mob-acc-item">
+          <button type="button" class="mob-acc-trigger" aria-expanded="false">
+            <span class="mob-acc-left"><span class="mob-acc-tag">0° PURE</span><span class="mob-acc-title notranslate" translate="no">Ag+ Silver-Ion</span></span>
+            <span class="mob-acc-plus">+</span>
+          </button>
+          <div class="mob-acc-panel">
+            <div class="mob-acc-card">
+              <img loading="lazy" decoding="async" src="assets_v4/v127_tech_ag_silver.webp" alt="0° Pure Ag+ — Brushed Metallic Silver-Ion" style="object-position: center 42%;" />
+              <span class="deg-mark notranslate" translate="no">0°</span>
+              <div>
+                <h4>Fresh All Day. Zero Humidity Odor.</h4>
+                <p>Silver-ion freshness built directly into every yarn.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mob-acc-item">
+          <button type="button" class="mob-acc-trigger" aria-expanded="false">
+            <span class="mob-acc-left"><span class="mob-acc-tag">0° SHADE</span><span class="mob-acc-title">UPF 50+ Cooling</span></span>
+            <span class="mob-acc-plus">+</span>
+          </button>
+          <div class="mob-acc-panel">
+            <div class="mob-acc-card">
+              <img loading="lazy" decoding="async" src="assets_v4/life_puresky_coral.webp" alt="0° Shade UPF 50+ — Tropical Cooling Sunwear" style="object-position: center 22%;" />
+              <span class="deg-mark">0°</span>
+              <div>
+                <h4>Weightless Sun Shield.</h4>
+                <p>Equatorial UV protection with effortless 35°C airflow.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1647,6 +1810,12 @@
               <div class="spec-row"><span>Waistband</span><strong>Flat Seamless · Zero Roll</strong></div>
               <div class="spec-row"><span>Size Range</span><strong>M / L / XL / 2XL</strong></div>
             </div>
+            <div class="mob-spec-chips">
+              <span>80S Lenzing™ Modal</span>
+              <span class="notranslate" translate="no">Ag+</span>
+              <span>Flat Seamless</span>
+              <span>M – 2XL</span>
+            </div>
           </div>
         </div>
 
@@ -1671,6 +1840,12 @@
               <div class="spec-row"><span>Knit</span><strong>200-Needle Combed Cotton · <span class="notranslate" translate="no">Ag+</span></strong></div>
               <div class="spec-row"><span>Heel Fit</span><strong>Interior Heel Grip · Zero Slip</strong></div>
               <div class="spec-row"><span>Size Range</span><strong>One Size UK 6–10</strong></div>
+            </div>
+            <div class="mob-spec-chips">
+              <span>200-Needle Mesh</span>
+              <span class="notranslate" translate="no">Ag+</span>
+              <span>Zero-Slip Heel</span>
+              <span>UK 6–10</span>
             </div>
           </div>
         </div>
@@ -1916,6 +2091,25 @@
         mobClose.addEventListener('click', closeDrawer);
         mobDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
       }
+
+      // Mobile Bananain-Style Accordion for 0° TECH
+      const accItems = Array.from(document.querySelectorAll('#mobTechAcc .mob-acc-item'));
+      accItems.forEach((item) => {
+        const trigger = item.querySelector('.mob-acc-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          accItems.forEach((el) => {
+            el.classList.remove('open');
+            const btn = el.querySelector('.mob-acc-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
 
       // Mobile 1-Card-at-a-Time Snap Carousel Dot Sync
       document.querySelectorAll('.mob-dots').forEach((dotsWrap) => {
