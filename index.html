@@ -617,11 +617,11 @@
     .tech-poster {
       position: relative;
       overflow: hidden;
-      min-height: 460px;
+      min-height: 490px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 32px 32px 30px;
+      padding: 30px 30px 28px;
       color: #FFFFFF;
       background: #7C9CB5;
     }
@@ -640,80 +640,27 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(155deg, rgba(28, 56, 72, 0.42) 0%, rgba(36, 72, 88, 0.22) 52%, rgba(18, 36, 46, 0.78) 100%);
+        linear-gradient(180deg, rgba(24, 48, 62, 0.46) 0%, rgba(28, 56, 72, 0.14) 36%, rgba(24, 48, 62, 0.12) 64%, rgba(16, 34, 44, 0.78) 100%);
       z-index: 1;
       pointer-events: none;
     }
-    /* Apple/Swiss Brushed Metallic Silver-Ion (Ag+ · No.47) Architectural Studio Card */
-    .tech-poster.graphic-ag {
+    .tech-poster.photo-silver::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       background:
-        radial-gradient(ellipse 90% 65% at 78% 24%, rgba(226, 238, 244, 0.34) 0%, transparent 62%),
-        radial-gradient(ellipse 65% 55% at 18% 72%, rgba(92, 225, 230, 0.14) 0%, transparent 65%),
-        repeating-linear-gradient(125deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px),
-        linear-gradient(148deg, #627885 0%, #3F5563 44%, #1F313C 100%);
-      color: #FFFFFF;
+        linear-gradient(180deg, rgba(26, 42, 52, 0.52) 0%, rgba(26, 42, 52, 0.14) 28%, rgba(26, 42, 52, 0.0) 42%, rgba(26, 42, 52, 0.0) 64%, rgba(18, 32, 42, 0.76) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
-    .ag-stage {
-      position: relative;
-      z-index: 2;
-      padding: 18px 20px 16px;
-      border: 1px solid rgba(226, 238, 244, 0.24);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    .ag-atomic {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'DM Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
-      color: rgba(226, 238, 244, 0.78);
-      margin-bottom: 6px;
-    }
-    .ag-giant {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(68px, 5.6vw, 88px);
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      margin: 4px 0 18px;
-      display: flex;
-      align-items: flex-start;
-      gap: 4px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #E4EEF3 48%, #9BB2BF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 18px rgba(10, 22, 30, 0.32));
-    }
-    .ag-giant sup {
-      font-size: 0.44em;
-      font-weight: 600;
-      -webkit-text-fill-color: #5CE1E6;
-      margin-top: 6px;
-    }
-    .ag-meter {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .ag-meter i {
-      height: 2.5px;
-      width: 56px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #5CE1E6 0%, #FFFFFF 100%);
-      display: inline-block;
-    }
-    .ag-meter span {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(236, 244, 248, 0.88);
+    .tech-poster.photo-sky::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(18, 52, 80, 0.38) 0%, rgba(18, 52, 80, 0.08) 32%, rgba(18, 38, 52, 0.0) 58%, rgba(16, 34, 46, 0.78) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
 
     .tp-top, .tp-bot {
@@ -1364,17 +1311,13 @@
           </div>
         </article>
 
-        <!-- Pillar 2: 0° Pure <span class="notranslate" translate="no">Ag+</span> (Unified Glacier-Slate Studio Graphic Card) -->
-        <article class="tech-poster graphic-ag">
+        <!-- Pillar 2: 0° Pure Ag+ (Brushed Metallic Silver-Ion Embossed Studio Relief) -->
+        <article class="tech-poster photo-silver">
+          <img src="assets_v4/v127_tech_ag_silver.jpg" alt="0° Pure Ag+ — Brushed Metallic Silver-Ion Embossed Relief" style="object-position: center 48%;" />
           <div class="tp-top">
             <span class="deg-mark notranslate" translate="no">0°</span>
             <h3 class="tp-title">0° Pure<strong class="notranslate" translate="no">Ag+</strong></h3>
-            <p class="tp-sub">Silver-Ion Yarn Integration</p>
-          </div>
-          <div class="ag-stage">
-            <div class="ag-atomic"><span>47 · SILVER-ION</span><span>107.87</span></div>
-            <div class="ag-giant notranslate" translate="no">Ag<sup>+</sup></div>
-            <div class="ag-meter"><i></i><span>All-Day Tropical Freshness</span></div>
+            <p class="tp-sub">Silver-Ion Yarn Integration<br />Metallic Freshness Shield</p>
           </div>
           <div class="tp-bot">
             <h4>Fresh All Day. Zero Humidity Odor.</h4>
@@ -1382,9 +1325,9 @@
           </div>
         </article>
 
-        <!-- Pillar 3: 0° Shade UPF 50+ (Tropical Sunwear Tech) -->
-        <article class="tech-poster photo-dark">
-          <img src="assets_v4/v11_eco_sunwear.jpg" alt="0° Shade UPF 50+ — Tropical Cooling Sunwear" style="object-position: 68% 18%;" />
+        <!-- Pillar 3: 0° Shade UPF 50+ (Bright Blue-Sky Relaxed Tropical Sunwear) -->
+        <article class="tech-poster photo-sky">
+          <img src="assets_v4/life_puresky_coral.jpg" alt="0° Shade UPF 50+ — Weightless Tropical Cooling Sunwear" style="object-position: center 22%;" />
           <div class="tp-top">
             <span class="deg-mark">0°</span>
             <h3 class="tp-title">0° Shade<strong>UPF 50+</strong></h3>
