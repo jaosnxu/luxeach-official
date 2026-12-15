@@ -72,6 +72,56 @@
       opacity: 0.4;
     }
 
+    /* ===== TOP-LEFT COMPACT 0° TECH CAPSULE (Unified Brand Signature) ===== */
+    .tech-capsule {
+      position: absolute;
+      top: 92px;
+      left: var(--margin-x);
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 6px 16px 6px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(22, 36, 40, 0.12);
+      box-shadow: 0 8px 24px rgba(22, 36, 40, 0.07);
+      white-space: nowrap;
+    }
+    .tech-capsule .cap-core {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+    }
+    .tech-capsule .cap-core i {
+      width: 6px;
+      height: 6px;
+      border: 1.8px solid var(--cyan);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .tech-capsule .cap-text {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+    .tech-capsule .cap-text span {
+      opacity: 0.35;
+      margin: 0 6px;
+      font-weight: 400;
+    }
+
     /* ===== TOP NAVIGATION (Whisper-Clean Swiss Grid) ===== */
     .nav {
       position: fixed;
@@ -726,8 +776,21 @@
       .hero-slide.editorial::after { display: none; }
       .hero-slide.editorial .slide-media {
         position: relative;
-        height: 48%;
-        margin-top: 64px;
+        height: 46%;
+        margin-top: 108px;
+      }
+      .tech-capsule {
+        top: 66px;
+        left: 24px;
+        padding: 5px 12px 5px 6px;
+        gap: 8px;
+      }
+      .tech-capsule .cap-core {
+        font-size: 10px;
+        padding: 3px 8px;
+      }
+      .tech-capsule .cap-text {
+        font-size: 11px;
       }
       .hero-slide.editorial .slide-media img {
         object-fit: contain;
@@ -798,14 +861,17 @@
       </div>
     </div>
 
-    <!-- 03: 0° Boxers — Seamless Full-Bleed Studio + Frameless Tech Code -->
+    <!-- 03: 0° Boxers — Seamless Full-Bleed Studio + Top-Left 0° Tech Capsule -->
     <div class="hero-slide editorial slide-03" data-theme="light">
       <div class="slide-media">
         <img src="assets_v4/v8_raw_03_boxers.jpg" alt="0° Boxers — Ice-Mist Blue, Space Silver, Smoked Charcoal" />
       </div>
+      <div class="tech-capsule" aria-label="0° Bare · 0° Seam · Ag+">
+        <span class="cap-core"><i></i>0°</span>
+        <span class="cap-text">0° Bare<span>·</span>0° Seam<span>·</span>Ag+</span>
+      </div>
       <div class="ed-grid">
         <div class="ed-main">
-          <div class="tech-code"><span class="deg-ring"></span><strong>0° TECH</strong><span class="sep">·</span>80S MODAL<span class="sep">·</span>0-HEAT / 0-PRESS / 0-ODOR</div>
           <div class="ed-title-row">
             <h2 class="ed-title">0° Boxers</h2>
             <span class="ed-subtitle">3-Pack Daily Set</span>
@@ -817,20 +883,23 @@
           </div>
         </div>
         <div class="ed-spec">
-          <span class="ed-spec-kicker">80S LENZING MODAL</span>
+          <span class="ed-spec-kicker">80S LENZING MODAL · Ag+</span>
           <span class="ed-spec-desc">Seamless Waistband · Zero Roll · Built for 35°C</span>
         </div>
       </div>
     </div>
 
-    <!-- 04: 0° Socks — Seamless Full-Bleed 6-Color Studio + Frameless Tech Code -->
+    <!-- 04: 0° Socks — Seamless Full-Bleed 6-Color Studio + Top-Left 0° Tech Capsule -->
     <div class="hero-slide editorial slide-04" data-theme="light">
       <div class="slide-media">
         <img src="assets_v4/v8_raw_04_socks.jpg" alt="0° Socks — 6 Colors 200-Needle Breathable No-Show" />
       </div>
+      <div class="tech-capsule" aria-label="0° Flow · Ag+">
+        <span class="cap-core"><i></i>0°</span>
+        <span class="cap-text">0° Flow<span>·</span>Ag+</span>
+      </div>
       <div class="ed-grid">
         <div class="ed-main">
-          <div class="tech-code"><span class="deg-ring"></span><strong>0° TECH</strong><span class="sep">·</span>200N MICRO-MESH<span class="sep">·</span>3-WAVE ZERO-SLIP</div>
           <div class="ed-title-row">
             <h2 class="ed-title">0° Socks</h2>
             <span class="ed-subtitle">5-Pair Daily Set · 6 Colorways</span>
@@ -845,37 +914,43 @@
           </div>
         </div>
         <div class="ed-spec">
-          <span class="ed-spec-kicker">200-NEEDLE MICRO-MESH</span>
-          <span class="ed-spec-desc">3-Wave Heel Grip · 10,000 Steps, Zero Slip</span>
+          <span class="ed-spec-kicker">200-NEEDLE MICRO-MESH · Ag+</span>
+          <span class="ed-spec-desc">Interior Heel Grip · 10,000 Steps, Zero Slip</span>
         </div>
       </div>
     </div>
 
-    <!-- 05: 0° LAB — Seamless Full-Bleed Embossed Super-Symbol -->
+    <!-- 05: 0° LAB — Seamless Full-Bleed Embossed Super-Symbol + Top-Left 0° LAB Capsule -->
     <div class="hero-slide editorial slide-05" data-theme="light">
       <div class="slide-media">
         <img src="assets_v4/v8_raw_05_lab.jpg" alt="LUX EACH° 0° LAB — Tropical Sensory Engineering" />
       </div>
+      <div class="tech-capsule" aria-label="0° LAB · 0-HEAT · 0-PRESS · 0-ODOR">
+        <span class="cap-core"><i></i>0° LAB</span>
+        <span class="cap-text">0-HEAT<span>·</span>0-PRESS<span>·</span>0-ODOR</span>
+      </div>
       <div class="ed-grid">
         <div class="ed-main">
-          <div class="tech-code"><span class="deg-ring"></span><strong>0° LAB</strong><span class="sep">·</span>TROPICAL SENSORY ENGINEERING</div>
           <h2 class="ed-title light-contrast">35°C Outside. <strong>0° Burden on Skin.</strong></h2>
         </div>
         <div class="ed-spec">
-          <span class="ed-spec-kicker">0-HEAT · 0-PRESS · 0-ODOR</span>
+          <span class="ed-spec-kicker">TROPICAL SENSORY ENGINEERING</span>
           <span class="ed-spec-desc">Engineered Stitch by Stitch for Equatorial Climate</span>
         </div>
       </div>
     </div>
 
-    <!-- 06: 0° Pack — Seamless Full-Bleed 3-Piece Modular System -->
+    <!-- 06: 0° Pack — Seamless Full-Bleed 3-Piece Modular System + Top-Left 0° PACK Capsule -->
     <div class="hero-slide editorial slide-06" data-theme="light">
       <div class="slide-media">
         <img src="assets_v4/v8_raw_06_pack.jpg" alt="0° Pack — Modular 3-Piece Storage System" />
       </div>
+      <div class="tech-capsule" aria-label="0° PACK · 3-PC Modular">
+        <span class="cap-core"><i></i>0° PACK</span>
+        <span class="cap-text">3-PC Modular</span>
+      </div>
       <div class="ed-grid">
         <div class="ed-main">
-          <div class="tech-code"><span class="deg-ring"></span><strong>0° PACK</strong><span class="sep">·</span>MODULAR 3-PIECE SYSTEM</div>
           <div class="ed-title-row">
             <h2 class="ed-title">0° Pack</h2>
             <span class="ed-subtitle">Desk to Gym · Pack in 10 Seconds</span>
@@ -1045,7 +1120,7 @@
           </div>
           <div class="plate-bar">
             <div class="plate-bar-left">
-              <div class="tech-code"><span class="deg-ring"></span><strong>0° TECH</strong><span class="sep">·</span>80S MODAL<span class="sep">·</span>0-HEAT / 0-PRESS / 0-ODOR</div>
+              <div class="tech-code"><span class="deg-ring"></span><strong>0° BARE</strong><span class="sep">·</span>0° SEAM<span class="sep">·</span>Ag+</div>
               <h3>0° Boxers · 3-Pack Daily Set</h3>
               <p>80S Lenzing Modal · Seamless Zero-Pinch Waistband · M / L / XL / 2XL</p>
             </div>
@@ -1063,9 +1138,9 @@
           </div>
           <div class="plate-bar">
             <div class="plate-bar-left">
-              <div class="tech-code"><span class="deg-ring"></span><strong>0° TECH</strong><span class="sep">·</span>200N MICRO-MESH<span class="sep">·</span>3-WAVE ZERO-SLIP</div>
+              <div class="tech-code"><span class="deg-ring"></span><strong>0° FLOW</strong><span class="sep">·</span>Ag+</div>
               <h3>0° Socks · 5-Pair Daily Set</h3>
-              <p>200-Needle Combed Cotton · 3-Wave Interior Heel Grip · One Size UK 6–10</p>
+              <p>200-Needle Combed Cotton · Interior Heel Grip · One Size UK 6–10</p>
             </div>
             <div class="swatches">
               <span class="swatch"><i style="background:#F5F6F7;"></i>Glacier White</span>
