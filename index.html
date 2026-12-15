@@ -1263,7 +1263,7 @@
       .swatches { gap: 8px 12px; }
       .slide-tab span { display: none; }
       /* ===== V15.0 INDEPENDENT MOBILE FULL-BLEED LOOKBOOK (<=820px) ===== */
-      .north-star, #lab, #series, #pack, #scenarios { display: none !important; }
+      .ns-band, .north-star, #lab, #series, #pack, #scenarios { display: none !important; }
       .mob-flagship { display: block; background: #FFFFFF; }
       .mob-sec {
         padding: 0;
@@ -1362,15 +1362,13 @@
       /* Full-Bleed Studio Product Showcase (Boxers / Socks / Pack) */
       .mob-prod-card {
         width: 100%;
-        background: #F4F6F8;
+        background: #EEF2F5;
       }
-      .mob-prod-card.socks-bg { background: #F5F5F6; }
-      .mob-prod-card.pack-bg { background: #F1F2F3; }
+      .mob-prod-card.socks-bg { background: #EFEFEF; }
+      .mob-prod-card.pack-bg { background: #EDEDED; }
       .mob-prod-stage {
         width: 100%;
-        height: 54svh;
-        min-height: 360px;
-        max-height: 480px;
+        aspect-ratio: 4 / 3;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1379,7 +1377,7 @@
       .mob-prod-stage img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
       }
       .mob-prod-foot {
