@@ -102,7 +102,7 @@
       position: relative;
       width: 100%;
       height: 100vh;
-      min-height: 640px;
+      min-height: 520px;
       max-height: 980px;
       overflow: hidden;
       background: #F4F7F8;
@@ -801,6 +801,17 @@
       .raw-banner-bot { flex-direction: column; align-items: flex-start; gap: 8px; }
       .series-info { padding: 20px; }
       footer { padding: 48px 20px 28px; }
+    }
+    @media (max-height: 700px) and (min-width: 961px) {
+      .hero-slide.editorial.contain-fit > img { padding: 54px 0 96px; }
+      .tech-badge { top: 76px; font-size: 12px; }
+      .tech-badge .cell-deg { padding: 7px 13px; }
+      .tech-badge .cell-name { padding: 7px 14px; }
+      .editorial-footer { bottom: 42px; padding-top: 12px; }
+      .ed-left h2 { font-size: clamp(20px, 2.2vw, 30px); }
+      .ed-left h2.giant { font-size: clamp(24px, 3vw, 40px); }
+      .ed-chips { margin-top: 6px; }
+      .hero-content { bottom: 52px; }
     }
   </style>
 </head>
