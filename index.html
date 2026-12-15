@@ -1263,28 +1263,54 @@
       .swatches { gap: 8px 12px; }
       .slide-tab span { display: none; }
       .ns-pillars { grid-template-columns: 1fr; }
-      /* Mobile Apple/Bananain Horizontal Snap Carousels for 0° TECH & 0° Ecosystem */
+      /* Mobile 1-Card-at-a-Time Full-Width Snap Carousel (Zero Half-Cut Card!) */
       .tech-showcase, .eco-grid {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
-        gap: 14px;
-        padding-bottom: 8px;
+        gap: 0;
+        padding-bottom: 4px;
         scrollbar-width: none;
       }
       .tech-showcase::-webkit-scrollbar, .eco-grid::-webkit-scrollbar { display: none; }
       .tech-showcase .tech-poster {
-        flex: 0 0 82%;
-        max-width: 310px;
-        min-height: 420px;
-        scroll-snap-align: start;
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        min-height: 460px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
       }
       .eco-grid .eco-card {
-        flex: 0 0 78%;
-        max-width: 288px;
-        scroll-snap-align: start;
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
       }
+      .mob-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .mob-dots button {
+        width: 18px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(22, 36, 40, 0.16);
+        transition: width 0.25s ease, background 0.25s ease;
+        padding: 0;
+      }
+      .mob-dots button.active {
+        width: 34px;
+        background: var(--cyan);
+      }
+    }
+    @media (min-width: 821px) {
+      .mob-dots { display: none; }
     }
   </style>
 </head>
@@ -1582,6 +1608,11 @@
           </div>
         </article>
       </div>
+      <div class="mob-dots" data-track=".tech-showcase" aria-label="0° TECH cards">
+        <button type="button" class="active" aria-label="Card 1"></button>
+        <button type="button" aria-label="Card 2"></button>
+        <button type="button" aria-label="Card 3"></button>
+      </div>
     </div>
   </section>
 
@@ -1691,6 +1722,11 @@
               <p>Breathable 80S plant-modal loungewear built for warm tropical mornings &amp; nights.</p>
             </div>
           </article>
+        </div>
+        <div class="mob-dots" data-track=".eco-grid" aria-label="0° Ecosystem cards">
+          <button type="button" class="active" aria-label="Card 1"></button>
+          <button type="button" aria-label="Card 2"></button>
+          <button type="button" aria-label="Card 3"></button>
         </div>
       </div>
     </div>
@@ -1880,6 +1916,23 @@
         mobClose.addEventListener('click', closeDrawer);
         mobDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
       }
+
+      // Mobile 1-Card-at-a-Time Snap Carousel Dot Sync
+      document.querySelectorAll('.mob-dots').forEach((dotsWrap) => {
+        const track = document.querySelector(dotsWrap.dataset.track);
+        const btns = Array.from(dotsWrap.querySelectorAll('button'));
+        if (!track || !btns.length) return;
+        btns.forEach((btn, idx) => {
+          btn.addEventListener('click', () => {
+            track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+          });
+        });
+        track.addEventListener('scroll', () => {
+          if (!track.clientWidth) return;
+          const activeIdx = Math.round(track.scrollLeft / track.clientWidth);
+          btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+        }, { passive: true });
+      });
 
       // One-click copy pr@luxeach.com for mobile & desktop PR/Creators
       const copyBtn = document.getElementById('copyEmailBtn');
