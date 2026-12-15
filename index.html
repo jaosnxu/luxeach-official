@@ -608,68 +608,155 @@
       font-weight: 700;
     }
 
-    /* ===== 0° LAB: 2x2 PURE PHOTOGRAPHIC MACRO CARDS (Zero Text Walls) ===== */
-    .lab-grid-4 {
+    /* ===== 0° TECH: BANANAIN-TIER 3-PILLAR ARCHITECTURAL SHOWCASE ===== */
+    .tech-showcase {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
-    .lab-photo-card {
+    .tech-poster {
       position: relative;
       overflow: hidden;
-      background: #EEF2F4;
-      aspect-ratio: 16 / 10;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 32px 30px;
+      color: #FFFFFF;
+      background: #7C9CB5;
     }
-    .lab-photo-card img {
+    .tech-poster img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      object-position: center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .lab-photo-card:hover img {
-      transform: scale(1.035);
-    }
-    .lab-photo-card::after {
+    .tech-poster:hover img { transform: scale(1.035); }
+    .tech-poster.photo-dark::before {
       content: "";
       position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 46%;
-      background: linear-gradient(to top, rgba(16, 28, 33, 0.62) 0%, rgba(16, 28, 33, 0.18) 58%, transparent 100%);
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 58% at 18% 18%, rgba(16, 34, 44, 0.56) 0%, rgba(16, 34, 44, 0.16) 66%, transparent 100%),
+        linear-gradient(to top, rgba(14, 28, 38, 0.78) 0%, rgba(14, 28, 38, 0.28) 36%, transparent 60%);
+      z-index: 1;
       pointer-events: none;
     }
-    .lab-photo-card .tech-pill-inline {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      z-index: 3;
-      box-shadow: 0 6px 20px rgba(22, 36, 40, 0.12);
+    /* Apple/Bananain Keynote-grade Ag+ architectural graphic card */
+    .tech-poster.graphic-ag {
+      background: linear-gradient(155deg, #EEF3F5 0%, #E1EAEF 100%);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
     }
-    .lab-photo-cap {
-      position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: 22px;
-      z-index: 3;
+    .ag-giant {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(78px, 6.8vw, 108px);
+      font-weight: 300;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--ink);
+      margin: 18px 0 8px;
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      color: #FFFFFF;
+      align-items: flex-start;
+      gap: 4px;
     }
-    .lab-photo-cap h3 {
-      font-size: clamp(20px, 1.8vw, 26px);
+    .ag-giant sup {
+      font-size: 0.44em;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-top: 8px;
+    }
+    .ag-meter {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ag-meter i {
+      height: 3px;
+      width: 64px;
+      border-radius: 999px;
+      background: var(--cyan);
+      display: inline-block;
+    }
+    .ag-meter span {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .tp-top, .tp-bot {
+      position: relative;
+      z-index: 2;
+    }
+    .deg-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--cyan);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      width: fit-content;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(16, 34, 44, 0.16);
+    }
+    .deg-mark i {
+      width: 5.5px;
+      height: 5.5px;
+      border: 1.8px solid #FFFFFF;
+      border-radius: 50%;
+    }
+    .tp-title {
+      font-size: clamp(32px, 2.7vw, 42px);
+      font-weight: 300;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+    }
+    .tp-title strong {
+      font-weight: 600;
+      display: block;
+    }
+    .tp-sub {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      opacity: 0.92;
+    }
+    .tech-poster.graphic-ag .tp-sub { color: var(--ink-soft); opacity: 1; }
+    .tp-bot {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .tech-poster.graphic-ag .tp-bot {
+      border-top-color: rgba(22, 36, 40, 0.16);
+    }
+    .tp-bot h4 {
+      font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.25;
+      margin-bottom: 6px;
     }
-    .lab-photo-cap span {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.9;
-      white-space: nowrap;
+    .tp-bot p {
+      font-size: 13px;
+      line-height: 1.55;
+      opacity: 0.92;
     }
+    .tech-poster.graphic-ag .tp-bot p { color: var(--ink-soft); opacity: 1; }
 
     /* ===== FUTURE PRODUCT ECOSYSTEM (COMING SOON 3-CARD ROW) ===== */
     .eco-divider {
@@ -951,7 +1038,7 @@
       .nav-links { display: none; }
       .ns-grid { grid-template-columns: 1fr; gap: 36px; }
       .ns-pillars { grid-template-columns: repeat(2, 1fr); }
-      .lab-grid-4, .eco-grid, .split-row, .scenario-grid, .foot-top { grid-template-columns: 1fr; }
+      .tech-showcase, .eco-grid, .split-row, .scenario-grid, .foot-top { grid-template-columns: 1fr; }
       .split-row.reverse .split-media { order: 0; }
       .split-row.reverse .split-copy { order: 0; }
       .sec-head { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -1233,51 +1320,60 @@
     </div>
   </section>
 
-  <!-- 0° LAB — 4 Visual Macro Sensory Cards (Zero Text Walls) -->
+  <!-- 0° TECH — Brand-Level Tropical Sensory Technology Pillars -->
   <section class="band" id="lab">
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-head-left">
-          <div class="tech-code"><span class="deg-ring"></span><strong>0° LAB</strong><span class="sep">·</span>TROPICAL SENSORY ENGINEERING</div>
+          <div class="tech-code"><span class="deg-ring"></span><strong>0° TECH</strong><span class="sep">·</span>SCIENCE OF TROPICAL SENSE</div>
           <h2 class="sec-title">Engineered to Disappear.</h2>
         </div>
-        <p class="sec-note">Four real textile technologies built into every yarn and stitch for 35°C humidity.</p>
+        <p class="sec-note">Core sensory technologies designed specifically for year-round 35°C equatorial living — across essentials, sunwear, and home.</p>
       </div>
 
-      <div class="lab-grid-4">
-        <article class="lab-photo-card">
-          <img src="assets_v4/v11_lab_bare.jpg" alt="0° Bare — 80S Plant-Based Modal Weightless Drape" />
-          <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Bare</span></span>
-          <div class="lab-photo-cap">
-            <h3>80S Plant Modal</h3>
-            <span>Weightless · Non-Sticky</span>
+      <div class="tech-showcase">
+        <!-- Pillar 1: 0° Bare No.80 (Confirmed V2 Macro) -->
+        <article class="tech-poster photo-dark">
+          <img src="assets_v4/v12_lab_01_bare.jpg" alt="0° Bare No.80 — 80S Lenzing Modal" />
+          <div class="tp-top">
+            <span class="deg-mark"><i></i>0°</span>
+            <h3 class="tp-title">0° Bare<strong>No.80</strong></h3>
+            <p class="tp-sub">80S Lenzing™ Modal<br />Botanical Sensory Fiber</p>
+          </div>
+          <div class="tp-bot">
+            <h4>Silky Cool Touch. Zero Sticky Sweat.</h4>
+            <p>2× finer than cotton — lifting 35°C humidity fast without synthetic cling.</p>
           </div>
         </article>
 
-        <article class="lab-photo-card">
-          <img src="assets_v4/v11_lab_flow.jpg" alt="0° Flow — 200-Needle Micro-Mesh Backlit Airflow" />
-          <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Flow</span></span>
-          <div class="lab-photo-cap">
-            <h3>200-Needle Micro-Mesh</h3>
-            <span>Backlit Airflow</span>
+        <!-- Pillar 2: 0° Pure Ag+ (Apple/Bananain Keynote Graphic Card) -->
+        <article class="tech-poster graphic-ag">
+          <div class="tp-top">
+            <span class="deg-mark"><i></i>0°</span>
+            <h3 class="tp-title">0° Pure<strong>Ag+</strong></h3>
+            <p class="tp-sub">Silver-Ion Yarn Integration</p>
+          </div>
+          <div>
+            <div class="ag-giant">Ag<sup>+</sup></div>
+            <div class="ag-meter"><i></i><span>All-Day Tropical Freshness</span></div>
+          </div>
+          <div class="tp-bot">
+            <h4>Fresh All Day. Zero Humidity Odor.</h4>
+            <p>Silver-ion freshness built into every fiber for humid commutes, workouts, and flights.</p>
           </div>
         </article>
 
-        <article class="lab-photo-card">
-          <img src="assets_v4/v11_lab_pure.jpg" alt="0° Pure Ag+ — Silver-Ion Yarn Freshness" />
-          <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Pure<span>·</span>Ag+</span></span>
-          <div class="lab-photo-cap">
-            <h3>Silver-Ion Yarn</h3>
-            <span>All-Day Freshness</span>
+        <!-- Pillar 3: 0° Shade UPF 50+ (Tropical Sunwear Tech) -->
+        <article class="tech-poster photo-dark">
+          <img src="assets_v4/v11_eco_sunwear.jpg" alt="0° Shade UPF 50+ — Tropical Cooling Sunwear" style="object-position: center 22%;" />
+          <div class="tp-top">
+            <span class="deg-mark"><i></i>0°</span>
+            <h3 class="tp-title">0° Shade<strong>UPF 50+</strong></h3>
+            <p class="tp-sub">Cooling UV Fiber<br />Equatorial Sun Shield</p>
           </div>
-        </article>
-
-        <article class="lab-photo-card">
-          <img src="assets_v4/v11_lab_seam.jpg" alt="0° Seam — Flat Seamless Waistband" />
-          <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Seam</span></span>
-          <div class="lab-photo-cap">
-            <h3>Flat Seamless Fit</h3>
-            <span>Zero Pinch · Zero Roll</span>
+          <div class="tp-bot">
+            <h4>Weightless Sun Shield.</h4>
+            <p>Engineered to block harsh midday UV while keeping airflow effortless at 35°C.</p>
           </div>
         </article>
       </div>
