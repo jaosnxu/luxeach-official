@@ -4,1573 +4,1000 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUX EACH° — 35°C Outside. 0° Burden on Skin.</title>
-  <meta name="description" content="LUX EACH° — Tropical sensory technology engineered for 35°C equatorial life. No heat trap, no cling, no pinch, no heel slip." />
+  <meta name="description" content="LUX EACH° — Tropical Sensory Engineering for Singapore & Malaysia. 35°C Outside. 0° Burden on Skin. Not Stuffy. Not Sticky. No Pinch. No Slip." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
-      --surface: #FFFFFF;
-      --surface-soft: #F2F0EA;
-      --ink: #112226;
-      --ink-soft: #4A5B60;
-      --ink-muted: #7A8B90;
-      --deep: #0D2429;
-      --sky: #007EC6;
-      --mint: #12A37F;
-      --sun: #F4B400;
-      --coral: #EB5E41;
-      --line: rgba(17, 34, 38, 0.11);
-      --line-light: rgba(255, 255, 255, 0.16);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", "PingFang SC", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, monospace;
-      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --cyan: #26B0B5;
+      --dark: #162428;
+      --slate: #4A5E66;
+      --muted: #7C9098;
+      --line: #E2E9EC;
+      --bg: #FFFFFF;
+      --surface: #F6FAF9;
+      --surface-cool: #F1F5F6;
+      --max: 1380px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: var(--font-sans);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--dark);
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     img, video { display: block; max-width: 100%; }
 
-    .container {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 0 36px;
-    }
-
-    /* =========================================
-       HEADER (Zero Shop Buttons, Zero Clutter)
-    ========================================= */
-    .header {
+    /* ===== TOP NAVIGATION (Layout 05 Ultra-Thin) ===== */
+    .nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 100;
-      padding: 20px 0;
-      color: #FFFFFF;
-      transition: background 0.35s var(--ease-spring), color 0.35s var(--ease-spring), padding 0.35s var(--ease-spring), border-color 0.35s var(--ease-spring);
-      border-bottom: 1px solid transparent;
-    }
-    .header.scrolled {
-      background: rgba(250, 249, 246, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: var(--ink);
-      padding: 14px 0;
-      border-bottom-color: var(--line);
-    }
-    .header-inner {
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      padding: 0 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
     }
-    .wordmark {
-      font-size: 18px;
+    .nav.light-mode,
+    .nav.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--dark);
+      border-bottom-color: var(--line);
+    }
+    .brand {
       font-weight: 800;
-      letter-spacing: 0.16em;
+      font-size: 16px;
+      letter-spacing: 0.26em;
       display: inline-flex;
       align-items: center;
+      gap: 2px;
+      white-space: nowrap;
     }
-    .wordmark .deg {
-      width: 7px;
-      height: 7px;
-      border: 1.8px solid currentColor;
-      border-radius: 50%;
-      margin-left: 3px;
-      margin-bottom: 11px;
+    .brand .deg {
       display: inline-block;
+      width: 7px; height: 7px;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      margin-bottom: 10px;
+      margin-left: 1px;
     }
-    .nav {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
-    }
-    .nav a {
-      font-size: 13px;
+      gap: 34px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      opacity: 0.88;
-      transition: opacity 0.2s ease;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
-    .nav a:hover { opacity: 1; }
+    .nav-links a {
+      opacity: 0.86;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--cyan); }
+    .nav-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      opacity: 0.9;
+    }
 
-    /* =========================================
-       S1: NORTH STAR PURE-SKY HERO (Scheme A + Original)
-    ========================================= */
+    /* ===== HERO 7-SLIDE CAROUSEL (Layout 05 Centered Editorial Poster) ===== */
     .hero {
       position: relative;
+      width: 100%;
       height: 100vh;
-      min-height: 680px;
+      min-height: 640px;
       max-height: 980px;
-      background: #0D2429;
       overflow: hidden;
-      color: #FFFFFF;
+      background: #F4F7F8;
+    }
+    .hero-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
     }
     .hero-slide {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 1.1s var(--ease-spring);
       pointer-events: none;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .hero-slide.active {
       opacity: 1;
       pointer-events: auto;
+      z-index: 2;
     }
-    .hero-slide img {
+
+    /* Lifestyle full-bleed bright slides (01, 02, 07) */
+    .hero-slide.lifestyle img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
-      transform: scale(1.03);
-      transition: transform 7s ease-out;
+      object-position: center;
     }
-    .hero-slide.active img {
-      transform: scale(1);
-    }
-    .hero-scrim {
+    .hero-slide.lifestyle::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(10, 28, 42, 0.34) 0%, rgba(10, 28, 42, 0.06) 36%, rgba(10, 28, 42, 0.66) 100%),
-        linear-gradient(90deg, rgba(10, 28, 42, 0.44) 0%, rgba(10, 28, 42, 0.04) 62%);
+      left: 0; right: 0; bottom: 0;
+      height: 36%;
+      background: linear-gradient(to top, rgba(22, 36, 40, 0.44) 0%, rgba(22, 36, 40, 0.14) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
     }
     .hero-content {
-      position: relative;
+      position: absolute;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
       z-index: 3;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding-bottom: 64px;
+      text-align: center;
+      width: min(92%, 960px);
+      color: #FFFFFF;
     }
-    .scene-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      width: fit-content;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(13, 36, 41, 0.42);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-    .scene-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #FFE270;
-    }
-    .hero-h1 {
-      font-size: clamp(44px, 6.4vw, 86px);
-      font-weight: 800;
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-      max-width: 920px;
-    }
-    .hero-sub {
-      font-family: var(--font-mono);
+    .hero-kicker {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 28px;
+      margin-bottom: 14px;
+      opacity: 0.92;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.22);
     }
-    .hero-bottom {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
+    .hero-title {
+      font-size: clamp(32px, 4.6vw, 62px);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 26px;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.22);
     }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+    .hero-title strong {
+      font-weight: 800;
     }
-    .btn-light {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: #FFFFFF;
-      color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 14px 26px;
+      padding: 13px 30px;
       border-radius: 999px;
-      transition: transform 0.25s var(--ease-spring), background 0.25s ease;
+      background: #FFFFFF;
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(22, 36, 40, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .btn-light:hover {
+    .hero-pill:hover {
       transform: translateY(-2px);
-      background: #F4F1EA;
-    }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      font-size: 13.5px;
-      font-weight: 600;
+      background: var(--cyan);
       color: #FFFFFF;
-      backdrop-filter: blur(8px);
-      transition: background 0.25s ease, border-color 0.25s ease;
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: #FFFFFF;
     }
 
-    /* Minimal On-Style Progress Bar (Zero Clunky Arrows) */
-    .hero-progress-wrap {
+    /* Pure Bananain editorial poster slides (03, 04, 05, 06) — ZERO overlapping HTML text */
+    .hero-slide.poster {
+      padding: 76px 32px 58px;
+    }
+    .hero-slide.poster.bg-ice { background: #EBF3F6; }
+    .hero-slide.poster.bg-socks { background: #F5F6F7; }
+    .hero-slide.poster.bg-lab { background: #EEF1F2; }
+    .hero-slide.poster.bg-pack { background: #F2F3F4; }
+    .hero-slide.poster img {
+      width: 100%;
+      height: 100%;
+      max-width: 1440px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    /* Arrows & 7-Segment Hairline Progress Bar */
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 18px;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: center;
+      transition: all 0.2s ease;
     }
-    .hero-prog-item {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      text-align: left;
-      min-width: 112px;
-      opacity: 0.62;
-      transition: opacity 0.25s ease;
+    .hero.on-light .hero-arrow {
+      border-color: rgba(22, 36, 40, 0.18);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--dark);
     }
-    .hero-prog-item.active,
-    .hero-prog-item:hover { opacity: 1; }
-    .hero-prog-label {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .hero-prog-track {
-      width: 100%;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.28);
-      overflow: hidden;
-      position: relative;
-    }
-    .hero-prog-fill {
+    .hero-arrow:hover { background: var(--cyan); border-color: var(--cyan); color: #FFFFFF; }
+    .hero-arrow.prev { left: 26px; }
+    .hero-arrow.next { right: 26px; }
+
+    .hero-bars {
       position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 0%;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: min(88%, 560px);
+    }
+    .hero-bar {
+      flex: 1;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .hero-bar span {
+      display: block;
+      width: 100%;
+      height: 2.5px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.36);
+      transition: background 0.3s ease, height 0.2s ease;
+    }
+    .hero.on-light .hero-bar span {
+      background: rgba(22, 36, 40, 0.18);
+    }
+    .hero-bar.active span {
+      height: 3.5px;
       background: #FFFFFF;
     }
-    .hero-prog-item.active .hero-prog-fill {
-      animation: heroBar 6.5s linear forwards;
+    .hero.on-light .hero-bar.active span {
+      background: var(--cyan);
     }
-    @keyframes heroBar {
-      from { width: 0%; }
-      to { width: 100%; }
-    }
-
-    /* =========================================
-       SHARED EDITORIAL TYPOGRAPHY
-    ========================================= */
-    .kicker {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--sky);
-      margin-bottom: 14px;
-    }
-    .sec-h2 {
-      font-size: clamp(30px, 4vw, 52px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-    }
-
-    /* =========================================
-       S2: NORTH STAR MANIFESTO & 4 REAL SENSATIONS
-    ========================================= */
-    .manifesto {
-      padding: 120px 0 112px;
-      background: var(--bg);
-    }
-    .manifesto-top {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 64px;
-      align-items: start;
-      margin-bottom: 72px;
-    }
-    .manifesto-copy p {
-      font-size: 16.5px;
-      color: var(--ink-soft);
-      margin-bottom: 18px;
-      line-height: 1.72;
-    }
-    .manifesto-copy p strong { color: var(--ink); font-weight: 700; }
-
-    /* 4-Dimension Real Sensation Grid (Frameless Swiss Hairlines) */
-    .four-dims {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--ink);
-      border-bottom: 1px solid var(--line);
-    }
-    .dim-cell {
-      padding: 30px 24px 32px 0;
-      border-right: 1px solid var(--line);
-      padding-left: 24px;
-    }
-    .dim-cell:first-child { padding-left: 0; }
-    .dim-cell:last-child { border-right: none; padding-right: 0; }
-    .dim-num {
-      font-family: var(--font-mono);
+    .hero-counter {
+      position: absolute;
+      right: 44px;
+      bottom: 28px;
+      z-index: 10;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.1em;
-      margin-bottom: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.88);
     }
-    .dim-en {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      margin-bottom: 6px;
+    .hero.on-light .hero-counter {
+      color: var(--slate);
     }
-    .dim-desc {
-      font-size: 13.5px;
-      color: var(--ink-soft);
+
+    /* ===== SHARED SECTION ARCHITECTURE ===== */
+    section {
+      padding: 96px 44px;
+    }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+    }
+    .sec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--dark);
+    }
+    .sec-note {
+      font-size: 15px;
+      color: var(--slate);
+      max-width: 420px;
       line-height: 1.55;
     }
 
-    /* 3 Engineering Coordinates */
-    .coords {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 36px;
-      margin-top: 56px;
+    /* ===== NORTH STAR MANIFESTO STRIP ===== */
+    .north-star {
+      padding: 84px 44px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
     }
-    .coord-val {
-      font-family: var(--font-mono);
-      font-size: clamp(38px, 4.4vw, 60px);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
+    .ns-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .ns-statement {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .ns-statement strong {
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .ns-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .ns-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 20px;
+    }
+    .ns-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 600;
       margin-bottom: 10px;
     }
-    .coord-val span { color: var(--sky); }
-    .coord-lbl {
-      font-size: 13.5px;
-      color: var(--ink-soft);
-    }
-
-    /* =========================================
-       S3: 0° LAB OPEN THEATER (Independent Full-Width Section)
-    ========================================= */
-    .lab-sec {
-      padding: 116px 0;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .lab-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 36px;
-      margin-bottom: 52px;
-      flex-wrap: wrap;
-    }
-    .lab-head p {
-      max-width: 460px;
-      font-size: 15px;
-      color: var(--ink-soft);
-    }
-    .lab-stage {
-      display: grid;
-      grid-template-columns: 1.38fr 0.62fr;
-      gap: 36px;
-      align-items: stretch;
-    }
-    .lab-videos {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-    .lab-video-box {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .lab-frame {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      background: #E9ECEE;
-      overflow: hidden;
-    }
-    .lab-frame video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .lab-tag {
-      position: absolute;
-      left: 14px;
-      top: 14px;
-      padding: 6px 11px;
-      background: rgba(13, 36, 41, 0.72);
-      backdrop-filter: blur(8px);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-    }
-    .lab-cap h4 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .lab-cap span {
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    /* Protocol Rail (Swiss Spec Sheet) */
-    .protocols {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-top: 2px solid var(--ink);
-    }
-    .proto-item {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--line);
-      cursor: pointer;
-      transition: padding-left 0.25s var(--ease-spring);
-    }
-    .proto-item:hover,
-    .proto-item.active {
-      padding-left: 10px;
-    }
-    .proto-code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--sky);
-      margin-bottom: 8px;
-    }
-    .proto-metric {
-      font-family: var(--font-mono);
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .proto-item h4 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .proto-item p {
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      line-height: 1.6;
-    }
-
-    /* =========================================
-       S4: 0° TECH FRAMELESS HORIZONTAL GALLERY
-    ========================================= */
-    .tech-sec {
-      padding: 112px 0;
-      background: var(--bg);
-    }
-    .tech-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 44px;
-      flex-wrap: wrap;
-    }
-    .tech-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-    }
-    .tech-panel {
-      position: relative;
-      aspect-ratio: 3 / 4.2;
-      overflow: hidden;
-      background: #14262B;
-      color: #FFFFFF;
-    }
-    .tech-panel img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.65s var(--ease-spring);
-    }
-    .tech-panel:hover img {
-      transform: scale(1.06);
-    }
-    .tech-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(13, 36, 41, 0.14) 0%, rgba(13, 36, 41, 0.15) 45%, rgba(13, 36, 41, 0.84) 100%);
-    }
-    .tech-panel.soon img {
-      filter: saturate(0.75) brightness(0.92);
-    }
-    .tech-top {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      right: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-    }
-    .soon-chip {
-      padding: 3px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 999px;
-      font-size: 9.5px;
-    }
-    .tech-foot {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 20px;
-    }
-    .tech-foot h3 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-    .tech-foot p {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.84);
-      line-height: 1.5;
-    }
-
-    /* =========================================
-       S5: 0° SERIES & ROADMAP (Zero Price, Zero Cart)
-    ========================================= */
-    .series-sec {
-      padding: 116px 0;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-    }
-    .series-head {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: end;
-      margin-bottom: 52px;
-    }
-    .series-head p {
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      line-height: 1.7;
-    }
-    .core-duo {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-      margin-bottom: 44px;
-    }
-    .core-item-media {
-      aspect-ratio: 16 / 11;
-      overflow: hidden;
-      background: var(--surface-soft);
-      margin-bottom: 22px;
-    }
-    .core-item-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.65s var(--ease-spring);
-    }
-    .core-item:hover .core-item-media img {
-      transform: scale(1.03);
-    }
-    .core-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--sky);
-      margin-bottom: 8px;
-    }
-    .core-item h3 {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    .core-formula {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-    .core-item p {
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      margin-bottom: 16px;
-      max-width: 540px;
-    }
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid var(--ink);
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-    .text-link:hover {
-      color: var(--sky);
-      border-bottom-color: var(--sky);
-    }
-
-    /* Roadmap Preview Row */
-    .roadmap-duo {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-      padding-top: 36px;
-      border-top: 1px solid var(--line);
-    }
-    .roadmap-card {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 22px;
-      align-items: center;
-    }
-    .roadmap-card img {
-      width: 180px;
-      height: 126px;
-      object-fit: cover;
-    }
-    .roadmap-card h4 {
+    .ns-card h3 {
       font-size: 18px;
       font-weight: 700;
       margin-bottom: 6px;
     }
-    .roadmap-card p {
-      font-size: 13.5px;
-      color: var(--ink-soft);
+    .ns-card p {
+      font-size: 13px;
+      color: var(--muted);
     }
 
-    /* =========================================
-       S6: 35°C LIVING (Asymmetric Swiss Grid: 1 Large + 2 Stacked)
-    ========================================= */
-    .living-sec {
-      padding: 116px 0;
-      background: var(--bg);
-      border-top: 1px solid var(--line);
+    /* ===== 0° LAB SECTION ===== */
+    .lab-hero-img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-bottom: 32px;
+      background: #EEF1F2;
     }
-    .living-head {
+    .lab-videos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .video-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #EEF3F5;
+    }
+    .video-meta {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      margin-bottom: 48px;
-      flex-wrap: wrap;
+      align-items: center;
+      padding: 16px 20px;
+      font-size: 13px;
     }
-    .living-head p {
-      max-width: 440px;
-      font-size: 15px;
-      color: var(--ink-soft);
+    .video-meta strong { font-weight: 700; }
+    .video-meta span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
     }
-    .living-asym {
+    .lab-metrics {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-    .living-stack {
-      display: grid;
-      grid-template-rows: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
-    .living-tile {
-      position: relative;
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .metric-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+    .metric-box h4 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .metric-box p {
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    /* ===== 0° SERIES SHOWCASE ===== */
+    .series-bg {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .series-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .series-poster-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 16px;
       overflow: hidden;
-      background: #14262B;
-      color: #FFFFFF;
-      min-height: 310px;
     }
-    .living-tile.large {
-      min-height: 640px;
+    .series-poster-card img {
+      width: 100%;
+      height: auto;
     }
-    .living-tile img {
+    .series-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 22px 28px;
+      border-top: 1px solid var(--line);
+    }
+    .series-bar h3 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .series-specs {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    /* ===== 0° PACK MODULAR SYSTEM ===== */
+    .pack-poster {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-bottom: 28px;
+      background: #F2F3F4;
+    }
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pack-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      background: #FFFFFF;
+    }
+    .pack-dim {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .pack-item h4 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pack-item p {
+      font-size: 13.5px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    /* ===== TROPICAL SCENARIOS ===== */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .scenario-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #E9F1F4;
+    }
+    .scenario-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.7s var(--ease-spring);
     }
-    .living-tile:hover img {
-      transform: scale(1.04);
-    }
-    .living-scrim {
+    .scenario-cap {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(13, 36, 41, 0.12) 0%, rgba(13, 36, 41, 0.04) 45%, rgba(13, 36, 41, 0.78) 100%);
-    }
-    .living-pill {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(13, 36, 41, 0.48);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-    }
-    .living-pill i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #FFE270;
-      display: inline-block;
-    }
-    .living-foot {
-      position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: 24px;
-    }
-    .living-foot h3 {
-      font-size: 23px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      letter-spacing: -0.015em;
-    }
-    .living-tile.large .living-foot h3 {
-      font-size: 30px;
-    }
-    .living-foot p {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 460px;
-    }
-
-    /* =========================================
-       S7: 5-PIECE PRACTICAL ORGANIZATION KIT
-    ========================================= */
-    .kit-sec {
-      padding: 112px 0;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-    }
-    .kit-banner {
-      width: 100%;
-      aspect-ratio: 21 / 9;
-      object-fit: cover;
-      margin-bottom: 40px;
-    }
-    .kit-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 56px;
-      align-items: start;
-    }
-    .kit-grid h3 {
-      font-size: clamp(26px, 3vw, 38px);
-      font-weight: 800;
-      line-height: 1.14;
-      letter-spacing: -0.02em;
-    }
-    .kit-grid p {
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      line-height: 1.75;
-      margin-bottom: 22px;
-    }
-    .kit-points {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink);
-    }
-
-    /* =========================================
-       ARCHITECTURAL DEEP-TEAL FOOTER
-    ========================================= */
-    .footer {
-      background: var(--deep);
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 28px 22px;
+      background: linear-gradient(to top, rgba(22,36,40,0.52), transparent);
       color: #FFFFFF;
-      padding: 88px 0 48px;
     }
-    .footer-top {
+    .scenario-cap span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      opacity: 0.9;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .scenario-cap h4 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    /* ===== FOOTER & PR CONTACT ===== */
+    footer {
+      background: var(--surface-cool);
+      border-top: 1px solid var(--line);
+      padding: 72px 44px 44px;
+    }
+    .foot-top {
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 64px;
-      padding-bottom: 56px;
-      border-bottom: 1px solid var(--line-light);
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line);
     }
-    .footer h3 {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+    .foot-brand-desc {
+      font-size: 14px;
+      color: var(--slate);
+      margin-top: 14px;
+      max-width: 380px;
+      line-height: 1.6;
+    }
+    .foot-col h5 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.56);
-      margin-bottom: 18px;
-    }
-    .footer-def p {
-      font-size: 14.5px;
-      color: rgba(255, 255, 255, 0.8);
-      line-height: 1.7;
-      margin-bottom: 14px;
-      max-width: 480px;
-    }
-    .matrix-cols {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    .matrix-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #7AD7F0;
-      letter-spacing: 0.1em;
-      margin-bottom: 14px;
-    }
-    .matrix-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    .footer-channels {
-      padding: 40px 0;
-      border-bottom: 1px solid var(--line-light);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-    .channel-pills {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .channel-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 13px;
-      font-weight: 600;
-      color: #FFFFFF;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .channel-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: #FFFFFF;
-    }
-    .channel-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #7AD7F0;
-    }
-    .social-handles {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.78);
-    }
-    .social-handles span {
-      padding: 5px 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 4px;
-    }
-
-    .footer-bottom {
-      padding-top: 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.58);
-    }
-
-    /* =========================================
-       CLEAN MODALS (Store Search & Creator Lab)
-    ========================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(13, 36, 41, 0.62);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: #FFFFFF;
-      color: var(--ink);
-      padding: 32px;
-      border-radius: 8px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: var(--muted);
       margin-bottom: 16px;
     }
-    .modal-head h3 { font-size: 20px; font-weight: 800; }
-    .modal-close { font-size: 26px; line-height: 1; color: var(--ink-muted); }
-    .code-row {
+    .foot-col p, .foot-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .foot-col a:hover { color: var(--cyan); }
+    .pr-btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #FFFFFF !important;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .pr-btn:hover { background: var(--cyan); }
+    .foot-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 16px;
-      background: var(--surface-soft);
-      margin: 18px 0 14px;
-      font-size: 14px;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .btn-dark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--ink);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 11px 18px;
-      border-radius: 4px;
-      transition: background 0.2s ease;
-    }
-    .btn-dark:hover { background: var(--sky); }
 
-    /* =========================================
-       RESPONSIVE
-    ========================================= */
-    @media (max-width: 1100px) {
-      .manifesto-top, .lab-stage, .series-head, .living-asym, .kit-grid, .footer-top {
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .nav { padding: 0 20px; height: 60px; }
+      .nav-links { display: none; }
+      section { padding: 64px 20px; }
+      .north-star { padding: 56px 20px; }
+      .ns-grid { grid-template-columns: 1fr; gap: 28px; }
+      .ns-pillars { grid-template-columns: repeat(2, 1fr); }
+      .lab-videos, .lab-metrics, .pack-grid, .scenario-grid, .foot-top {
         grid-template-columns: 1fr;
       }
-      .four-dims { grid-template-columns: repeat(2, 1fr); }
-      .dim-cell { border-right: none; padding: 24px 0; border-bottom: 1px solid var(--line); }
-      .tech-strip { grid-template-columns: repeat(2, 1fr); }
-      .living-tile.large { min-height: 460px; }
-      .living-stack { grid-template-rows: auto; }
-    }
-    @media (max-width: 720px) {
-      .container { padding: 0 20px; }
-      .nav { display: none; }
-      .hero { min-height: 620px; }
-      .hero-content { padding-bottom: 44px; }
-      .manifesto, .lab-sec, .tech-sec, .series-sec, .living-sec, .kit-sec { padding: 76px 0; }
-      .four-dims, .coords, .lab-videos, .tech-strip, .core-duo, .roadmap-duo, .matrix-cols, .kit-points {
-        grid-template-columns: 1fr;
-      }
-      .roadmap-card { grid-template-columns: 1fr; }
-      .roadmap-card img { width: 100%; height: 180px; }
-      .kit-banner { aspect-ratio: 16 / 10; }
+      .hero { height: 82vh; min-height: 520px; }
+      .hero-slide.poster { padding: 66px 12px 54px; }
+      .hero-content { bottom: 68px; }
+      .hero-arrow { width: 36px; height: 36px; }
+      .hero-arrow.prev { left: 12px; }
+      .hero-arrow.next { right: 12px; }
+      .hero-counter { right: 20px; bottom: 24px; }
+      .sec-head { flex-direction: column; align-items: flex-start; }
+      footer { padding: 52px 20px 32px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Minimal Architectural Top Bar (Zero Cart, Zero Language Clutter) -->
-  <header class="header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#" class="wordmark" aria-label="LUX EACH°">LUX EACH<span class="deg"></span></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#lab">0° Lab</a>
-        <a href="#tech">0° Tech</a>
-        <a href="#series">0° Series</a>
-        <a href="#living">35°C Living</a>
-        <a href="#stores">Find LUX EACH°</a>
-      </nav>
-    </div>
+  <!-- Ultra-Thin Header -->
+  <header class="nav" id="topNav">
+    <a href="#top" class="brand">LUX EACH<span class="deg" aria-hidden="true"></span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#lab">0° LAB</a>
+      <a href="#series">0° SERIES</a>
+      <a href="#pack">0° PACK</a>
+      <a href="#scenarios">SCENARIOS</a>
+      <a href="#contact">PR &amp; CREATORS</a>
+    </nav>
+    <span class="nav-badge">SG · MY</span>
   </header>
 
-  <!-- S1: NORTH STAR PURE-SKY HERO (Scheme A + Original Dual Fade) -->
-  <section class="hero" aria-label="Brand North Star">
-    <!-- Slide 1: Scheme A Dopamine Sky -->
-    <div class="hero-slide active">
-      <img src="assets_v4/hero_scheme_a.jpg" alt="LUX EACH° 35°C Equatorial Sunlight Campaign" />
-      <div class="hero-scrim"></div>
-      <div class="container hero-content">
-        <div class="scene-pill">
-          <span class="scene-dot"></span>
-          <span>08:30 AM · 35°C SUNLIGHT · EQUATORIAL SKY</span>
+  <!-- 7-Slide Bright Young Editorial Hero (Layout 05) -->
+  <section class="hero" id="top" style="padding:0;">
+    <div class="hero-track" id="heroTrack">
+
+      <!-- Slide 01: Bright Sky North Star -->
+      <div class="hero-slide lifestyle active" data-theme="dark">
+        <img src="assets_v4/v8_s01_hero.jpg" alt="LUX EACH° — 35°C Outside. 0° Burden on Skin." />
+        <div class="hero-content">
+          <div class="hero-kicker">TROPICAL SENSORY ENGINEERING · SINGAPORE &amp; MALAYSIA</div>
+          <h1 class="hero-title">35°C Outside.<br /><strong>0° Burden on Skin.</strong></h1>
+          <a href="#lab" class="hero-pill">Explore 0° Lab</a>
         </div>
-        <h1 class="hero-h1">35°C Outside.<br>0° Burden on Skin.</h1>
-        <div class="hero-sub">THE 0° STANDARD · NO HEAT TRAP · NO CLING · NO PINCH · NO HEEL SLIP</div>
-        <div class="hero-bottom">
-          <div class="hero-actions">
-            <a href="#lab" class="btn-light">Enter 0° Lab &rarr;</a>
-            <a href="#series" class="btn-ghost">Explore 0° Series</a>
-          </div>
-          <div class="hero-progress-wrap" aria-label="Scene Switcher">
-            <button class="hero-prog-item active" onclick="goSlide(0)">
-              <span class="hero-prog-label">01 · 08:30 SUNLIGHT</span>
-              <span class="hero-prog-track"><span class="hero-prog-fill"></span></span>
-            </button>
-            <button class="hero-prog-item" onclick="goSlide(1)">
-              <span class="hero-prog-label">02 · 14:00 BREEZE</span>
-              <span class="hero-prog-track"><span class="hero-prog-fill"></span></span>
-            </button>
-          </div>
+      </div>
+
+      <!-- Slide 02: Singapore Commute -->
+      <div class="hero-slide lifestyle" data-theme="dark">
+        <img src="assets_v4/v8_s02_commute.jpg" alt="Not Stuffy. Not Sticky. No Pinch. No Slip." />
+        <div class="hero-content">
+          <div class="hero-kicker">EVERYDAY 35°C RELIEF</div>
+          <h2 class="hero-title">Not Stuffy. Not Sticky.<br /><strong>No Pinch. No Slip.</strong></h2>
+          <a href="#series" class="hero-pill">Discover 0° Series</a>
+        </div>
+      </div>
+
+      <!-- Slide 03: Confirmed 0° Boxers Vertical-Wire Poster -->
+      <div class="hero-slide poster bg-ice" data-theme="light">
+        <img src="assets_v4/v8_s03_boxers.jpg" alt="0° Boxers — Ice-Mist Blue, Space Silver, Smoked Charcoal" />
+      </div>
+
+      <!-- Slide 04: Confirmed 0° Socks 6-Color Flat-Lay Poster -->
+      <div class="hero-slide poster bg-socks" data-theme="light">
+        <img src="assets_v4/v8_s04_socks.jpg" alt="0° Socks — 200-Needle Breathable Mesh 6 Colors" />
+      </div>
+
+      <!-- Slide 05: Confirmed 0° LAB Flat-Plane Super-Symbol Poster -->
+      <div class="hero-slide poster bg-lab" data-theme="light">
+        <img src="assets_v4/v8_s05_lab.jpg" alt="LUX EACH° 0° LAB — Tropical Sensory Engineering" />
+      </div>
+
+      <!-- Slide 06: Confirmed 0° Pack Pure 3-Piece Storage Poster -->
+      <div class="hero-slide poster bg-pack" data-theme="light">
+        <img src="assets_v4/v8_s06_pack.jpg" alt="0° Pack — Modular Travel System" />
+      </div>
+
+      <!-- Slide 07: Original Confirmed Blue-Sky Hero -->
+      <div class="hero-slide lifestyle" data-theme="dark">
+        <img src="assets_v4/hero_desktop.jpg" alt="LUX EACH° — Basics Re-Built for the Tropics." />
+        <div class="hero-content">
+          <div class="hero-kicker">LUX EACH° · SINGAPORE &amp; MALAYSIA</div>
+          <h2 class="hero-title">LUX EACH°.<br /><strong>Basics Re-Built for the Tropics.</strong></h2>
+          <a href="#contact" class="hero-pill">Creator &amp; PR Desk</a>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="hero-arrow prev" id="prevBtn" aria-label="Previous slide">&#8249;</button>
+    <button class="hero-arrow next" id="nextBtn" aria-label="Next slide">&#8250;</button>
+
+    <div class="hero-bars" id="heroBars" role="tablist" aria-label="Slide selector">
+      <button class="hero-bar active" data-idx="0" aria-label="Slide 1"><span></span></button>
+      <button class="hero-bar" data-idx="1" aria-label="Slide 2"><span></span></button>
+      <button class="hero-bar" data-idx="2" aria-label="Slide 3"><span></span></button>
+      <button class="hero-bar" data-idx="3" aria-label="Slide 4"><span></span></button>
+      <button class="hero-bar" data-idx="4" aria-label="Slide 5"><span></span></button>
+      <button class="hero-bar" data-idx="5" aria-label="Slide 6"><span></span></button>
+      <button class="hero-bar" data-idx="6" aria-label="Slide 7"><span></span></button>
+    </div>
+    <div class="hero-counter" id="heroCounter">01 / 07</div>
+  </section>
+
+  <!-- North Star Manifesto -->
+  <section class="north-star">
+    <div class="wrap ns-grid">
+      <div class="ns-statement">
+        35°C Outside.<br /><strong>0° Burden on Skin.</strong>
+      </div>
+      <div class="ns-pillars">
+        <div class="ns-card">
+          <div class="ns-num">01</div>
+          <h3>Not Stuffy</h3>
+          <p>Continuous micro-ventilation built for tropical humidity.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-num">02</div>
+          <h3>Not Sticky</h3>
+          <p>80S Lenzing modal &amp; combed cotton that lift moisture fast.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-num">03</div>
+          <h3>No Pinch</h3>
+          <p>Flat seamless waistbands and tagless zero-itch interiors.</p>
+        </div>
+        <div class="ns-card">
+          <div class="ns-num">04</div>
+          <h3>No Slip</h3>
+          <p>3-Wave interior heel grip engineered to stay locked all day.</p>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Slide 2: Original Pure-Sky Breeze -->
-    <div class="hero-slide">
-      <img src="assets_v4/hero_desktop.jpg" alt="LUX EACH° Tropical Breeze Essentials" />
-      <div class="hero-scrim"></div>
-      <div class="container hero-content">
-        <div class="scene-pill">
-          <span class="scene-dot" style="background:#7AD7F0;"></span>
-          <span>14:00 PM · 85% RH BREEZE · 0° SENSORY TECH</span>
+  <!-- 0° LAB Sensory Science -->
+  <section id="lab">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">0° LAB · SENSORY ENGINEERING</div>
+          <h2 class="sec-title">Engineered to Disappear.</h2>
         </div>
-        <h2 class="hero-h1">35°C Outside.<br>0° Burden on Skin.</h2>
-        <div class="hero-sub">80S MODAL · 200-NEEDLE KNIT · BUILT FOR SINGAPORE &amp; MALAYSIA</div>
-        <div class="hero-bottom">
-          <div class="hero-actions">
-            <a href="#lab" class="btn-light">Enter 0° Lab &rarr;</a>
-            <a href="#living" class="btn-ghost">35°C Living</a>
+        <p class="sec-note">We start with everyday tropical discomfort and remove it stitch by stitch — from airflow knit density to zero-roll tension.</p>
+      </div>
+
+      <div class="lab-hero-img">
+        <img src="assets_v4/v8_s05_lab.jpg" alt="0° LAB — 35°C Outside. 0° Burden on Skin." />
+      </div>
+
+      <div class="lab-videos">
+        <div class="video-card">
+          <video autoplay loop muted playsinline preload="metadata">
+            <source src="assets_v4/lab_breath_test.mp4" type="video/mp4" />
+          </video>
+          <div class="video-meta">
+            <strong>Airflow Permeability Test</strong>
+            <span>0-HEAT · MICRO-MESH</span>
           </div>
-          <div class="hero-progress-wrap" aria-label="Scene Switcher">
-            <button class="hero-prog-item" onclick="goSlide(0)">
-              <span class="hero-prog-label">01 · 08:30 SUNLIGHT</span>
-              <span class="hero-prog-track"><span class="hero-prog-fill"></span></span>
-            </button>
-            <button class="hero-prog-item active" onclick="goSlide(1)">
-              <span class="hero-prog-label">02 · 14:00 BREEZE</span>
-              <span class="hero-prog-track"><span class="hero-prog-fill"></span></span>
-            </button>
+        </div>
+        <div class="video-card">
+          <video autoplay loop muted playsinline preload="metadata">
+            <source src="assets_v4/lab_fabric_studio.mp4" type="video/mp4" />
+          </video>
+          <div class="video-meta">
+            <strong>80S Modal Drape &amp; Recovery</strong>
+            <span>0-PRESS · ZERO ROLL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-metrics">
+        <div class="metric-box">
+          <div class="metric-code">0-HEAT</div>
+          <h4>200-Needle Micro-Mesh</h4>
+          <p>High-density combed cotton instep ventilation engineered for 35°C tropical heat.</p>
+        </div>
+        <div class="metric-box">
+          <div class="metric-code">0-PRESS</div>
+          <h4>Tagless &amp; Seamless</h4>
+          <p>Flat heat-pressed waistband with zero sewn-in cloth tags and zero waistband bite.</p>
+        </div>
+        <div class="metric-box">
+          <div class="metric-code">0-ODOR</div>
+          <h4>All-Day Freshness</h4>
+          <p>Silver-ion yarn finish designed for humid commutes, workouts, and long flights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 0° Series Flagship Essentials -->
+  <section class="series-bg" id="series">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">0° SERIES · FIRST-LINE ESSENTIALS</div>
+          <h2 class="sec-title">Two Icons. Zero Compromise.</h2>
+        </div>
+        <p class="sec-note">Focused first-line essentials built for Singapore &amp; Malaysia before expanding into full tropical home &amp; sunwear.</p>
+      </div>
+
+      <div class="series-stack">
+        <div class="series-poster-card">
+          <img src="assets_v4/v8_s03_boxers.jpg" alt="0° Boxers — 3-Pack Daily Set" />
+          <div class="series-bar">
+            <h3>0° Boxers · 3-Pack Daily Set</h3>
+            <div class="series-specs">
+              <span>ICE-MIST BLUE · SPACE SILVER · SMOKED CHARCOAL</span>
+              <span>80S LENZING MODAL</span>
+              <span>M / L / XL / 2XL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="series-poster-card">
+          <img src="assets_v4/v8_s04_socks.jpg" alt="0° Socks — 5-Pair Daily Set" />
+          <div class="series-bar">
+            <h3>0° Socks · 5-Pair Daily Set</h3>
+            <div class="series-specs">
+              <span>200-NEEDLE COMBED COTTON</span>
+              <span>3-WAVE HEEL GRIP</span>
+              <span>ONE SIZE · UK 6–10</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S2: NORTH STAR MANIFESTO & FOUR REAL SENSATIONS -->
-  <section class="manifesto" id="about">
-    <div class="container">
-      <div class="manifesto-top">
+  <!-- 0° Pack Modular Travel System -->
+  <section id="pack">
+    <div class="wrap">
+      <div class="sec-head">
         <div>
-          <div class="kicker">OUR NORTH STAR · THE 0° STANDARD</div>
-          <h2 class="sec-h2">Everyday essentials engineered specifically for 35°C heat and 85% humidity.</h2>
+          <div class="sec-tag">0° PACK · MODULAR ORDER</div>
+          <h2 class="sec-title">Desk to Gym. Pack in 10 Seconds.</h2>
         </div>
-        <div class="manifesto-copy">
-          <p>Most daily underwear and socks were patterned for four-season temperate cities, then sold unchanged into equatorial heat—where they trap warmth, cling after one walk outside, dig at the waist, and slip off the heel before noon.</p>
-          <p><strong>LUX EACH°</strong> starts from a single engineering standard: turning everyday comfort into four measurable physical outcomes—<strong>no heat trap, no cling, no pinch, and no heel slip</strong>.</p>
-        </div>
+        <p class="sec-note">Practical, reusable modular packaging scaled strictly for daily commutes, gym bags, and carry-on luggage.</p>
       </div>
 
-      <div class="four-dims">
-        <div class="dim-cell">
-          <div class="dim-num">01 · THERMAL</div>
-          <div class="dim-en">No Heat Trap</div>
-          <p class="dim-desc">Ultra-fine 80S Lenzing™ Modal and 200-needle micro-mesh release trapped warmth instead of sealing it against the skin.</p>
-        </div>
-        <div class="dim-cell">
-          <div class="dim-num">02 · MOISTURE</div>
-          <div class="dim-en">No Cling</div>
-          <p class="dim-desc">One-way honeycomb wicking pulls moisture off skin in 2.0 seconds, keeping fabric light between humid streets and cold air-con.</p>
-        </div>
-        <div class="dim-cell">
-          <div class="dim-num">03 · ERGONOMICS</div>
-          <div class="dim-en">No Pinch</div>
-          <p class="dim-desc">One-piece seamless back briefs, hand-linked flat toe seams, and zero woven tags eliminate daily pressure lines and rubbing.</p>
-        </div>
-        <div class="dim-cell">
-          <div class="dim-num">04 · MECHANICS</div>
-          <div class="dim-en">No Heel Slip</div>
-          <p class="dim-desc">Three flat liquid-silicone waves (≤0.4mm) spread heel grip evenly so no-show socks stay locked through 10,000 daily steps.</p>
-        </div>
+      <div class="pack-poster">
+        <img src="assets_v4/v8_s06_pack.jpg" alt="0° Pack — Modular Travel System" />
       </div>
 
-      <div class="coords">
-        <div>
-          <div class="coord-val">35<span>°C</span></div>
-          <div class="coord-lbl">Equatorial outdoor temperature benchmark</div>
+      <div class="pack-grid">
+        <div class="pack-item">
+          <div class="pack-dim">220 × 270 MM · MATTE SPACE SILVER</div>
+          <h4>Drawstring Carry Pouch</h4>
+          <p>Compact travel-sized matte technical fabric pouch with Glacier Cyan braided drawstrings and dual spring cord locks.</p>
         </div>
-        <div>
-          <div class="coord-val">85<span>%</span></div>
-          <div class="coord-lbl">Average tropical relative humidity reality</div>
+        <div class="pack-item">
+          <div class="pack-dim">175 × 140 MM · FROSTED DEEP TEAL</div>
+          <h4>Toothless Slide EVA Pouch</h4>
+          <p>Individual palm-sized matte EVA pouch with smooth toothless track and flat Glacier Cyan slider for clean/worn separation.</p>
         </div>
-        <div>
-          <div class="coord-val">0<span>°</span></div>
-          <div class="coord-lbl">Target sensory burden across daily wear</div>
+        <div class="pack-item">
+          <div class="pack-dim">60 × 100 MM · SOFT MOLDED PVC</div>
+          <h4>Glacier Cyan Luggage Tag</h4>
+          <p>Seamless molded matte soft PVC tag with braided nylon round cord loop and recessed writable back card.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S3: 0° LAB OPEN THEATER (Independent Full-Width Section) -->
-  <section class="lab-sec" id="lab">
-    <div class="container">
-      <div class="lab-head">
+  <!-- Tropical Everyday Scenarios -->
+  <section class="series-bg" id="scenarios">
+    <div class="wrap">
+      <div class="sec-head">
         <div>
-          <div class="kicker">0° LAB · TEXTILE TESTING &amp; VERIFICATION</div>
-          <h2 class="sec-h2">Measured in the lab.<br>Felt before noon.</h2>
+          <div class="sec-tag">35°C EVERYDAY SCENARIOS</div>
+          <h2 class="sec-title">Made for Real Tropical Movement.</h2>
         </div>
-        <p>Every fabric batch and sock knit passes physical moisture, tension, and yarn-level verification under natural light—no exaggerated claims, only repeatable textile mechanics.</p>
+        <p class="sec-note">From morning Marina Bay runs to humid midday CBD commutes.</p>
       </div>
 
-      <div class="lab-stage">
-        <div class="lab-videos">
-          <div class="lab-video-box">
-            <div class="lab-frame">
-              <video autoplay muted loop playsinline preload="metadata" poster="assets_v4/lab_breath_poster.jpg">
-                <source src="assets_v4/lab_breath_test.mp4" type="video/mp4" />
-              </video>
-              <div class="lab-tag">0° HEAT · AIRFLOW TEST</div>
-            </div>
-            <div class="lab-cap">
-              <h4>200-Needle Mesh Vapor Diffusion</h4>
-              <span>Continuous micro-pore airflow verification</span>
-            </div>
-          </div>
-
-          <div class="lab-video-box">
-            <div class="lab-frame">
-              <video autoplay muted loop playsinline preload="metadata" poster="assets_v4/lab_studio.jpg">
-                <source src="assets_v4/lab_fabric_studio.mp4" type="video/mp4" />
-              </video>
-              <div class="lab-tag">0° PRESS · R&amp;D BENCH</div>
-            </div>
-            <div class="lab-cap">
-              <h4>80S Modal Drape &amp; Recovery</h4>
-              <span>Yarn gauge, elasticity &amp; hand-feel inspection</span>
-            </div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <img src="assets_v4/v8_s01_hero.jpg" alt="Bright Tropical Sunwear & Wind Motion" />
+          <div class="scenario-cap">
+            <span>OUTDOOR · 35°C SUNLIGHT</span>
+            <h4>Light as Air in Midday Heat</h4>
           </div>
         </div>
-
-        <div class="protocols">
-          <article class="proto-item active">
-            <div class="proto-code">PROTOCOL 01 · MOISTURE</div>
-            <div class="proto-metric">2.0 sec</div>
-            <h4>One-Way Honeycomb Wicking</h4>
-            <p>Each 0° Boxers gusset batch is drop-tested without hydrophobic softeners so moisture transfers rapidly away from skin in humid weather.</p>
-          </article>
-          <article class="proto-item">
-            <div class="proto-code">PROTOCOL 02 · MECHANICS</div>
-            <div class="proto-metric">200N / 3-Wave</div>
-            <h4>High-Gauge Knit &amp; Heel Lock</h4>
-            <p>200-needle combed cotton paired with three ≤0.4mm flat silicone waves holds cleanly to the heel without thick ridges or friction blisters.</p>
-          </article>
-          <article class="proto-item">
-            <div class="proto-code">PROTOCOL 03 · HYGIENE</div>
-            <div class="proto-metric">Ag+ Yarn</div>
-            <h4>Wash-Tested Odor Defense</h4>
-            <p>Silver-ion protection is built directly into the yarn structure rather than surface-sprayed, maintaining reliable daily freshness across washes.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S4: 0° TECH FRAMELESS GALLERY -->
-  <section class="tech-sec" id="tech">
-    <div class="container">
-      <div class="tech-head">
-        <div>
-          <div class="kicker">0° TECH ARCHITECTURE</div>
-          <h2 class="sec-h2">Five sensory systems.<br>One quiet standard.</h2>
-        </div>
-      </div>
-
-      <div class="tech-strip">
-        <article class="tech-panel">
-          <img src="assets_v4/tech_heat.jpg" alt="0° HEAT" />
-          <div class="tech-scrim"></div>
-          <div class="tech-top"><span>01</span><span>THERMAL</span></div>
-          <div class="tech-foot">
-            <h3>0° HEAT</h3>
-            <p>80S Lenzing™ Modal and open micro-mesh accelerate heat release and 2-second wicking.</p>
-          </div>
-        </article>
-
-        <article class="tech-panel">
-          <img src="assets_v4/tech_waist_sheer.jpg" alt="0° PRESS" />
-          <div class="tech-scrim"></div>
-          <div class="tech-top"><span>02</span><span>MECHANICS</span></div>
-          <div class="tech-foot">
-            <h3>0° PRESS</h3>
-            <p>One-piece seamless back briefs and 3-wave thin silicone grip for zero pinch and zero slip.</p>
-          </div>
-        </article>
-
-        <article class="tech-panel">
-          <img src="assets_v4/tech_knit_macro.jpg" alt="0° ODOR" />
-          <div class="tech-scrim"></div>
-          <div class="tech-top"><span>03</span><span>HYGIENE</span></div>
-          <div class="tech-foot">
-            <h3>0° ODOR</h3>
-            <p>Yarn-integrated Ag+ silver-ion defense tested for all-day tropical commuting and workouts.</p>
-          </div>
-        </article>
-
-        <article class="tech-panel">
-          <img src="assets_v4/boxer_dry.jpg" alt="0° TAG" />
-          <div class="tech-scrim"></div>
-          <div class="tech-top"><span>04</span><span>SKIN-CONTACT</span></div>
-          <div class="tech-foot">
-            <h3>0° TAG</h3>
-            <p>Heat-transfer tagless interiors and hand-linked flat toe seams remove skin irritation.</p>
-          </div>
-        </article>
-
-        <article class="tech-panel soon">
-          <img src="assets_v4/soon_uv.jpg" alt="0° UV Upcoming" />
-          <div class="tech-scrim"></div>
-          <div class="tech-top"><span>05</span><span class="soon-chip">COMING SOON</span></div>
-          <div class="tech-foot">
-            <h3>0° UV</h3>
-            <p>Featherlight equatorial sun-shield outer layers currently in 0° Lab development.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- S5: 0° SERIES & COLLECTION ROADMAP (Zero Price, Zero Cart) -->
-  <section class="series-sec" id="series">
-    <div class="container">
-      <div class="series-head">
-        <div>
-          <div class="kicker">0° SERIES · CORE ESSENTIALS</div>
-          <h2 class="sec-h2">“30” means three zeros:<br>0° Heat · 0° Press · 0° Odor.</h2>
-        </div>
-        <p>We begin with the two garments closest to your skin every single day—0° Boxers and 0° Socks—before expanding The 0° Standard across sun-shield layers and women’s daily essentials.</p>
-      </div>
-
-      <div class="core-duo">
-        <article class="core-item">
-          <div class="core-item-media">
-            <img src="assets_v4/boxer_dry.jpg" alt="0° Boxers 3-Pack" />
-          </div>
-          <div class="core-meta">0° CORE · 3-PACK DAILY SET</div>
-          <h3>0° Boxers</h3>
-          <div class="core-formula">80S LENZING™ MODAL · ONE-PIECE SEAMLESS BACK · M–2XL</div>
-          <p>Three light-cool daily tones—Glacier White, Ice Mist, and Space Silver. Engineered with a 2-second one-way wicking gusset and tagless waist for effortless equatorial wear.</p>
-          <button class="text-link" onclick="openStoreModal('0° Boxers')">Available at Official Stores &rarr;</button>
-        </article>
-
-        <article class="core-item">
-          <div class="core-item-media">
-            <img src="assets_v4/tech_knit_macro.jpg" alt="0° Socks No-Show 5-Pack" />
-          </div>
-          <div class="core-meta">0° CORE · 5-PACK DAILY SET</div>
-          <h3>0° Socks No-Show</h3>
-          <div class="core-formula">200-NEEDLE COMBED COTTON · 3-WAVE HEEL GRIP · EU 40–45</div>
-          <p>Offered in Classic Black/White/Grey and Glacier Light-Cool 5-pair sets. Breathable instep mesh, hand-linked flat toe seam, and ≤0.4mm thin heel silicone that stays put all day.</p>
-          <button class="text-link" onclick="openStoreModal('0° Socks')">Available at Official Stores &rarr;</button>
-        </article>
-      </div>
-
-      <div class="roadmap-duo">
-        <article class="roadmap-card">
-          <img src="assets_v4/soon_uv.jpg" alt="Phase 2 0° UV Layers" />
-          <div>
-            <div class="core-meta">PHASE 2 · IN DEVELOPMENT</div>
-            <h4>0° UV Featherlight Layers</h4>
-            <p>Airy, high-breathability equatorial sun-shield outerwear engineered for bright tropical commutes and weekend movement.</p>
-          </div>
-        </article>
-        <article class="roadmap-card">
-          <img src="assets_v4/soon_women.jpg" alt="Phase 2 Women's 0° Line" />
-          <div>
-            <div class="core-meta">PHASE 2 · IN DEVELOPMENT</div>
-            <h4>Women’s 0° Essentials</h4>
-            <p>Extending the same 80S Modal cooling drape, zero-pinch edges, and 200N knit precision to women’s everyday basics.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- S6: 35°C LIVING (Asymmetric Swiss Grid: 1 Large + 2 Stacked) -->
-  <section class="living-sec" id="living">
-    <div class="container">
-      <div class="living-head">
-        <div>
-          <div class="kicker">35°C LIVING · DAILY MOTION</div>
-          <h2 class="sec-h2">From 08:30 sunlight<br>to 19:00 recovery.</h2>
-        </div>
-        <p>Built around how people actually commute, work, walk, and train across Singapore and Malaysia—bright, breathable, and unhurried.</p>
-      </div>
-
-      <div class="living-asym">
-        <article class="living-tile large">
-          <img src="assets_v4/life_puresky_coral.jpg" alt="08:30 Morning Sunlight Commute" />
-          <div class="living-scrim"></div>
-          <div class="living-pill"><i></i><span>08:30 AM · 35°C SUNLIGHT</span></div>
-          <div class="living-foot">
-            <h3>Fresh Start Under Bright Skies</h3>
-            <p>Moving cleanly from morning tropical sunlight into cold MRT cabins and office air-con without clammy fabric buildup.</p>
-          </div>
-        </article>
-
-        <div class="living-stack">
-          <article class="living-tile">
-            <img src="assets_v4/life_puresky_yellow.jpg" alt="14:00 Peak Tropical Breeze" />
-            <div class="living-scrim"></div>
-            <div class="living-pill"><i style="background:#7AD7F0;"></i><span>14:00 PM · 85% RH BREEZE</span></div>
-            <div class="living-foot">
-              <h3>Steady Comfort at Peak Heat</h3>
-              <p>Continuous airflow from 80S Modal briefs to 200N no-show socks through 10,000 daily steps.</p>
-            </div>
-          </article>
-
-          <article class="living-tile">
-            <img src="assets_v4/hero_desktop.jpg" alt="19:00 Gym Recovery Organization" />
-            <div class="living-scrim"></div>
-            <div class="living-pill"><i style="background:#5CE1B8;"></i><span>19:00 PM · GYM RECOVERY</span></div>
-            <div class="living-foot">
-              <h3>Clean Separation After Training</h3>
-              <p>Grab a fresh pair and zip worn gear into frosted pouches—neat, dry, and ready for the trip home.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S7: 5-PIECE PRACTICAL ORGANIZATION SYSTEM (Grounded, Practical Value) -->
-  <section class="kit-sec">
-    <div class="container">
-      <img class="kit-banner" src="assets_v4/pkg_45deg.jpg" alt="LUX EACH° 5-Piece Practical Organization System" />
-      <div class="kit-grid">
-        <div>
-          <div class="kicker">5-PIECE PRACTICAL ORGANIZATION KIT</div>
-          <h3>Thoughtful packaging you actually keep using.</h3>
-        </div>
-        <div>
-          <p>Every LUX EACH° set arrives in a practical 5-piece organization kit designed for real daily convenience—helping you separate clean and worn items cleanly in your gym bag, suitcase, or wardrobe drawer.</p>
-          <div class="kit-points">
-            <span>01 · Glacier Cyan Weatherproof Mailer</span>
-            <span>02 · Space Silver Water-Repellent Gym Pouch</span>
-            <span>03 · Frosted Deep Teal EVA Zip Bags</span>
-            <span>04 · Matte ID Tag &amp; CLEAN / DIRTY Labels</span>
+        <div class="scenario-card">
+          <img src="assets_v4/v8_s02_commute.jpg" alt="Singapore Glass Walkway Commute" />
+          <div class="scenario-cap">
+            <span>SINGAPORE CBD · DAILY COMMUTE</span>
+            <h4>Dry, Unnoticed, All Day</h4>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ARCHITECTURAL DEEP-TEAL FOOTER -->
-  <footer class="footer" id="stores">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-def">
-          <h3>THE 0° STANDARD · DEFINITION</h3>
-          <p>0° Sensory Engineering is our applied textile discipline for 35°C living—combining fine natural fibers, precision high-needle knitting, and ergonomic mechanics to remove heat trap, cling, pinch, and heel slip.</p>
-          <p>Built from Singapore &amp; Malaysia outward for everyday tropical movement.</p>
-        </div>
-
+  <!-- Minimal Brand Footer & PR Contact -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-top">
         <div>
-          <h3>0° SENSORY ARCHITECTURE</h3>
-          <div class="matrix-cols">
-            <div>
-              <div class="matrix-title">0° TECH</div>
-              <ul class="matrix-list">
-                <li>0° HEAT · Thermal Release</li>
-                <li>0° PRESS · Zero-Pinch &amp; Grip</li>
-                <li>0° ODOR · Ag+ Yarn Defense</li>
-                <li>0° TAG · Seamless Interior</li>
-                <li>0° UV · Coming Soon</li>
-              </ul>
-            </div>
-            <div>
-              <div class="matrix-title">0° LAB</div>
-              <ul class="matrix-list">
-                <li>2.0s Wicking Protocol</li>
-                <li>80S Lenzing™ Modal</li>
-                <li>200N Precision Knit</li>
-                <li>3-Wave Heel Mechanics</li>
-              </ul>
-            </div>
-            <div>
-              <div class="matrix-title">COLLECTIONS</div>
-              <ul class="matrix-list">
-                <li>0° Boxers (3-Pack)</li>
-                <li>0° Socks (5-Pack)</li>
-                <li>5-Piece Practical Kit</li>
-                <li>Phase 2 · 0° UV &amp; Women’s 0°</li>
-              </ul>
-            </div>
-          </div>
+          <div class="brand">LUX EACH<span class="deg" aria-hidden="true"></span></div>
+          <p class="foot-brand-desc">Tropical sensory-tech everyday basics engineered for Singapore &amp; Malaysia. 35°C Outside. 0° Burden on Skin.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Official Channels</h5>
+          <p>TikTok Shop — Singapore &amp; Malaysia (Launching Soon)</p>
+          <p>Lazada Official Flagship — SG &amp; MY (Launching Soon)</p>
+          <p>Instagram &amp; TikTok — @luxeach.official</p>
+        </div>
+        <div class="foot-col">
+          <h5>PR &amp; Creator Collaborations</h5>
+          <a href="mailto:pr@luxeach.com">pr@luxeach.com</a>
+          <a href="mailto:pr@luxeach.com" class="pr-btn">Request Press &amp; Sample Kit</a>
         </div>
       </div>
-
-      <div class="footer-channels">
-        <div class="channel-pills">
-          <button class="channel-btn" onclick="openStoreModal('TikTok Shop Official')"><span class="channel-dot"></span>TikTok Shop Official (SG &amp; MY)</button>
-          <button class="channel-btn" onclick="openStoreModal('Lazada Official')"><span class="channel-dot"></span>Lazada Official (SG &amp; MY)</button>
-          <button class="channel-btn" onclick="openCreatorModal()"><span class="channel-dot" style="background:#FFE270;"></span>SG &amp; MY Creator Lab</button>
-        </div>
-        <div class="social-handles" aria-label="Official Social Channels">
-          <span>@luxeach.official</span>
-          <span>@luxeach.sg</span>
-          <span>@luxeach.my</span>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div class="wordmark">LUX EACH<span class="deg"></span></div>
-        <span>© 2026 LUX EACH°. All rights reserved. Registered Trademark LUXEACH · <span id="regionText">Singapore · English</span></span>
+      <div class="foot-bottom">
+        <span>© 2026 LUX EACH°. All rights reserved.</span>
+        <span>0-HEAT · 0-PRESS · 0-ODOR</span>
       </div>
     </div>
   </footer>
 
-  <!-- Official Store Modal (Zero Pricing) -->
-  <div class="modal-backdrop" id="storeModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="storeModalTitle">Official Flagship Store</h3>
-        <button class="modal-close" onclick="document.getElementById('storeModal').classList.remove('open')" aria-label="Close">&times;</button>
-      </div>
-      <p style="font-size:14px;color:var(--ink-soft);">LUX EACH° 0° Boxers and 0° Socks are available through our official Singapore &amp; Malaysia flagship stores:</p>
-      <div class="code-row">
-        <span>In-App Search: <strong>LUXEACH</strong></span>
-        <button class="btn-dark" onclick="copyName(this)">Copy</button>
-      </div>
-      <p style="font-size:12.5px;color:var(--ink-muted);">Official Socials: @luxeach.official · @luxeach.sg · @luxeach.my</p>
-    </div>
-  </div>
-
-  <!-- Creator Lab Modal (Zero Commission Figures Exposed) -->
-  <div class="modal-backdrop" id="creatorModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>LUX EACH° Creator Lab</h3>
-        <button class="modal-close" onclick="document.getElementById('creatorModal').classList.remove('open')" aria-label="Close">&times;</button>
-      </div>
-      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:14px;">We collaborate with fitness, daily-style, and movement creators across Singapore and Malaysia to wear-test our 35°C essentials in real life.</p>
-      <p style="font-size:13.5px;color:var(--ink);margin-bottom:20px;">Complimentary 5-Piece PR Kit · Official Brand Partnership · Content Amplification Support.</p>
-      <a href="mailto:pr@luxeach.com?subject=LUX%20EACH%20Creator%20Lab%20Collaboration" class="btn-dark" style="width:100%;">Connect with Creator Team (pr@luxeach.com)</a>
-    </div>
-  </div>
-
   <script>
-    // Header scroll state
-    const header = document.getElementById("siteHeader");
-    window.addEventListener("scroll", () => {
-      header.classList.toggle("scrolled", window.scrollY > 48);
-    }, { passive: true });
+    (function () {
+      const hero = document.getElementById('top');
+      const nav = document.getElementById('topNav');
+      const slides = Array.from(document.querySelectorAll('.hero-slide'));
+      const bars = Array.from(document.querySelectorAll('.hero-bar'));
+      const counter = document.getElementById('heroCounter');
+      let current = 0;
+      let timer = null;
 
-    // Dual-scene North Star Hero fade
-    let slideIdx = 0;
-    const slides = document.querySelectorAll(".hero-slide");
-    let heroTimer = null;
-
-    function goSlide(n) {
-      slideIdx = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => {
-        s.classList.toggle("active", i === slideIdx);
-      });
-      // Restart progress bar animation cleanly
-      document.querySelectorAll(".hero-prog-item").forEach(btn => {
-        const fill = btn.querySelector(".hero-prog-fill");
-        if (fill) {
-          fill.style.animation = "none";
-          void fill.offsetWidth;
-          fill.style.animation = "";
-        }
-      });
-      clearInterval(heroTimer);
-      heroTimer = setInterval(() => goSlide(slideIdx + 1), 6500);
-    }
-    heroTimer = setInterval(() => goSlide(slideIdx + 1), 6500);
-
-    // Lab protocol subtle highlight
-    document.querySelectorAll(".proto-item").forEach(item => {
-      item.addEventListener("click", () => {
-        document.querySelectorAll(".proto-item").forEach(i => i.classList.remove("active"));
-        item.classList.add("active");
-      });
-    });
-
-    // Modals
-    function openStoreModal(label) {
-      document.getElementById("storeModalTitle").textContent = "LUX EACH° · " + label;
-      document.getElementById("storeModal").classList.add("open");
-    }
-    function openCreatorModal() {
-      document.getElementById("creatorModal").classList.add("open");
-    }
-    function copyName(btn) {
-      if (navigator.clipboard) navigator.clipboard.writeText("LUXEACH");
-      btn.textContent = "Copied";
-      setTimeout(() => { btn.textContent = "Copy"; }, 1400);
-    }
-
-    // Silent Automatic Region Detection (Zero Top-Bar Clutter)
-    (function detectRegion() {
-      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
-      const urlStr = (location.pathname + location.search + location.hash).toLowerCase();
-      const el = document.getElementById("regionText");
-      if (!el) return;
-      if (urlStr.includes("/my") || urlStr.includes("region=my") || tz.includes("kuala_lumpur")) {
-        el.textContent = "Malaysia · English / BM";
-      } else {
-        el.textContent = "Singapore · English";
+      function go(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        bars.forEach((b, i) => b.classList.toggle('active', i === current));
+        const isLight = slides[current].dataset.theme === 'light';
+        hero.classList.toggle('on-light', isLight);
+        nav.classList.toggle('light-mode', isLight);
+        counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
       }
+
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(() => go(current + 1), 5500);
+      }
+      function stopAuto() {
+        if (timer) clearInterval(timer);
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => { go(current - 1); startAuto(); });
+      document.getElementById('nextBtn').addEventListener('click', () => { go(current + 1); startAuto(); });
+      bars.forEach(b => b.addEventListener('click', () => { go(Number(b.dataset.idx)); startAuto(); }));
+
+      hero.addEventListener('mouseenter', stopAuto);
+      hero.addEventListener('mouseleave', startAuto);
+
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+
+      go(0);
+      startAuto();
     })();
   </script>
 </body>
