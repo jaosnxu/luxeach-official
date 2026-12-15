@@ -1262,150 +1262,173 @@
       .ed-spec { text-align: left; }
       .swatches { gap: 8px 12px; }
       .slide-tab span { display: none; }
-      .ns-pillars {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+      /* ===== V15.0 INDEPENDENT MOBILE FULL-BLEED LOOKBOOK (<=820px) ===== */
+      .north-star, #lab, #series, #pack, #scenarios { display: none !important; }
+      .mob-flagship { display: block; background: #FFFFFF; }
+      .mob-sec {
+        padding: 0;
+        border-bottom: 1px solid rgba(22, 36, 40, 0.08);
       }
-      .ns-pillar {
-        padding-top: 12px;
-      }
-      .ns-pillar h3 { font-size: 16px; margin-bottom: 0; }
-      .ns-pillar p { display: none; }
-      .ns-statement { font-size: 28px; line-height: 1.12; }
-      .band { padding: 56px 0; }
-      .sec-head { margin-bottom: 24px; padding-bottom: 16px; }
-      .sec-note, .eco-head p, .split-sub { display: none; }
-      /* Mobile Bananain-Style Accordion for 0° TECH (Replaces cramped cards on mobile) */
-      .tech-showcase, .mob-dots[data-track=".tech-showcase"] { display: none; }
-      .mob-tech-acc {
-        display: flex;
-        flex-direction: column;
-        border-top: 1px solid var(--hairline);
-      }
-      .mob-acc-item {
-        border-bottom: 1px solid var(--hairline);
-      }
-      .mob-acc-trigger {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 18px 2px;
-        text-align: left;
-        color: var(--ink);
-        cursor: pointer;
-      }
-      .mob-acc-left {
+      .mob-sec-bar {
         display: flex;
         align-items: baseline;
-        gap: 10px;
+        justify-content: space-between;
+        padding: 28px 20px 14px;
       }
-      .mob-acc-tag {
+      .mob-sec-kicker {
         font-family: 'DM Mono', monospace;
         font-size: 11px;
         font-weight: 600;
+        letter-spacing: 0.16em;
         color: var(--cyan);
-        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
-      .mob-acc-title {
-        font-size: 20px;
-        font-weight: 500;
-        letter-spacing: -0.02em;
-      }
-      .mob-acc-plus {
+      .mob-sec-hint {
         font-family: 'DM Mono', monospace;
-        font-size: 18px;
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
         color: var(--ink-muted);
-        transition: transform 0.25s ease, color 0.25s ease;
       }
-      .mob-acc-item.open .mob-acc-plus {
-        transform: rotate(45deg);
-        color: var(--cyan);
+      /* Full-Bleed 100vw Swipe Track (1 Full Poster Per Swipe) */
+      .mob-swipe-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
       }
-      .mob-acc-panel {
-        display: none;
-        padding-bottom: 20px;
-      }
-      .mob-acc-item.open .mob-acc-panel {
-        display: block;
-      }
-      .mob-acc-card {
+      .mob-swipe-track::-webkit-scrollbar { display: none; }
+      .mob-poster {
         position: relative;
+        flex: 0 0 100%;
+        width: 100%;
+        height: 76svh;
+        min-height: 500px;
+        max-height: 680px;
         overflow: hidden;
-        height: 360px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 24px 22px;
+        padding: 26px 22px 30px;
         color: #FFFFFF;
         background: #5C7B8E;
       }
-      .mob-acc-card img {
+      .mob-poster img {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
-      .mob-acc-card::before {
+      .mob-poster::before {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(20, 38, 48, 0.36) 0%, rgba(20, 38, 48, 0.0) 42%, rgba(16, 30, 40, 0.78) 100%);
+        background: linear-gradient(180deg, rgba(16, 32, 42, 0.36) 0%, rgba(16, 32, 42, 0.0) 36%, rgba(16, 32, 42, 0.0) 64%, rgba(14, 28, 36, 0.78) 100%);
         z-index: 1;
+        pointer-events: none;
       }
-      .mob-acc-card > * { position: relative; z-index: 2; }
-      .mob-acc-card .deg-mark { margin-bottom: 0; }
-      .mob-acc-card h4 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
-      .mob-acc-card p { font-size: 13px; opacity: 0.9; line-height: 1.45; }
-
-      /* Mobile Product Cards: Replace cramped 3-row tables with clean Bananain spec chips */
-      .spec-rows { display: none; }
-      .pack-row p { display: none; }
-      .pack-row { padding: 12px 0; }
-      .split-stack { gap: 44px; }
-      .split-copy h3 { font-size: 28px; margin-bottom: 8px; }
-      .mob-spec-chips {
+      .mob-poster > * { position: relative; z-index: 2; }
+      .mob-poster-top {
         display: flex;
-        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .mob-poster-bot h2 {
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        margin-bottom: 8px;
+      }
+      .mob-poster-bot p {
+        font-size: 14px;
+        opacity: 0.9;
+        letter-spacing: 0.01em;
+      }
+      .mob-pill-soon {
+        font-family: 'DM Mono', monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink);
+      }
+      /* Full-Bleed Studio Product Showcase (Boxers / Socks / Pack) */
+      .mob-prod-card {
+        width: 100%;
+        background: #F4F6F8;
+      }
+      .mob-prod-card.socks-bg { background: #F5F5F6; }
+      .mob-prod-card.pack-bg { background: #F1F2F3; }
+      .mob-prod-stage {
+        width: 100%;
+        height: 54svh;
+        min-height: 360px;
+        max-height: 480px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .mob-prod-stage img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .mob-prod-foot {
+        padding: 20px 22px 30px;
+        background: #FFFFFF;
+      }
+      .mob-prod-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .mob-prod-head h2 {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      .mob-prod-spec {
+        font-family: 'DM Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: var(--cyan);
+      }
+      .mob-prod-line {
+        margin-top: 6px;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .mob-prod-dots {
+        display: flex;
+        align-items: center;
         gap: 8px;
         margin-top: 14px;
       }
-      .mob-spec-chips span {
-        font-family: 'DM Mono', monospace;
-        font-size: 11px;
-        letter-spacing: 0.04em;
-        color: var(--ink-soft);
-        background: #FFFFFF;
-        border: 1px solid var(--hairline);
-        padding: 6px 11px;
-        border-radius: 999px;
-      }
-
-      /* Mobile 1-Card-at-a-Time Full-Width Snap Carousel for 0° Ecosystem */
-      .eco-grid {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 0;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-      }
-      .eco-grid::-webkit-scrollbar { display: none; }
-      .eco-grid .eco-card {
-        flex: 0 0 100%;
-        width: 100%;
-        max-width: 100%;
-        scroll-snap-align: center;
-        scroll-snap-stop: always;
+      .mob-prod-dots i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid rgba(22, 36, 40, 0.16);
+        display: inline-block;
       }
       .mob-dots {
         display: flex;
         justify-content: center;
         align-items: center;
         gap: 8px;
-        margin-top: 16px;
+        padding: 16px 0 22px;
+        background: #FFFFFF;
       }
       .mob-dots button {
         width: 18px;
@@ -1416,12 +1439,12 @@
         padding: 0;
       }
       .mob-dots button.active {
-        width: 34px;
+        width: 36px;
         background: var(--cyan);
       }
     }
     @media (min-width: 821px) {
-      .mob-dots, .mob-tech-acc, .mob-spec-chips { display: none; }
+      .mob-flagship, .mob-dots, .mob-tech-acc, .mob-spec-chips { display: none !important; }
     }
   </style>
 </head>
@@ -1447,10 +1470,9 @@
       <button type="button" class="mob-close-btn" id="mobCloseBtn" aria-label="Close menu">CLOSE ✕</button>
     </div>
     <nav class="mob-drawer-nav" aria-label="Mobile Navigation">
-      <a href="#lab">0° TECH</a>
-      <a href="#series">0° SERIES</a>
-      <a href="#pack">0° PACK</a>
-      <a href="#scenarios">SCENARIOS</a>
+      <a href="#mob-tech">0° TECH</a>
+      <a href="#mob-series">0° SERIES</a>
+      <a href="#mob-pack">0° PACK</a>
       <a href="#contact">PR &amp; CREATORS</a>
     </nav>
     <div class="mob-drawer-foot">
@@ -1984,6 +2006,148 @@
     </div>
   </section>
 
+  <!-- ===== V15.0 INDEPENDENT MOBILE FULL-BLEED LOOKBOOK (<=820px ONLY) ===== -->
+  <main class="mob-flagship" aria-label="Mobile Visual Showcase">
+    <!-- 1. 0° TECH — 3 Full-Bleed Swipe Posters (No Accordion, Direct Swipe) -->
+    <section class="mob-sec" id="mob-tech">
+      <div class="mob-sec-bar">
+        <span class="mob-sec-kicker">0° TECH</span>
+        <span class="mob-sec-hint">SWIPE →</span>
+      </div>
+      <div class="mob-swipe-track" id="mobTechTrack">
+        <article class="mob-poster">
+          <img loading="lazy" decoding="async" src="assets_v4/v12_lab_01_bare.webp" alt="0° Bare No.80 — 80S Lenzing™ Modal" />
+          <div class="mob-poster-top"><span class="deg-mark">0°</span></div>
+          <div class="mob-poster-bot">
+            <h2>0° Bare<br />No.80</h2>
+            <p>80S Lenzing™ Modal · Silky Cool Touch</p>
+          </div>
+        </article>
+        <article class="mob-poster">
+          <img loading="lazy" decoding="async" src="assets_v4/v127_tech_ag_silver.webp" alt="0° Pure Ag+ — Silver-Ion Freshness" style="object-position: center 44%;" />
+          <div class="mob-poster-top"><span class="deg-mark notranslate" translate="no">0°</span></div>
+          <div class="mob-poster-bot">
+            <h2>0° Pure<br /><span class="notranslate" translate="no">Ag+</span></h2>
+            <p>Silver-Ion Yarn · Fresh All Day</p>
+          </div>
+        </article>
+        <article class="mob-poster">
+          <img loading="lazy" decoding="async" src="assets_v4/life_puresky_yellow.webp" alt="0° Shade UPF 50+ — Cooling Sunwear" style="object-position: center 22%;" />
+          <div class="mob-poster-top"><span class="deg-mark">0°</span></div>
+          <div class="mob-poster-bot">
+            <h2>0° Shade<br />UPF 50+</h2>
+            <p>Cooling UV Fiber · Weightless Airflow</p>
+          </div>
+        </article>
+      </div>
+      <div class="mob-dots" data-track="#mobTechTrack" aria-label="0° TECH slides">
+        <button type="button" class="active" aria-label="No.80"></button>
+        <button type="button" aria-label="Ag+"></button>
+        <button type="button" aria-label="UPF 50+"></button>
+      </div>
+    </section>
+
+    <!-- 2. 0° Boxers — Full-Bleed Studio Showcase -->
+    <section class="mob-sec" id="mob-series">
+      <div class="mob-prod-card">
+        <div class="mob-prod-stage">
+          <img loading="lazy" decoding="async" src="assets_v4/v8_raw_03_boxers.webp" alt="0° Boxers — 3-Pack Daily Set" />
+        </div>
+        <div class="mob-prod-foot">
+          <div class="mob-prod-head">
+            <h2>0° Boxers</h2>
+            <span class="mob-prod-spec">80S MODAL · <span class="notranslate" translate="no">Ag+</span></span>
+          </div>
+          <p class="mob-prod-line">3-Pack · Flat Seamless · M–2XL</p>
+          <div class="mob-prod-dots" aria-label="3 colors">
+            <i style="background:#CBE0E6;"></i>
+            <i style="background:#9BA3A8;"></i>
+            <i style="background:#1E2A2E;"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 0° Socks — Full-Bleed Studio Showcase -->
+    <section class="mob-sec">
+      <div class="mob-prod-card socks-bg">
+        <div class="mob-prod-stage">
+          <img loading="lazy" decoding="async" src="assets_v4/v8_raw_04_socks.webp" alt="0° Socks — 5-Pair 6 Colorways" />
+        </div>
+        <div class="mob-prod-foot">
+          <div class="mob-prod-head">
+            <h2>0° Socks</h2>
+            <span class="mob-prod-spec">200N MESH · <span class="notranslate" translate="no">Ag+</span></span>
+          </div>
+          <p class="mob-prod-line">5-Pair · Zero-Slip Heel · UK 6–10</p>
+          <div class="mob-prod-dots" aria-label="6 colors">
+            <i style="background:#F7F8F9;"></i>
+            <i style="background:#E6DEC8;"></i>
+            <i style="background:#C8DCE3;"></i>
+            <i style="background:#B5BCC2;"></i>
+            <i style="background:#575E65;"></i>
+            <i style="background:#26292D;"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Next in 0° Ecosystem — 3 Full-Bleed Swipe Posters -->
+    <section class="mob-sec">
+      <div class="mob-sec-bar">
+        <span class="mob-sec-kicker">0° ECOSYSTEM</span>
+        <span class="mob-sec-hint">SWIPE →</span>
+      </div>
+      <div class="mob-swipe-track" id="mobEcoTrack">
+        <article class="mob-poster">
+          <img loading="lazy" decoding="async" src="assets_v4/v11_eco_sunwear.webp" alt="0° UV Sunwear" />
+          <div class="mob-poster-top"><span class="deg-mark">0°</span><span class="mob-pill-soon">Coming Soon</span></div>
+          <div class="mob-poster-bot">
+            <h2>0° UV Sunwear</h2>
+            <p>UPF 50+ Weightless Sun Jackets</p>
+          </div>
+        </article>
+        <article class="mob-poster">
+          <img loading="lazy" decoding="async" src="assets_v4/v11_eco_active.webp" alt="0° Active" />
+          <div class="mob-poster-top"><span class="deg-mark">0°</span><span class="mob-pill-soon">Coming Soon</span></div>
+          <div class="mob-poster-bot">
+            <h2>0° Active</h2>
+            <p>Quick-Dry Micro-Ventilated Tees</p>
+          </div>
+        </article>
+        <article class="mob-poster">
+          <img loading="lazy" decoding="async" src="assets_v4/v11_eco_home.webp" alt="0° Home" />
+          <div class="mob-poster-top"><span class="deg-mark">0°</span><span class="mob-pill-soon">Coming Soon</span></div>
+          <div class="mob-poster-bot">
+            <h2>0° Home</h2>
+            <p>80S Plant-Modal Tropical Loungewear</p>
+          </div>
+        </article>
+      </div>
+      <div class="mob-dots" data-track="#mobEcoTrack" aria-label="0° Ecosystem slides">
+        <button type="button" class="active" aria-label="UV Sunwear"></button>
+        <button type="button" aria-label="Active"></button>
+        <button type="button" aria-label="Home"></button>
+      </div>
+    </section>
+
+    <!-- 5. 0° Pack — Full-Bleed Modular System -->
+    <section class="mob-sec" id="mob-pack">
+      <div class="mob-prod-card pack-bg">
+        <div class="mob-prod-stage">
+          <img loading="lazy" decoding="async" src="assets_v4/v8_raw_06_pack.webp" alt="0° Pack — 3-Piece Reusable System" />
+        </div>
+        <div class="mob-prod-foot">
+          <div class="mob-prod-head">
+            <h2>0° Pack</h2>
+            <span class="mob-prod-spec">3-PIECE SYSTEM</span>
+          </div>
+          <p class="mob-prod-line">Desk to Gym · Pack in 10 Seconds</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <!-- Architectural Footer & PR Desk -->
   <footer id="contact">
     <div class="wrap">
@@ -2055,6 +2219,17 @@
       document.getElementById('nextBtn').addEventListener('click', () => { go(current + 1); startAuto(); });
       tabs.forEach((t) => t.addEventListener('click', () => { go(Number(t.dataset.idx)); startAuto(); }));
 
+      // Native touch swipe on mobile Hero stage
+      let touchStartX = 0;
+      hero.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      hero.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 42) {
+          go(dx < 0 ? current + 1 : current - 1);
+          startAuto();
+        }
+      }, { passive: true });
+
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stopAuto();
         else startAuto();
@@ -2074,6 +2249,20 @@
       }
       go(0);
       startAuto();
+
+      // Redirect hero CTA anchors to independent mobile lookbook sections on mobile
+      document.querySelectorAll('.hero-cta').forEach((cta) => {
+        cta.addEventListener('click', (e) => {
+          if (window.innerWidth <= 820) {
+            const map = { '#lab': '#mob-tech', '#series': '#mob-series' };
+            const target = map[cta.getAttribute('href')];
+            if (target && document.querySelector(target)) {
+              e.preventDefault();
+              document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      });
 
       // Mobile Navigation Drawer
       const mobBtn = document.getElementById('mobMenuBtn');
