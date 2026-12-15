@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUX EACH° — 35°C Outside. 0° Burden on Skin.</title>
   <meta name="description" content="LUX EACH° — Tropical Sensory Engineering for Singapore & Malaysia. 35°C Outside. 0° Burden on Skin. Not Stuffy. Not Sticky. No Pinch. No Slip." />
+  <meta name="theme-color" content="#26B0B5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23162428'/%3E%3Ctext x='27' y='44' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='32' fill='%23FFFFFF'%3E0%3C/text%3E%3Ccircle cx='46' cy='22' r='5.5' fill='none' stroke='%2326B0B5' stroke-width='3.6'/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://luxeach.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LUX EACH°" />
+  <meta property="og:url" content="https://luxeach.com/" />
+  <meta property="og:title" content="LUX EACH° — 35°C Outside. 0° Burden on Skin." />
+  <meta property="og:description" content="Tropical sensory-tech everyday basics engineered for 35°C equatorial living. 80S Lenzing™ Modal · Ag+ · UPF 50+." />
+  <meta property="og:image" content="https://luxeach.com/assets_v4/v8_s01_hero.jpg" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1080" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LUX EACH° — 35°C Outside. 0° Burden on Skin." />
+  <meta name="twitter:description" content="Tropical sensory-tech everyday basics engineered for 35°C equatorial living." />
+  <meta name="twitter:image" content="https://luxeach.com/assets_v4/v8_s01_hero.jpg" />
   <link rel="preload" as="image" href="assets_v4/v8_s01_hero.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -982,6 +997,75 @@
       border-color: var(--cyan);
       color: #FFFFFF !important;
     }
+    .pr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .pr-actions .pr-btn {
+      margin-top: 0;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--cyan);
+      color: #FFFFFF;
+    }
+    .copy-btn.copied {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #FFFFFF;
+    }
+    .foot-social-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .foot-social-links a {
+      color: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .foot-social-links a:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    /* ===== RESTRAINED APPLE / ON RUNNING SCROLL REVEAL ===== */
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-ready.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-ready {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
     .foot-bottom {
       padding-top: 28px;
       display: flex;
@@ -1061,6 +1145,30 @@
       .slide-tabs { gap: 14px; }
       .slide-tab span { display: none; }
       .ns-pillars { grid-template-columns: 1fr; }
+      /* Mobile Apple/Bananain Horizontal Snap Carousels for 0° TECH & 0° Ecosystem */
+      .tech-showcase, .eco-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 16px;
+        margin-left: calc(var(--margin-x) * -1);
+        margin-right: calc(var(--margin-x) * -1);
+        padding: 0 var(--margin-x) 8px;
+        scrollbar-width: none;
+      }
+      .tech-showcase::-webkit-scrollbar, .eco-grid::-webkit-scrollbar { display: none; }
+      .tech-showcase .tech-poster {
+        flex: 0 0 82vw;
+        max-width: 340px;
+        min-height: 430px;
+        scroll-snap-align: start;
+      }
+      .eco-grid .eco-card {
+        flex: 0 0 78vw;
+        max-width: 310px;
+        scroll-snap-align: start;
+      }
     }
   </style>
 </head>
@@ -1538,12 +1646,15 @@
           <h5>Official Channels</h5>
           <p>TikTok Shop — Singapore &amp; Malaysia (Launching Soon)</p>
           <p>Lazada Official Flagship — Singapore &amp; Malaysia (Launching Soon)</p>
-          <p>Instagram &amp; TikTok — @luxeach.official</p>
+          <p class="foot-social-links"><a href="https://www.instagram.com/luxeach.official/" target="_blank" rel="noopener">Instagram</a> <span>&amp;</span> <a href="https://www.tiktok.com/@luxeach.official" target="_blank" rel="noopener">TikTok</a> <span>— @luxeach.official</span></p>
         </div>
         <div class="foot-col">
           <h5>PR &amp; Creator Collaborations</h5>
           <a href="mailto:pr@luxeach.com">pr@luxeach.com</a>
-          <a href="mailto:pr@luxeach.com" class="pr-btn">Request Press &amp; Sample Kit &rarr;</a>
+          <div class="pr-actions">
+            <a href="mailto:pr@luxeach.com" class="pr-btn">Request Press &amp; Sample Kit &rarr;</a>
+            <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy pr@luxeach.com">Copy Email</button>
+          </div>
         </div>
       </div>
       <div class="foot-bottom">
@@ -1613,6 +1724,56 @@
       }
       go(0);
       startAuto();
+
+      // One-click copy pr@luxeach.com for mobile & desktop PR/Creators
+      const copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const email = 'pr@luxeach.com';
+          const done = () => {
+            copyBtn.textContent = 'Copied ✓';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy Email';
+              copyBtn.classList.remove('copied');
+            }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done).catch(() => {
+              const ta = document.createElement('textarea');
+              ta.value = email;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+              done();
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            done();
+          }
+        });
+      }
+
+      // Restrained Apple / On Running scroll-reveal (graceful fallback if unsupported)
+      if ('IntersectionObserver' in window) {
+        const targets = document.querySelectorAll('.sec-head, .tech-poster, .split-row, .eco-card, .scenario-item, .ns-pillar');
+        targets.forEach((el) => el.classList.add('reveal-ready'));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+        targets.forEach((el) => io.observe(el));
+      }
     })();
   </script>
 </body>
