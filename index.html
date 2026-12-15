@@ -608,68 +608,150 @@
       font-weight: 700;
     }
 
-    /* ===== 0° LAB: 2x2 ARCHITECTURAL SENSORY TECH MATRIX ===== */
+    /* ===== 0° LAB: 2x2 PURE PHOTOGRAPHIC MACRO CARDS (Zero Text Walls) ===== */
     .lab-grid-4 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
-    .lab-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      padding: 36px 36px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      transition: border-color 0.25s ease, background 0.25s ease;
+    .lab-photo-card {
+      position: relative;
+      overflow: hidden;
+      background: #EEF2F4;
+      aspect-ratio: 16 / 10;
     }
-    .lab-card:hover {
-      border-color: rgba(38, 176, 181, 0.48);
-      background: #FFFFFF;
+    .lab-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .lab-card-top {
+    .lab-photo-card:hover img {
+      transform: scale(1.035);
+    }
+    .lab-photo-card::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 46%;
+      background: linear-gradient(to top, rgba(16, 28, 33, 0.62) 0%, rgba(16, 28, 33, 0.18) 58%, transparent 100%);
+      pointer-events: none;
+    }
+    .lab-photo-card .tech-pill-inline {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 3;
+      box-shadow: 0 6px 20px rgba(22, 36, 40, 0.12);
+    }
+    .lab-photo-cap {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
+      z-index: 3;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
+      color: #FFFFFF;
     }
-    .lab-index {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-    }
-    .lab-card h3 {
+    .lab-photo-cap h3 {
       font-size: clamp(20px, 1.8vw, 26px);
       font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      color: var(--ink);
-      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
-    .lab-card p {
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
-    .lab-proof {
-      padding-top: 16px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+    .lab-photo-cap span {
       font-family: 'DM Mono', monospace;
       font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      white-space: nowrap;
     }
-    .lab-proof strong {
-      color: var(--cyan);
+
+    /* ===== FUTURE PRODUCT ECOSYSTEM (COMING SOON 3-CARD ROW) ===== */
+    .eco-divider {
+      margin-top: 84px;
+      padding-top: 48px;
+      border-top: 1px solid var(--hairline);
+    }
+    .eco-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .eco-head h3 {
+      font-size: clamp(24px, 2.4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-top: 10px;
+    }
+    .eco-head p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      max-width: 420px;
+      line-height: 1.55;
+    }
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .eco-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .eco-media {
+      position: relative;
+      overflow: hidden;
+      background: #EBF0F2;
+      aspect-ratio: 16 / 10;
+    }
+    .eco-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .eco-card:hover .eco-media img {
+      transform: scale(1.035);
+    }
+    .eco-status {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(38, 176, 181, 0.35);
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
       font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .eco-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .eco-meta h4 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .eco-meta p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
     }
 
     /* ===== SWISS 2-COLUMN EDITORIAL SPLIT (0° SERIES & 0° PACK) ===== */
@@ -869,7 +951,7 @@
       .nav-links { display: none; }
       .ns-grid { grid-template-columns: 1fr; gap: 36px; }
       .ns-pillars { grid-template-columns: repeat(2, 1fr); }
-      .lab-grid-4, .split-row, .scenario-grid, .foot-top { grid-template-columns: 1fr; }
+      .lab-grid-4, .eco-grid, .split-row, .scenario-grid, .foot-top { grid-template-columns: 1fr; }
       .split-row.reverse .split-media { order: 0; }
       .split-row.reverse .split-copy { order: 0; }
       .sec-head { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -1151,7 +1233,7 @@
     </div>
   </section>
 
-  <!-- 0° LAB — 4 Proprietary Tropical Sensory Technologies -->
+  <!-- 0° LAB — 4 Visual Macro Sensory Cards (Zero Text Walls) -->
   <section class="band" id="lab">
     <div class="wrap">
       <div class="sec-head">
@@ -1159,82 +1241,58 @@
           <div class="tech-code"><span class="deg-ring"></span><strong>0° LAB</strong><span class="sep">·</span>TROPICAL SENSORY ENGINEERING</div>
           <h2 class="sec-title">Engineered to Disappear.</h2>
         </div>
-        <p class="sec-note">In 35°C equatorial humidity, thick cotton soaks sweat and synthetic poly-blends trap heat. We engineer four physical solutions directly into the fiber and knit.</p>
+        <p class="sec-note">Four real textile technologies built into every yarn and stitch for 35°C humidity.</p>
       </div>
 
       <div class="lab-grid-4">
-        <article class="lab-card">
-          <div>
-            <div class="lab-card-top">
-              <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Bare</span></span>
-              <span class="lab-index">01 / BOTANICAL FIBER</span>
-            </div>
-            <h3 style="margin-top:22px;">Plant-Based Weightless Drape</h3>
-            <p>80S Lenzing modal spun from natural beechwood pulp. Delivers a cool, weightless second-skin handfeel that lifts moisture fast without the plastic cling of synthetic underwear.</p>
-          </div>
-          <div class="lab-proof">
-            <span>MATERIAL: 80S LENZING MODAL</span>
-            <strong>SOLVES: STICKY SYNTHETICS</strong>
+        <article class="lab-photo-card">
+          <img src="assets_v4/v11_lab_bare.jpg" alt="0° Bare — 80S Plant-Based Modal Weightless Drape" />
+          <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Bare</span></span>
+          <div class="lab-photo-cap">
+            <h3>80S Plant Modal</h3>
+            <span>Weightless · Non-Sticky</span>
           </div>
         </article>
 
-        <article class="lab-card">
-          <div>
-            <div class="lab-card-top">
-              <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Flow</span></span>
-              <span class="lab-index">02 / MICRO-VENTILATION</span>
-            </div>
-            <h3 style="margin-top:22px;">200-Needle Micro-Mesh Airflow</h3>
-            <p>High-density combed cotton knitted with precision instep ventilation channels. Releases trapped sneaker heat continuously instead of soaking moisture like traditional thick cotton.</p>
-          </div>
-          <div class="lab-proof">
-            <span>STRUCTURE: 200N COMBED MESH</span>
-            <strong>SOLVES: STUFFY FEET IN 35°C</strong>
+        <article class="lab-photo-card">
+          <img src="assets_v4/v11_lab_flow.jpg" alt="0° Flow — 200-Needle Micro-Mesh Backlit Airflow" />
+          <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Flow</span></span>
+          <div class="lab-photo-cap">
+            <h3>200-Needle Micro-Mesh</h3>
+            <span>Backlit Airflow</span>
           </div>
         </article>
 
-        <article class="lab-card">
-          <div>
-            <div class="lab-card-top">
-              <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Pure<span>·</span>Ag+</span></span>
-              <span class="lab-index">03 / ALL-DAY FRESHNESS</span>
-            </div>
-            <h3 style="margin-top:22px;">Silver-Ion Yarn Integration</h3>
-            <p>Silver-ion (Ag+) freshness built directly into the yarn for high-humidity Singapore &amp; Malaysia commutes, midday gym sessions, and long-haul flights.</p>
-          </div>
-          <div class="lab-proof">
-            <span>TREATMENT: Ag+ SILVER-ION</span>
-            <strong>SOLVES: HUMIDITY ODOR</strong>
+        <article class="lab-photo-card">
+          <img src="assets_v4/v11_lab_pure.jpg" alt="0° Pure Ag+ — Silver-Ion Yarn Freshness" />
+          <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Pure<span>·</span>Ag+</span></span>
+          <div class="lab-photo-cap">
+            <h3>Silver-Ion Yarn</h3>
+            <span>All-Day Freshness</span>
           </div>
         </article>
 
-        <article class="lab-card">
-          <div>
-            <div class="lab-card-top">
-              <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Seam</span></span>
-              <span class="lab-index">04 / ZERO-PRESSURE FIT</span>
-            </div>
-            <h3 style="margin-top:22px;">Seamless Waistband &amp; Zero-Label Interior</h3>
-            <p>Flat heat-pressed exterior marking replaces scratchy sewn-in cloth labels, paired with a balanced wide waistband engineered to stay flat without pinching or rolling.</p>
-          </div>
-          <div class="lab-proof">
-            <span>CRAFT: SEAMLESS + HEAT-PRESSED</span>
-            <strong>SOLVES: PINCH &amp; WAISTBAND ROLL</strong>
+        <article class="lab-photo-card">
+          <img src="assets_v4/v11_lab_seam.jpg" alt="0° Seam — Flat Seamless Waistband" />
+          <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Seam</span></span>
+          <div class="lab-photo-cap">
+            <h3>Flat Seamless Fit</h3>
+            <span>Zero Pinch · Zero Roll</span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 0° Series — Swiss 2-Column Editorial Split -->
+  <!-- 0° Series — First-Line Essentials + Expanding Tropical Ecosystem -->
   <section class="band tinted" id="series">
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-head-left">
-          <div class="tech-code"><span class="deg-ring"></span><strong>0° SERIES</strong><span class="sep">·</span>FIRST-LINE ESSENTIALS</div>
-          <h2 class="sec-title">Two Icons. Zero Compromise.</h2>
+          <div class="tech-code"><span class="deg-ring"></span><strong>0° SERIES</strong><span class="sep">·</span>TROPICAL SENSORY ECOSYSTEM</div>
+          <h2 class="sec-title">Built for 35°C Living.</h2>
         </div>
-        <p class="sec-note">Focused first-line essentials built for Singapore &amp; Malaysia before expanding into full tropical sunwear and home living.</p>
+        <p class="sec-note">Starting with everyday essentials — expanding into full tropical sunwear, home loungewear, and breathable activewear.</p>
       </div>
 
       <div class="split-stack">
@@ -1246,7 +1304,7 @@
           <div class="split-copy">
             <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Bare<span>·</span>Seam<span>·</span>Ag+</span></span>
             <h3>0° Boxers</h3>
-            <p class="split-sub">3-Pack Daily Set. Ultra-fine 80S Lenzing modal engineered to stay cool, smooth, and unnoticed from humid morning commutes to late evenings.</p>
+            <p class="split-sub">3-Pack Daily Set · 80S Lenzing Modal built for 35°C commutes.</p>
             <div class="swatches">
               <span class="swatch"><i style="background:#CBE0E6;"></i>Ice-Mist Blue</span>
               <span class="swatch"><i style="background:#9BA3A8;"></i>Space Silver</span>
@@ -1268,7 +1326,7 @@
           <div class="split-copy">
             <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Flow<span>·</span>Ag+</span></span>
             <h3>0° Socks</h3>
-            <p class="split-sub">5-Pair Daily Set across 6 minimalist colorways. High-density 200-needle micro-mesh that vents sneaker heat all day and stays locked without slipping.</p>
+            <p class="split-sub">5-Pair Daily Set · 200-needle micro-mesh across 6 minimalist colors.</p>
             <div class="swatches">
               <span class="swatch"><i style="background:#F5F6F7;"></i>Glacier White</span>
               <span class="swatch"><i style="background:#E6DDD0;"></i>Oat Cream</span>
@@ -1283,6 +1341,55 @@
               <div class="spec-row"><span>Size Range</span><strong>One Size UK 6–10</strong></div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Expanding Product Roadmap: Sunwear, Homewear, Activewear -->
+      <div class="eco-divider">
+        <div class="eco-head">
+          <div>
+            <div class="tech-code"><span class="deg-ring"></span><strong>0° ROADMAP</strong><span class="sep">·</span>EXPANDING COLLECTION</div>
+            <h3>Next in the 0° Ecosystem.</h3>
+          </div>
+          <p>Beyond first-line essentials — new tropical categories currently in 0° Lab development and launching in phases.</p>
+        </div>
+
+        <div class="eco-grid">
+          <article class="eco-card">
+            <div class="eco-media">
+              <img src="assets_v4/v11_eco_sunwear.jpg" alt="0° UV Sunwear — UPF 50+ Weightless Sun Jackets" />
+              <span class="eco-status">Coming Soon</span>
+            </div>
+            <div class="eco-meta">
+              <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Shade<span>·</span>UPF 50+</span></span>
+              <h4>0° UV Sunwear</h4>
+              <p>Weightless cooling sun jackets &amp; visors engineered for equatorial midday sun.</p>
+            </div>
+          </article>
+
+          <article class="eco-card">
+            <div class="eco-media">
+              <img src="assets_v4/v11_eco_home.jpg" alt="0° Home — Tropical 80S Modal Loungewear" />
+              <span class="eco-status">Coming Soon</span>
+            </div>
+            <div class="eco-meta">
+              <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Bare</span></span>
+              <h4>0° Home</h4>
+              <p>Breathable 80S plant-modal loungewear built for warm tropical mornings &amp; nights.</p>
+            </div>
+          </article>
+
+          <article class="eco-card">
+            <div class="eco-media">
+              <img src="assets_v4/v11_eco_active.jpg" alt="0° Active — Quick-Dry Breathable Tees" />
+              <span class="eco-status">Coming Soon</span>
+            </div>
+            <div class="eco-meta">
+              <span class="tech-pill-inline"><span class="cap-core"><i></i>0°</span><span class="cap-text">Flow<span>·</span>Ag+</span></span>
+              <h4>0° Active</h4>
+              <p>Quick-dry micro-ventilated tees designed for humid runs and everyday movement.</p>
+            </div>
+          </article>
         </div>
       </div>
     </div>
