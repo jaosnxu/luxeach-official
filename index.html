@@ -1563,6 +1563,12 @@
       let current = 0;
       let timer = null;
 
+      function preloadNext(idx) {
+        const nextSlide = slides[(idx + 1) % slides.length];
+        const img = nextSlide && nextSlide.querySelector('img');
+        if (img && img.loading === 'lazy') img.loading = 'eager';
+      }
+
       function go(idx) {
         current = (idx + slides.length) % slides.length;
         slides.forEach((s, i) => s.classList.toggle('active', i === current));
@@ -1573,22 +1579,25 @@
         hero.classList.toggle('on-dark', !isLight);
         nav.classList.toggle('on-light', isLight);
         nav.classList.toggle('on-dark', !isLight);
+        preloadNext(current);
       }
 
       function startAuto() {
         stopAuto();
-        timer = setInterval(() => go(current + 1), 6000);
+        timer = setInterval(() => go(current + 1), 4500);
       }
       function stopAuto() {
-        if (timer) clearInterval(timer);
+        if (timer) { clearInterval(timer); timer = null; }
       }
 
       document.getElementById('prevBtn').addEventListener('click', () => { go(current - 1); startAuto(); });
       document.getElementById('nextBtn').addEventListener('click', () => { go(current + 1); startAuto(); });
       tabs.forEach((t) => t.addEventListener('click', () => { go(Number(t.dataset.idx)); startAuto(); }));
 
-      hero.addEventListener('mouseenter', stopAuto);
-      hero.addEventListener('mouseleave', startAuto);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAuto();
+        else startAuto();
+      });
 
       window.addEventListener('scroll', () => {
         nav.classList.toggle('scrolled', window.scrollY > 40);
