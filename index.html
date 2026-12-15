@@ -1284,7 +1284,7 @@
       .swatches { gap: 8px 12px; }
       .slide-tab span { display: none; }
       /* ===== V15.2 INDEPENDENT MOBILE FULL-BLEED LOOKBOOK (<=820px) ===== */
-      section.band, .lab-strip, #lab, #series, #pack, #scenarios { display: none !important; }
+      section.band, .lab-strip, .cmp-band, #lab, #series, #pack, #scenarios { display: none !important; }
       .mob-flagship { display: block; background: #FFFFFF; }
       .mob-sec {
         padding: 0;
@@ -1750,6 +1750,319 @@
       gap: 8px;
     }
 
+
+    /* ===== V17.0 35°C COMPARISON MATRIX + INTERACTIVE SWATCHES + SIZE GUIDE + QUICK ANSWERS ===== */
+    .cmp-band {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--hairline);
+      padding: 68px 0;
+    }
+    .cmp-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    .cmp-head h3 {
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+    .cmp-head p {
+      max-width: 380px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .cmp-table {
+      border-top: 1px solid var(--hairline);
+    }
+    .cmp-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 1.15fr;
+      gap: 24px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .cmp-row.cmp-header {
+      padding: 12px 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .cmp-row.cmp-header .cmp-lux { color: var(--cyan); font-weight: 600; }
+    .cmp-metric {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .cmp-old {
+      font-size: 14px;
+      color: #829199;
+      line-height: 1.5;
+    }
+    .cmp-lux {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.5;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .cmp-lux i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      display: inline-block;
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+    /* Interactive Swatches (Desktop & Mobile Apple-like Picker) */
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .swatch-btn i {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(22, 36, 40, 0.18);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .swatch-btn.active {
+      border-color: rgba(38, 176, 181, 0.45);
+      background: rgba(38, 176, 181, 0.06);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .swatch-note {
+      margin-top: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+      min-height: 16px;
+    }
+    .action-row-inline {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .action-row-inline .store-pill-btn { margin-top: 0; }
+    .size-guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 0.2s ease;
+    }
+    .size-guide-link:hover { color: var(--cyan); }
+    /* Size Guide Table inside Modal */
+    .size-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 14px;
+      font-size: 13px;
+    }
+    .size-tbl th, .size-tbl td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .size-tbl th {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .size-tbl td:first-child { font-weight: 600; color: var(--ink); }
+    .size-tip {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      background: #F4F7F8;
+      padding: 12px 14px;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+    .size-tip strong { color: var(--cyan); }
+    /* Footer Quick Answers (Collapsed by Default) */
+    .qa-bar {
+      background: #142227;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .qa-inner {
+      padding: 20px 0;
+    }
+    .qa-kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .qa-list { display: flex; flex-direction: column; }
+    .qa-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .qa-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+    .qa-item summary::-webkit-details-marker { display: none; }
+    .qa-item summary::after {
+      content: "+";
+      font-family: 'DM Mono', monospace;
+      font-size: 15px;
+      color: var(--cyan);
+      transition: transform 0.2s ease;
+    }
+    .qa-item[open] summary::after { content: "−"; }
+    .qa-item p {
+      padding: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 720px;
+    }
+    .foot-creator-note {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.66);
+      margin-bottom: 10px;
+      max-width: 310px;
+    }
+    /* Mobile Comparison + Interactive Color Dots */
+    .mob-cmp {
+      padding: 26px 20px 28px;
+      background: #F8FAFB;
+      border-bottom: 1px solid rgba(22, 36, 40, 0.08);
+    }
+    .mob-cmp-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 6px 0 16px;
+    }
+    .mob-cmp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mob-cmp-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(22, 36, 40, 0.08);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .mob-cmp-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .mob-cmp-pair {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .mob-cmp-old {
+      font-size: 12px;
+      color: #87969E;
+      line-height: 1.45;
+      text-decoration: line-through;
+      text-decoration-color: rgba(135, 150, 158, 0.45);
+    }
+    .mob-cmp-new {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .mob-dot-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .mob-dot-btn.active {
+      border-color: var(--cyan);
+      transform: scale(1.08);
+    }
+    .mob-dot-btn i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(22, 36, 40, 0.16);
+      display: block;
+    }
+    .mob-swatch-note {
+      margin-top: 9px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      color: var(--cyan);
+      letter-spacing: 0.03em;
+    }
+    .mob-size-btn {
+      margin-top: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      display: inline-block;
+    }
+
     @media (min-width: 821px) {
       .mob-flagship, .mob-dots, .mob-tech-acc, .mob-spec-chips { display: none !important; }
     }
@@ -1805,7 +2118,7 @@
           <h1 class="hero-h1">35°C Outside.<br /><strong>0° Burden on Skin.</strong></h1>
           <p class="hero-sub">Not Stuffy. Not Sticky. No Pinch. No Slip.</p>
         </div>
-        <a href="#lab" class="hero-cta">Explore 0° Tech &rarr;</a>
+        <a href="#series" class="hero-cta">Explore 0° Essentials &rarr;</a>
       </div>
     </div>
 
@@ -2016,7 +2329,7 @@
           </div>
           <div class="tp-bot">
             <h4>Silky Cool Touch. Zero Sticky Sweat.</h4>
-            <p>2× finer than cotton — lifting 35°C humidity fast without synthetic cling.</p>
+            <p>2× finer than cotton — lifts 35°C sweat fast without synthetic plastic feel.</p>
           </div>
         </article>
 
@@ -2030,7 +2343,7 @@
           </div>
           <div class="tp-bot">
             <h4>Fresh All Day. Zero Humidity Odor.</h4>
-            <p>Silver-ion freshness built into every fiber for humid commutes, workouts, and flights.</p>
+            <p>Built into the yarn, not sprayed on — stays fresh past 50 tropical washes.</p>
           </div>
         </article>
 
@@ -2118,6 +2431,46 @@
     </div>
   </div>
 
+  <!-- 35°C Comparison Matrix (Desktop) -->
+  <section class="cmp-band" aria-label="Ordinary Basics vs LUX EACH 0°">
+    <div class="wrap">
+      <div class="cmp-head">
+        <div>
+          <div class="tech-code"><strong>35°C BENCHMARK</strong><span class="sep">·</span>WHY 0° ENGINEERING</div>
+          <h3>Ordinary Basics vs. LUX EACH° 0°</h3>
+        </div>
+        <p>Built from the fiber up for Singapore &amp; Malaysia heat — not repackaged cold-climate cotton.</p>
+      </div>
+      <div class="cmp-table">
+        <div class="cmp-row cmp-header">
+          <span>35°C TEST</span>
+          <span>ORDINARY BASICS</span>
+          <span class="cmp-lux">LUX EACH° 0°</span>
+        </div>
+        <div class="cmp-row">
+          <span class="cmp-metric">35°C Humidity</span>
+          <span class="cmp-old">Heavy cotton absorbs sweat and clings to skin within 10 minutes.</span>
+          <span class="cmp-lux"><i></i>0° Bare No.80 Lenzing™ Modal lifts moisture fast with silky dry touch.</span>
+        </div>
+        <div class="cmp-row">
+          <span class="cmp-metric">10,000 Steps</span>
+          <span class="cmp-old">Standard no-show socks roll off into your shoe heel mid-commute.</span>
+          <span class="cmp-lux"><i></i>0° Socks 200N interior silicone heel lock stays anchored all day.</span>
+        </div>
+        <div class="cmp-row">
+          <span class="cmp-metric">End of Day</span>
+          <span class="cmp-old">Surface-coated fabrics lose freshness after a few washes.</span>
+          <span class="cmp-lux"><i></i>0° Pure <span class="notranslate" translate="no">Ag+</span> yarn-level freshness built to last past 50 washes.</span>
+        </div>
+        <div class="cmp-row">
+          <span class="cmp-metric">Unboxing</span>
+          <span class="cmp-old">Bulky cardboard box thrown straight into the bin in 5 seconds.</span>
+          <span class="cmp-lux"><i></i>0° Pack reusable pouch, slide EVA &amp; luggage tag built for every trip.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 0° Series — First-Line Essentials + Expanding Tropical Ecosystem -->
   <section class="band tinted" id="series">
     <div class="wrap">
@@ -2138,12 +2491,13 @@
           <div class="split-copy">
             <span class="tech-pill-inline"><span class="cap-core">0°</span><span class="cap-text">Bare<span>·</span>Seam<span>·</span><span class="notranslate" translate="no">Ag+</span></span></span>
             <h3>0° Boxers</h3>
-            <p class="split-sub">3-Pack Daily Set · 80S Lenzing™ Modal built for 35°C commutes.</p>
-            <div class="swatches">
-              <span class="swatch"><i style="background:#CBE0E6;"></i>Ice-Mist Blue</span>
-              <span class="swatch"><i style="background:#9BA3A8;"></i>Space Silver</span>
-              <span class="swatch"><i style="background:#1E2A2E;"></i>Smoked Charcoal</span>
+            <p class="split-sub">3-Pack Daily Set · Zero sticky cling from humid MRT walks to 12-hour desk days.</p>
+            <div class="swatches" data-swatch-group="deskBoxers">
+              <button type="button" class="swatch-btn active" data-note="Ice-Mist Blue — Coolest tone under light work trousers"><i style="background:#CBE0E6;"></i>Ice-Mist Blue</button>
+              <button type="button" class="swatch-btn" data-note="Space Silver — Clean architectural neutral for everyday wear"><i style="background:#9BA3A8;"></i>Space Silver</button>
+              <button type="button" class="swatch-btn" data-note="Smoked Charcoal — Deep matte finish, zero show-through"><i style="background:#1E2A2E;"></i>Smoked Charcoal</button>
             </div>
+            <div class="swatch-note" id="deskBoxersNote">Ice-Mist Blue — Coolest tone under light work trousers</div>
             <div class="spec-rows">
               <div class="spec-row"><span>Fabric</span><strong>80S Lenzing™ Modal · <span class="notranslate" translate="no">Ag+</span></strong></div>
               <div class="spec-row"><span>Waistband</span><strong>Flat Seamless · Zero Roll</strong></div>
@@ -2155,7 +2509,10 @@
               <span>Flat Seamless</span>
               <span>M – 2XL</span>
             </div>
-            <button type="button" class="store-pill-btn" data-open-modal="storeModal" data-product="0° Boxers (3-Pack)"><span class="dot"></span>Official Store · SG / MY &rarr;</button>
+            <div class="action-row-inline">
+              <button type="button" class="store-pill-btn" data-open-modal="storeModal" data-product="0° Boxers (3-Pack)"><span class="dot"></span>Official Store · SG / MY &rarr;</button>
+              <button type="button" class="size-guide-link" data-open-modal="sizeModal">Size &amp; Fit Guide</button>
+            </div>
           </div>
         </div>
 
@@ -2167,15 +2524,16 @@
           <div class="split-copy">
             <span class="tech-pill-inline"><span class="cap-core">0°</span><span class="cap-text">Flow<span>·</span><span class="notranslate" translate="no">Ag+</span></span></span>
             <h3>0° Socks</h3>
-            <p class="split-sub">5-Pair Daily Set · 200-needle micro-mesh across 6 minimalist colors.</p>
-            <div class="swatches">
-              <span class="swatch"><i style="background:#F5F6F7;"></i>Glacier White</span>
-              <span class="swatch"><i style="background:#E6DDD0;"></i>Oat Cream</span>
-              <span class="swatch"><i style="background:#C5D8E0;"></i>Ice-Mist Blue</span>
-              <span class="swatch"><i style="background:#B5BCC1;"></i>Space Silver</span>
-              <span class="swatch"><i style="background:#6A707A;"></i>Slate Grey</span>
-              <span class="swatch"><i style="background:#383A3F;"></i>Charcoal</span>
+            <p class="split-sub">5-Pair Daily Set · True no-show fit that stays locked inside sneakers &amp; loafers — zero heel slip.</p>
+            <div class="swatches" data-swatch-group="deskSocks">
+              <button type="button" class="swatch-btn active" data-note="Glacier White — Crisp &amp; invisible inside white sneakers"><i style="background:#F5F6F7;"></i>Glacier White</button>
+              <button type="button" class="swatch-btn" data-note="Oat Cream — Warm neutral for suede loafers &amp; trainers"><i style="background:#E6DDD0;"></i>Oat Cream</button>
+              <button type="button" class="swatch-btn" data-note="Ice-Mist Blue — Signature cool-touch glacier colorway"><i style="background:#C5D8E0;"></i>Ice-Mist Blue</button>
+              <button type="button" class="swatch-btn" data-note="Space Silver — Low-key grey for daily gym &amp; commute"><i style="background:#B5BCC1;"></i>Space Silver</button>
+              <button type="button" class="swatch-btn" data-note="Slate Grey — Stain-hiding tone for heavy court play"><i style="background:#6A707A;"></i>Slate Grey</button>
+              <button type="button" class="swatch-btn" data-note="Charcoal — Deep matte black for leather loafers &amp; runners"><i style="background:#383A3F;"></i>Charcoal</button>
             </div>
+            <div class="swatch-note" id="deskSocksNote">Glacier White — Crisp &amp; invisible inside white sneakers</div>
             <div class="spec-rows">
               <div class="spec-row"><span>Knit</span><strong>200-Needle Combed Cotton · <span class="notranslate" translate="no">Ag+</span></strong></div>
               <div class="spec-row"><span>Heel Fit</span><strong>Interior Heel Grip · Zero Slip</strong></div>
@@ -2256,7 +2614,7 @@
           <div class="tech-code"><strong>0° PACK</strong><span class="sep">·</span>MODULAR DAILY ORDER</div>
           <h2 class="sec-title">Desk to Gym. Pack in 10 Seconds.</h2>
         </div>
-        <p class="sec-note">Packaging built to stay in your carry-on and gym bag — never thrown in the bin.</p>
+        <p class="sec-note">Ready to gift, built to reuse — slides straight into his carry-on or gym bag with zero paper waste.</p>
       </div>
 
       <div class="split-row">
@@ -2385,15 +2743,17 @@
             <h2>0° Boxers</h2>
             <span class="mob-prod-spec">80S MODAL · <span class="notranslate" translate="no">Ag+</span></span>
           </div>
-          <p class="mob-prod-line">3-Pack · Flat Seamless · M–2XL</p>
+          <p class="mob-prod-line">3-Pack · Zero sticky cling · MRT to 12h desk</p>
           <div class="mob-prod-actions">
-            <div class="mob-prod-dots" aria-label="3 colors">
-              <i style="background:#CBE0E6;"></i>
-              <i style="background:#9BA3A8;"></i>
-              <i style="background:#1E2A2E;"></i>
+            <div class="mob-prod-dots" data-swatch-group="mobBoxers" aria-label="3 colors">
+              <button type="button" class="mob-dot-btn active" data-note="Ice-Mist Blue · Coolest under light trousers" aria-label="Ice-Mist Blue"><i style="background:#CBE0E6;"></i></button>
+              <button type="button" class="mob-dot-btn" data-note="Space Silver · Clean everyday neutral" aria-label="Space Silver"><i style="background:#9BA3A8;"></i></button>
+              <button type="button" class="mob-dot-btn" data-note="Smoked Charcoal · Matte, zero show-through" aria-label="Smoked Charcoal"><i style="background:#1E2A2E;"></i></button>
             </div>
             <button type="button" class="mob-store-btn" data-open-modal="storeModal" data-product="0° Boxers (3-Pack)"><i></i>SG / MY Store &rarr;</button>
           </div>
+          <div class="mob-swatch-note" id="mobBoxersNote">Ice-Mist Blue · Coolest under light trousers</div>
+          <button type="button" class="mob-size-btn" data-open-modal="sizeModal">Size &amp; Fit Guide (M–2XL)</button>
         </div>
       </div>
     </section>
@@ -2409,17 +2769,54 @@
             <h2>0° Socks</h2>
             <span class="mob-prod-spec">200N MESH · <span class="notranslate" translate="no">Ag+</span></span>
           </div>
-          <p class="mob-prod-line">5-Pair · Zero-Slip Heel · UK 6–10</p>
+          <p class="mob-prod-line">5-Pair · Locked in sneakers &amp; loafers · UK 6–10</p>
           <div class="mob-prod-actions">
-            <div class="mob-prod-dots" aria-label="6 colors">
-              <i style="background:#F7F8F9;"></i>
-              <i style="background:#E6DEC8;"></i>
-              <i style="background:#C8DCE3;"></i>
-              <i style="background:#B5BCC2;"></i>
-              <i style="background:#575E65;"></i>
-              <i style="background:#26292D;"></i>
+            <div class="mob-prod-dots" data-swatch-group="mobSocks" aria-label="6 colors">
+              <button type="button" class="mob-dot-btn active" data-note="Glacier White · Invisible in white sneakers" aria-label="Glacier White"><i style="background:#F7F8F9;"></i></button>
+              <button type="button" class="mob-dot-btn" data-note="Oat Cream · Warm neutral for loafers" aria-label="Oat Cream"><i style="background:#E6DEC8;"></i></button>
+              <button type="button" class="mob-dot-btn" data-note="Ice-Mist Blue · Signature cool glacier" aria-label="Ice-Mist Blue"><i style="background:#C8DCE3;"></i></button>
+              <button type="button" class="mob-dot-btn" data-note="Space Silver · Daily gym &amp; commute" aria-label="Space Silver"><i style="background:#B5BCC2;"></i></button>
+              <button type="button" class="mob-dot-btn" data-note="Slate Grey · Built for court &amp; runs" aria-label="Slate Grey"><i style="background:#575E65;"></i></button>
+              <button type="button" class="mob-dot-btn" data-note="Charcoal · Matte black for dark shoes" aria-label="Charcoal"><i style="background:#26292D;"></i></button>
             </div>
             <button type="button" class="mob-store-btn" data-open-modal="storeModal" data-product="0° Socks (5-Pair)"><i></i>SG / MY Store &rarr;</button>
+          </div>
+          <div class="mob-swatch-note" id="mobSocksNote">Glacier White · Invisible in white sneakers</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 Mobile 35°C Benchmark Comparison -->
+    <section class="mob-cmp" aria-label="Why LUX EACH 0°">
+      <span class="mob-sec-kicker">35°C BENCHMARK</span>
+      <h2 class="mob-cmp-title">Ordinary vs. LUX EACH° 0°</h2>
+      <div class="mob-cmp-grid">
+        <div class="mob-cmp-card">
+          <div class="mob-cmp-label">35°C Humidity</div>
+          <div class="mob-cmp-pair">
+            <span class="mob-cmp-old">Cotton traps sweat &amp; clings</span>
+            <span class="mob-cmp-new">80S Modal lifts sweat fast, silky dry</span>
+          </div>
+        </div>
+        <div class="mob-cmp-card">
+          <div class="mob-cmp-label">10,000 Steps</div>
+          <div class="mob-cmp-pair">
+            <span class="mob-cmp-old">No-show socks slip into heel</span>
+            <span class="mob-cmp-new">200N interior silicone heel lock</span>
+          </div>
+        </div>
+        <div class="mob-cmp-card">
+          <div class="mob-cmp-label">End of Day</div>
+          <div class="mob-cmp-pair">
+            <span class="mob-cmp-old">Sprayed finish fades fast</span>
+            <span class="mob-cmp-new"><span class="notranslate" translate="no">Ag+</span> yarn freshness past 50 washes</span>
+          </div>
+        </div>
+        <div class="mob-cmp-card">
+          <div class="mob-cmp-label">Unboxing</div>
+          <div class="mob-cmp-pair">
+            <span class="mob-cmp-old">Cardboard thrown away</span>
+            <span class="mob-cmp-new">Reusable pouch &amp; luggage tag</span>
           </div>
         </div>
       </div>
@@ -2475,11 +2872,32 @@
             <h2>0° Pack</h2>
             <span class="mob-prod-spec">3-PIECE SYSTEM</span>
           </div>
-          <p class="mob-prod-line">Desk to Gym · Pack in 10 Seconds</p>
+          <p class="mob-prod-line">Ready to gift · Carry-on &amp; gym ready</p>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Quick Answers Bar (Collapsed by Default, Desktop & Mobile) -->
+  <section class="qa-bar" aria-label="Quick Answers">
+    <div class="wrap qa-inner">
+      <div class="qa-kicker">QUICK ANSWERS · SG &amp; MY</div>
+      <div class="qa-list">
+        <details class="qa-item">
+          <summary>Shipping &amp; Dispatch (Singapore &amp; Malaysia)</summary>
+          <p>Orders ship via our official TikTok Shop &amp; Lazada Flagship stores with tracked end-to-end delivery to Singapore and Malaysia in 4–7 working days.</p>
+        </details>
+        <details class="qa-item">
+          <summary>Sizing &amp; Fit Advice</summary>
+          <p>0° Boxers use a tailored Asian fit across M–2XL; 0° Socks are One Size UK 6–10 (EU 40–45) with high-recovery stretch. Between waist sizes? Size up for relaxed 35°C airflow.</p>
+        </details>
+        <details class="qa-item">
+          <summary>Wash &amp; Ag+ Freshness Care</summary>
+          <p>Machine wash cold inside a mesh laundry bag and line dry. Avoid bleach or high-heat tumble drying to keep 80S Lenzing™ Modal silky and yarn-level <span class="notranslate" translate="no">Ag+</span> freshness active past 50 washes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <!-- Architectural Footer & PR Desk -->
   <footer id="contact">
@@ -2493,10 +2911,11 @@
           <h5>Official Channels</h5>
           <p>TikTok Shop — Singapore &amp; Malaysia (Launching Soon)</p>
           <p>Lazada Official Flagship — Singapore &amp; Malaysia (Launching Soon)</p>
-          <p class="foot-social-links"><a href="https://www.instagram.com/luxeach.official/" target="_blank" rel="noopener">Instagram</a> <span>&amp;</span> <a href="https://www.tiktok.com/@luxeach.official" target="_blank" rel="noopener">TikTok</a> <span>— @luxeach.official</span></p>
+          <p class="foot-social-links">Follow <a href="https://www.instagram.com/luxeach.official/" target="_blank" rel="noopener">Instagram</a> <span>&amp;</span> <a href="https://www.tiktok.com/@luxeach.official" target="_blank" rel="noopener">TikTok</a> <span>@luxeach.official for SG &amp; MY Launch Drop alerts.</span></p>
         </div>
         <div class="foot-col">
-          <h5>PR &amp; Creator Collaborations</h5>
+          <h5>Creator &amp; Gifting Program · SG &amp; MY</h5>
+          <p class="foot-creator-note">Men's style, fitness &amp; lifestyle creators in Singapore &amp; Malaysia — request your complimentary 0° Sample Kit.</p>
           <a href="mailto:pr@luxeach.com">pr@luxeach.com</a>
           <div class="pr-actions">
             <button type="button" class="pr-btn" data-open-modal="sampleModal">Request Press &amp; Sample Kit &rarr;</button>
@@ -2510,6 +2929,32 @@
       </div>
     </div>
   </footer>
+
+
+  <!-- Size & Fit Guide Modal -->
+  <div class="lux-modal-backdrop" id="sizeModal" aria-hidden="true" role="dialog" aria-labelledby="sizeModalTitle">
+    <div class="lux-modal">
+      <button type="button" class="lux-modal-close" data-close-modal aria-label="Close">&times;</button>
+      <div class="lux-modal-kicker">TAILORED ASIAN FIT · SG &amp; MY</div>
+      <h3 id="sizeModalTitle">Size &amp; Fit Guide</h3>
+      <p class="lux-modal-sub">Calibrated for Singapore &amp; Malaysia body proportions with flat zero-roll elastic waistbands.</p>
+      <table class="size-tbl">
+        <thead>
+          <tr><th>Size</th><th>Waist (Inch)</th><th>Waist (CM)</th><th>Weight (KG)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>M</td><td>29 – 31"</td><td>74 – 79</td><td>55 – 65</td></tr>
+          <tr><td>L</td><td>31 – 33"</td><td>79 – 84</td><td>65 – 75</td></tr>
+          <tr><td>XL</td><td>33 – 35"</td><td>84 – 89</td><td>75 – 85</td></tr>
+          <tr><td>2XL</td><td>35 – 38"</td><td>89 – 97</td><td>85 – 95</td></tr>
+        </tbody>
+      </table>
+      <div class="size-tip">
+        <strong>Fit Tip:</strong> Between two sizes? Size up for relaxed 35°C airflow.<br />
+        <strong>0° Socks:</strong> One Size UK 6–10 (EU 40–45) with high-recovery stretch.
+      </div>
+    </div>
+  </div>
 
   <!-- Official Store Channels Modal (SG / MY) -->
   <div class="lux-modal-backdrop" id="storeModal" aria-hidden="true" role="dialog" aria-labelledby="storeModalTitle">
@@ -2844,6 +3289,19 @@
           }
         });
       }
+
+      // V17.0 Interactive Color Swatch Picker (Desktop & Mobile)
+      document.querySelectorAll('[data-swatch-group]').forEach((group) => {
+        const noteEl = document.getElementById(group.dataset.swatchGroup + 'Note');
+        const btns = Array.from(group.querySelectorAll('button'));
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (noteEl && btn.dataset.note) noteEl.textContent = btn.dataset.note;
+          });
+        });
+      });
     })();
   </script>
 </body>
