@@ -855,7 +855,7 @@
       border-bottom: 1px solid var(--hairline);
       font-size: 13.5px;
     }
-    .spec-row span {
+    .spec-row > span {
       font-family: 'DM Mono', monospace;
       font-size: 11px;
       letter-spacing: 0.12em;
@@ -863,6 +863,7 @@
       color: var(--ink-muted);
       flex-shrink: 0;
     }
+    .notranslate { text-transform: none !important; }
     .spec-row strong {
       font-weight: 500;
       color: var(--ink);
@@ -1067,7 +1068,7 @@
   <header class="nav on-dark" id="topNav">
     <a href="#top" class="brand">LUX EACH<span class="deg" aria-hidden="true"></span></a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#lab">0° LAB</a>
+      <a href="#lab">0° TECH</a>
       <a href="#series">0° SERIES</a>
       <a href="#pack">0° PACK</a>
       <a href="#scenarios">SCENARIOS</a>
@@ -1085,11 +1086,11 @@
       </div>
       <div class="hero-copy">
         <div class="hero-copy-left">
-          <div class="tech-code on-dark"><strong>0° LAB</strong><span class="sep">·</span>TROPICAL SENSORY ENGINEERING<span class="sep">·</span>SG / MY</div>
+          <div class="tech-code on-dark"><strong>0° TECH</strong><span class="sep">·</span>TROPICAL SENSORY ENGINEERING</div>
           <h1 class="hero-h1">35°C Outside.<br /><strong>0° Burden on Skin.</strong></h1>
           <p class="hero-sub">Not Stuffy. Not Sticky. No Pinch. No Slip.</p>
         </div>
-        <a href="#lab" class="hero-cta">Explore 0° Lab &rarr;</a>
+        <a href="#lab" class="hero-cta">Explore 0° Tech &rarr;</a>
       </div>
     </div>
 
@@ -1126,7 +1127,7 @@
           </div>
         </div>
         <div class="ed-spec">
-          <span class="ed-spec-kicker">80S LENZING MODAL · <span class="notranslate" translate="no">Ag+</span></span>
+          <span class="ed-spec-kicker">80S LENZING™ MODAL · <span class="notranslate" translate="no">Ag+</span></span>
           <span class="ed-spec-desc">Seamless Waistband · Zero Roll · Built for 35°C</span>
         </div>
       </div>
@@ -1220,7 +1221,7 @@
       </div>
       <div class="hero-copy">
         <div class="hero-copy-left">
-          <div class="tech-code on-dark"><span class="deg-ring"></span><strong>LUX EACH°</strong><span class="sep">·</span>SINGAPORE &amp; MALAYSIA</div>
+          <div class="tech-code on-dark"><strong>LUX EACH°</strong><span class="sep">·</span>SINGAPORE &amp; MALAYSIA</div>
           <h2 class="hero-h1">LUX EACH°.<br /><strong>Basics Re-Built for the Tropics.</strong></h2>
           <p class="hero-sub">Built from first-line essentials into a full tropical living system.</p>
         </div>
@@ -1262,7 +1263,7 @@
         <div class="ns-item">
           <div class="ns-num">02 / DRY TOUCH</div>
           <h3>Not Sticky</h3>
-          <p>80S Lenzing plant-based modal that stays smooth and dry against skin.</p>
+          <p>80S Lenzing™ plant-based modal that stays smooth and dry against skin.</p>
         </div>
         <div class="ns-item">
           <div class="ns-num">03 / SEAMLESS</div>
@@ -1355,14 +1356,14 @@
           <div class="split-copy">
             <span class="tech-pill-inline"><span class="cap-core">0°</span><span class="cap-text">Bare<span>·</span>Seam<span>·</span><span class="notranslate" translate="no">Ag+</span></span></span>
             <h3>0° Boxers</h3>
-            <p class="split-sub">3-Pack Daily Set · 80S Lenzing Modal built for 35°C commutes.</p>
+            <p class="split-sub">3-Pack Daily Set · 80S Lenzing™ Modal built for 35°C commutes.</p>
             <div class="swatches">
               <span class="swatch"><i style="background:#CBE0E6;"></i>Ice-Mist Blue</span>
               <span class="swatch"><i style="background:#9BA3A8;"></i>Space Silver</span>
               <span class="swatch"><i style="background:#1E2A2E;"></i>Smoked Charcoal</span>
             </div>
             <div class="spec-rows">
-              <div class="spec-row"><span>Fabric</span><strong>80S Lenzing Modal · <span class="notranslate" translate="no">Ag+</span></strong></div>
+              <div class="spec-row"><span>Fabric</span><strong>80S Lenzing™ Modal · <span class="notranslate" translate="no">Ag+</span></strong></div>
               <div class="spec-row"><span>Waistband</span><strong>Flat Seamless · Zero Roll</strong></div>
               <div class="spec-row"><span>Size Range</span><strong>M / L / XL / 2XL</strong></div>
             </div>
@@ -1498,7 +1499,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-head-left">
-          <div class="tech-code"><span class="deg-ring"></span><strong>35°C SCENARIOS</strong><span class="sep">·</span>SINGAPORE &amp; MALAYSIA</div>
+          <div class="tech-code"><strong>35°C SCENARIOS</strong><span class="sep">·</span>SINGAPORE &amp; MALAYSIA</div>
           <h2 class="sec-title">Made for Real Tropical Movement.</h2>
         </div>
         <p class="sec-note">From bright morning Marina Bay runs to humid midday CBD commutes.</p>
@@ -1506,16 +1507,16 @@
 
       <div class="scenario-grid">
         <div class="scenario-item">
-          <img src="assets_v4/v8_s01_hero.jpg" alt="Bright Tropical Sunwear & Wind Motion" />
+          <img src="assets_v4/life_puresky_yellow.jpg" alt="Bright Tropical Sunwear & Wind Motion" style="object-position: center 22%;" />
           <div class="scenario-cap">
-            <div class="tech-code"><span class="deg-ring"></span>OUTDOOR<span class="sep">·</span>MARINA BAY MORNINGS</div>
+            <div class="tech-code">OUTDOOR<span class="sep">·</span>MARINA BAY MORNINGS</div>
             <h4>Light as Air in Midday Heat</h4>
           </div>
         </div>
         <div class="scenario-item">
           <img src="assets_v4/v8_s02_commute.jpg" alt="Singapore Glass Walkway Commute" />
           <div class="scenario-cap">
-            <div class="tech-code"><span class="deg-ring"></span>SINGAPORE CBD<span class="sep">·</span>HUMID COMMUTE</div>
+            <div class="tech-code">SINGAPORE CBD<span class="sep">·</span>HUMID COMMUTE</div>
             <h4>Dry, Unnoticed, All Day</h4>
           </div>
         </div>
@@ -1534,7 +1535,7 @@
         <div class="foot-col">
           <h5>Official Channels</h5>
           <p>TikTok Shop — Singapore &amp; Malaysia (Launching Soon)</p>
-          <p>Lazada Official Flagship — SG &amp; MY (Launching Soon)</p>
+          <p>Lazada Official Flagship — Singapore &amp; Malaysia (Launching Soon)</p>
           <p>Instagram &amp; TikTok — @luxeach.official</p>
         </div>
         <div class="foot-col">
