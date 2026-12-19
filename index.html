@@ -747,71 +747,6 @@
       background: #EEF1F3;
       overflow: hidden;
     }
-    .split-media.socks-stage {
-      background: transparent;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      align-items: stretch;
-      overflow: visible;
-    }
-    .socks-still-wrap,
-    .split-video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #F4F6F8;
-      overflow: hidden;
-    }
-    .split-video-wrap {
-      background: #141C1F;
-    }
-    .socks-still-wrap img {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-    .split-video-wrap video,
-    .mob-video-stage video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .video-mute-btn {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      z-index: 4;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(16, 28, 33, 0.56);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .video-mute-btn:hover {
-      background: rgba(16, 28, 33, 0.84);
-    }
-    .video-mute-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
     .split-media > img {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -1305,13 +1240,6 @@
         object-fit: contain;
         object-position: center;
       }
-      .mob-video-stage {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 3 / 4;
-        background: #141C1F;
-        overflow: hidden;
-      }
       .mob-prod-foot {
         padding: 20px 20px 28px;
         background: #FFFFFF;
@@ -1738,6 +1666,7 @@
     <a href="#top" class="brand">LUX EACH<span class="deg" aria-hidden="true"></span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#lab">0° TECH</a>
+      <a href="lab.html">0° LAB</a>
       <a href="#series">0° SERIES</a>
       <a href="#pack">0° PACK</a>
       <a href="#scenarios">SCENARIOS</a>
@@ -1754,6 +1683,7 @@
     </div>
     <nav class="mob-drawer-nav" aria-label="Mobile Navigation">
       <a href="#mob-tech">0° TECH</a>
+      <a href="lab.html">0° LAB</a>
       <a href="#mob-series">0° SERIES</a>
       <a href="#mob-pack">0° PACK</a>
       <a href="#contact">PR &amp; CREATORS</a>
@@ -1831,7 +1761,7 @@
         <div class="ed-main">
           <h2 class="ed-title light-contrast">35°C Outside. <strong>0° Burden.</strong></h2>
         </div>
-        <a href="#lab" class="ed-short-tag hero-cta-link">0° Lab &rarr;</a>
+        <a href="lab.html" class="ed-short-tag hero-cta-link">0° Lab &rarr;</a>
       </div>
     </div>
 
@@ -2002,18 +1932,10 @@
           </div>
         </div>
 
-        <!-- 0° Socks (3:4 Still + 3:4 Vertical Video Diptych) -->
+        <!-- 0° Socks -->
         <div class="split-row reverse">
-          <div class="split-media socks-stage">
-            <div class="socks-still-wrap">
-              <img loading="lazy" decoding="async" src="assets_v4/socks_ground.jpg" alt="0° Socks — On-Foot No-Show Studio Fit" />
-            </div>
-            <div class="split-video-wrap">
-              <video id="deskSocksVideo" src="assets_v4/socks_24s_3x4.mp4" poster="assets_v4/socks_24s_poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="metadata"></video>
-              <button type="button" class="video-mute-btn" data-toggle-mute="deskSocksVideo" aria-label="Toggle sound" aria-pressed="false">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
-              </button>
-            </div>
+          <div class="split-media">
+            <img loading="lazy" decoding="async" src="assets_v4/v8_raw_04_socks.webp?v=182" alt="0° Socks — 6 Colors 200-Needle Ultra-Fine Combed Cotton" />
           </div>
           <div class="split-copy">
             <span class="tech-pill-inline"><span class="cap-core">0°</span><span class="cap-text">Flow<span>·</span><span class="notranslate" translate="no">Ag+</span></span></span>
@@ -2028,7 +1950,10 @@
               <button type="button" class="swatch-btn" data-note="Charcoal"><i style="background:#383A3F;"></i>Charcoal</button>
             </div>
             <div class="tech-code">200N COMBED COTTON<span class="sep">·</span>INTERIOR HEEL GRIP<span class="sep">·</span>UK 6–10</div>
-            <button type="button" class="store-pill-btn" data-open-modal="storeModal" data-product="0° Socks (5-Pair)"><span class="dot"></span>Official Store · SG / MY &rarr;</button>
+            <div class="action-row-inline">
+              <button type="button" class="store-pill-btn" data-open-modal="storeModal" data-product="0° Socks (5-Pair)"><span class="dot"></span>Official Store · SG / MY &rarr;</button>
+              <a href="lab.html" class="size-guide-link">Watch 0° Lab &rarr;</a>
+            </div>
           </div>
         </div>
       </div>
@@ -2208,14 +2133,13 @@
       </div>
     </section>
 
-    <!-- 3. 0° Socks — 3:4 Vertical Video Showcase -->
+    <!-- 3. 0° Socks — 4:5 Gallery Frame (Uncropped) -->
     <section class="mob-sec">
-      <div class="mob-prod-card socks-bg">
-        <div class="mob-video-stage">
-          <video id="mobSocksVideo" src="assets_v4/socks_24s_3x4.mp4" poster="assets_v4/socks_24s_poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="metadata"></video>
-          <button type="button" class="video-mute-btn" data-toggle-mute="mobSocksVideo" aria-label="Toggle sound" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
-          </button>
+      <div class="mob-prod-card">
+        <div class="mob-prod-stage">
+          <div class="mob-prod-frame">
+            <img loading="lazy" decoding="async" src="assets_v4/v8_raw_04_socks.webp?v=182" alt="0° Socks — 5-Pair 6 Colorways" />
+          </div>
         </div>
         <div class="mob-prod-foot">
           <div class="mob-prod-head">
@@ -2232,6 +2156,7 @@
               <button type="button" class="mob-dot-btn" data-note="Slate Grey" aria-label="Slate Grey"><i style="background:#575E65;"></i></button>
               <button type="button" class="mob-dot-btn" data-note="Charcoal" aria-label="Charcoal"><i style="background:#26292D;"></i></button>
             </div>
+            <a href="lab.html" class="mob-size-btn" style="margin-top:0;">Watch 0° Lab &rarr;</a>
           </div>
           <div class="mob-swatch-note" id="mobSocksNote">Glacier White</div>
         </div>
@@ -2509,23 +2434,6 @@
               document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
             }
           }
-        });
-      });
-
-      // Video Mute / Unmute Toggle (Zero Overlays, Minimal Bottom-Right Button)
-      const ICON_MUTED = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
-      const ICON_SOUND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
-      document.querySelectorAll('[data-toggle-mute]').forEach((btn) => {
-        const video = document.getElementById(btn.dataset.toggleMute);
-        if (!video) return;
-        btn.addEventListener('click', () => {
-          video.muted = !video.muted;
-          if (!video.muted && video.paused) {
-            video.play().catch(() => {});
-          }
-          const isUnmuted = !video.muted;
-          btn.setAttribute('aria-pressed', String(isUnmuted));
-          btn.innerHTML = isUnmuted ? ICON_SOUND : ICON_MUTED;
         });
       });
 
